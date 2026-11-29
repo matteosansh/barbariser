@@ -17,7 +17,8 @@ Le jeu obtenu contient :
 - un chapitre par document (CM = chapitre, TD et TP = boss), avec fiche de cours puis défi, XP, combos, rangs, 42 succès (progression, exploits, maîtrise, assiduité, curiosité, horde), carnet d'erreurs et examen blanc final ;
 - une maîtrise par question : +1 par jour (par heure en Express), 3/3 = maîtrisée. Chaque jour, toutes les questions déjà vues reviennent en révision ;
 - un wiki contenant **tout** le cours : mots en gras cliquables vers leur définition, recherche, bouton « Voir le cours » dans chaque question ;
-- une navigation entièrement au clavier : flèches, Entrée, A à D ou 1 à 4, Échap.
+- une navigation entièrement au clavier : flèches, Entrée, A à D ou 1 à 4, Échap ;
+- l'icône d'onglet **Barbarimon** (mascotte originale : brute à cornes et à crête, fond transparent, aux couleurs du thème), intégrée au moteur. Elle est la même pour tous les jeux barbarisés : ne la remplace pas, et n'utilise jamais de personnage existant (Pokémon, mangas, jeux…) comme icône.
 
 Parle à l'utilisateur dans sa langue (le jeu est en français). Tiens une liste de tâches visible.
 
