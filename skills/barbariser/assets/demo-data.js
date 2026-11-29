@@ -1,6 +1,8 @@
 /* ===== BARBARE : DONNÉES DU COURS (seul bloc à remplacer pour un autre cours) ===== */
 /* Cours d'exemple, inventé pour la démonstration. Remplace tout ce bloc par les données de ton cours. */
-const META={course:"Les Probabilités",titleLines:["Les","Probabilités"],key:"demo-proba",credit:"Cours d'exemple",sources:"un cours d'exemple"};
+const META={course:"Les Probabilités",titleLines:["Les","Probabilités"],key:"demo-proba",credit:"",sources:"un cours d'exemple",
+  // Classement multijoueur (optionnel) : adresse du projet Supabase + clé PUBLIQUE (publishable/anon). Supprime la ligne pour jouer sans classement.
+  board:{url:"https://xahhmschfstmwtvoikkn.supabase.co",key:"sb_publishable_N0bmWYrF89VhPu7UzE2XTA_uPt-j3b3"}};
 const LEVELS=[
 {id:"cm1",code:"CM1",name:"Événements et probabilités",alt:"Camp de base",boss:0,
 lesson:[

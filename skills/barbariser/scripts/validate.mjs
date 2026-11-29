@@ -12,6 +12,12 @@ const D = new Function(data + ";return {META,LEVELS,EXTRA,WIKI,GLOSS};")();
 const { META, LEVELS, EXTRA, WIKI, GLOSS } = D;
 for (const k of ["course", "titleLines", "key", "sources"]) if (META[k] === undefined) err(`META.${k} manquant`);
 if (/\s/.test(META.key)) err("META.key ne doit pas contenir d'espace");
+if (META.credit) console.log("attention : META.credit n'est pas vide. Ne mets jamais le nom d'un enseignant ni d'information personnelle.");
+if (META.board) { if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(META.board.url || "")) err("META.board.url doit être https://xxxx.supabase.co"); if (/secret|service_role/i.test(META.board.key || "")) err("META.board.key doit être la clé PUBLIQUE (publishable/anon), jamais la clé secrète"); }
+{ const all = data.replace(/board:\{[^}]*\}/, "");
+  const mails = all.match(/[\w.+-]+@[\w-]+\.[\w.]+/g); if (mails) err("adresse e-mail trouvée dans les données : " + [...new Set(mails)].join(", "));
+  const phones = all.match(/(?:\+33|0)[1-9](?:[ .-]?\d{2}){4}/g); if (phones) err("numéro de téléphone trouvé dans les données : " + [...new Set(phones)].join(", "));
+  const prof = all.match(/\b(?:Mme|Madame|Monsieur|Professeure?|Prof\.|Dr\.|Pr\.) [A-ZÉ][a-zéèêë-]+|\bM\. [A-ZÉ][a-zéèêë-]+ [A-ZÉ][a-zéèêë-]+/g); if (prof) console.log("attention : possible nom d'enseignant : " + [...new Set(prof)].join(", ") + " (à retirer)"); }
 const lids = new Set(), sids = new Set();
 LEVELS.forEach(l => {
   if (lids.has(l.id)) err(`niveau en double : ${l.id}`); lids.add(l.id);

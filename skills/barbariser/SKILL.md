@@ -19,6 +19,8 @@ Le jeu obtenu contient :
 
 Parle à l'utilisateur dans sa langue (le jeu est en français). Tiens une liste de tâches visible.
 
+**Règle absolue : aucune information sur les enseignants.** Le jeu peut être partagé en public. N'écris jamais, nulle part (META, fiches, questions, wiki, README, titres), le nom d'un enseignant ni de tout intervenant, ni leur e-mail, téléphone, bureau, photo ou autre donnée personnelle. Supprime aussi les noms d'étudiants, les identifiants et les adresses Moodle. Mets `META.credit:""`. Si un support cite un enseignant (« d'après M. X »), réécris la phrase sans le nom.
+
 ## 1. Récupérer le cours
 
 Si l'utilisateur ne donne ni lien ni fichier, demande-lui le lien Moodle (ou d'une autre plateforme) et/ou les fichiers.
@@ -57,8 +59,9 @@ const GLOSS=[ /* ["terme","idSection"] */ ];
 - `course` : nom du cours avec son article. Le jeu s'appellera « Barbare : » suivi de ce nom.
 - `titleLines` : 2 ou 3 morceaux affichés en grand sur l'écran titre ; le dernier est dessiné en contour.
 - `key` : identifiant court, sans espace, propre à ce cours. Il sépare les sauvegardes. Ne le change jamais pour un jeu déjà diffusé.
-- `credit` : enseignant et année, ou `""`. Il s'affiche sous la forme « D'après le CM1 — … ».
+- `credit` : toujours `""` (jamais de nom d'enseignant, voir la règle absolue).
 - `sources` : par exemple « tes CM, TD et TP ».
+- `board` (optionnel) : classement multijoueur, voir la section 4. Sans `board`, le jeu fonctionne seul, sans classement.
 
 ### LEVELS : un chapitre par document
 
@@ -122,7 +125,24 @@ python3 scripts/smoke_test.py barbare.html --shots captures   # Playwright (ajou
 
 `smoke_test.py` joue une partie en Facile (questions, wiki, lien en gras), puis en Normale au clavier, sur ordinateur et sur mobile, et enregistre des captures. Regarde ces captures, puis corrige jusqu'à zéro erreur. Ne modifie ni le CSS ni le moteur.
 
-## 4. Livrer
+## 4. Classement multijoueur (optionnel)
+
+Le classement montre tous les joueurs qui ouvrent le même lien : pseudo, XP cumulés, maîtrise, chapitres. Pas de compte pour les joueurs : chacun choisit un pseudo dans le sommaire. Un secret, enregistré dans son navigateur, empêche les autres de modifier son score.
+
+Il faut :
+1. **Un projet Supabase gratuit.** L'utilisateur se connecte sur supabase.com (avec GitHub, par exemple) ; ne crée jamais de compte et n'entre jamais de mot de passe à sa place. Crée une organisation et un projet du plan gratuit. Pour le mot de passe de la base, utilise le bouton « Generate a password ».
+2. **La base des scores.** Exécute `assets/supabase-classement.sql` une seule fois dans le SQL Editor du projet. Le script crée la table `barbare_scores`, illisible directement, et les fonctions `submit_score` et `get_board`. Un même projet sert à tous les cours : chaque cours est séparé par `META.key`.
+3. **La configuration du jeu.** Dans les paramètres du projet (API Keys), récupère l'URL `https://xxxx.supabase.co` et la clé **publique** (`sb_publishable_…` ou `anon`), puis ajoute à META :
+   ```js
+   board:{url:"https://xxxx.supabase.co",key:"sb_publishable_…"}
+   ```
+   N'utilise jamais la clé secrète (`sb_secret_…` ou `service_role`) : `validate.mjs` la refuse.
+4. **Un hébergement web classique**, par exemple GitHub Pages : crée un dépôt contenant le jeu en `index.html` (avec un fichier `.nojekyll` vide), puis active Pages depuis la branche `main`. Les pages publiées dans un lecteur qui bloque les connexions externes (comme les artifacts Claude) affichent « Classement indisponible » : pour elles, publie une copie sans `board`.
+5. **Un test.** Ouvre la page en ligne, puis ouvre le classement : il doit afficher « Personne pour l'instant » ou la liste des joueurs. N'ajoute pas de faux joueurs.
+
+Avant de mettre en ligne un cours en public, rappelle à l'utilisateur que tout le contenu sera visible par quiconque a le lien, et demande-lui s'il est d'accord.
+
+## 5. Livrer
 
 - Si tu peux publier une page web (artifact, hébergement), publie `barbare.html` sous le titre « Barbare : Nom du cours ».
 - Sinon, livre le fichier `barbare.html` : il s'ouvre dans n'importe quel navigateur, sans installation.

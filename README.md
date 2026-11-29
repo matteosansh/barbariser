@@ -19,6 +19,7 @@ Donne à Claude le lien de ton cours sur Moodle et/ou tes fichiers (CM, TD, TP),
 | **Vraie maîtrise** | une question n'est maîtrisée qu'après 3 bonnes réponses sur 3 jours différents. Chaque jour, toutes les questions vues reviennent. |
 | **Wiki du cours** | tout le cours, avec les formules et les corrections. Les mots en gras mènent à leur définition, et le bouton « Voir le cours » de chaque question ouvre la bonne section. |
 | **Jeu** | XP, combos, rangs (de Gueux à Barbare légendaire), badges, carnet d'erreurs, examen blanc final. |
+| **Classement de la promo** | optionnel : chacun choisit un pseudo, et tous ceux qui jouent avec le même lien apparaissent dans un classement (XP, maîtrise, chapitres). Base gratuite Supabase, sans compte pour les joueurs. |
 | **Confort** | 8 thèmes de couleurs, animations réductibles, entièrement jouable au clavier (flèches, Entrée, A à D, Échap). |
 
 | Sessions | Sommaire | Question | Wiki |
@@ -54,6 +55,17 @@ Claude :
 
 L'accès à Moodle passe par une extension de navigateur pour Claude (Claude in Chrome, qui fonctionne aussi dans Brave). Sans elle, donne simplement les fichiers.
 
+## Classement multijoueur
+
+Pour qu'un classement réunisse tous ceux qui jouent avec ton lien :
+1. Crée un projet gratuit sur [Supabase](https://supabase.com) (connexion avec GitHub possible).
+2. Dans son **SQL Editor**, exécute une fois [`supabase-classement.sql`](skills/barbariser/assets/supabase-classement.sql). Un seul projet suffit pour tous tes cours.
+3. Ajoute à `META` l'adresse du projet et sa clé **publique** (`sb_publishable_…`, jamais la clé secrète) :
+   `board:{url:"https://xxxx.supabase.co",key:"sb_publishable_…"}`
+4. Héberge le jeu sur une page web classique (GitHub Pages par exemple) et partage le lien.
+
+Claude fait tout ça pour toi quand tu demandes un classement. Les scores sont protégés : chaque joueur reçoit un secret enregistré dans son navigateur, et personne d'autre ne peut modifier son score.
+
 ## Contenu du dépôt
 
 ```
@@ -61,6 +73,7 @@ skills/barbariser/
 ├── SKILL.md                     # les instructions suivies par Claude
 ├── assets/
 │   ├── template.html            # le moteur du jeu (avec le cours d'exemple)
+│   ├── supabase-classement.sql  # base du classement multijoueur (à exécuter une fois)
 │   └── demo-data.js             # exemple complet du format des données d'un cours
 └── scripts/
     ├── assemble.py              # injecte data.js dans le moteur → barbare.html
@@ -83,7 +96,8 @@ python3 scripts/smoke_test.py barbare.html   # nécessite : pip install playwrig
 
 - Les formules des PDF sont souvent des images : Claude les reconstitue à partir du contexte. Relis-les.
 - Les quiz Moodle ne sont repris que si leur relecture est autorisée.
-- Les supports de cours appartiennent à leurs auteurs. Garde les jeux générés pour ton usage personnel, sauf accord de l'enseignant.
+- Les jeux ne contiennent jamais le nom ni les coordonnées des enseignants : la compétence les retire et le validateur les signale.
+- Les supports de cours appartiennent à leurs auteurs. Réfléchis avant de publier un cours en public.
 
 ## Licence
 

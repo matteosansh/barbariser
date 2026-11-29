@@ -293,6 +293,26 @@ a.wl:focus-visible{outline:2px solid currentColor;outline-offset:2px;text-decora
 *:focus-visible{outline:3px solid var(--acid);outline-offset:3px}
 .ch:focus-visible,.opt:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
 @media(max-width:800px){.wkgrid{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.wknav{max-height:30vh;border-right:0;border-bottom:2px solid var(--ink2)}.wkbar h2{font-size:24px}.wkbar input{flex:1 1 100%;order:3}.wksec.hit{margin-left:-10px;padding-left:8px}}
+.join{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,220px) auto auto;gap:12px;align-items:center;background:var(--ink2);border-left:6px solid var(--acid);padding:14px 18px;margin:8px 0 14px}
+.join b{display:block;font-family:Anton;font-weight:400;font-size:22px;text-transform:uppercase;line-height:1.1}
+.join>div span{font-size:14px;color:var(--mute)}
+.join input{font:800 17px Archivo,sans-serif;background:var(--ink);color:var(--paper);border:2px solid color-mix(in srgb,var(--paper) 25%,var(--ink));padding:10px 12px;min-height:48px;width:100%}
+.join .btn{min-height:48px;padding:8px 18px;font-size:18px}
+.lb{display:grid;gap:8px;margin-top:6px}
+.lbr{display:grid;grid-template-columns:56px minmax(0,1fr) 110px 130px 100px;gap:12px;align-items:center;background:var(--ink2);padding:10px 16px;transform:skewX(-6deg);border-left:6px solid color-mix(in srgb,var(--paper) 20%,var(--ink))}
+.lbr>*{transform:skewX(6deg)}
+.lbr.top{border-left-color:var(--acid)}
+.lbr.me{background:var(--paper);color:var(--ink);border-left-color:var(--acid)}
+.lbn{font-family:Anton;font-size:30px;line-height:1;color:var(--acid)}
+.lbr.me .lbn{color:var(--ink)}
+.lbp{font-weight:900;font-size:17px;overflow-wrap:anywhere}
+.lbp em{font-style:normal;font-size:12px;background:var(--acid);color:var(--ink);padding:1px 6px;margin-left:6px}
+.lbp small{display:block;font-weight:700;font-size:12px;color:var(--mute)}
+.lbr.me .lbp small{color:#555}
+.lbs{font-size:13px;color:var(--mute);text-align:right;white-space:nowrap}
+.lbs b{font-family:Anton;font-weight:400;font-size:22px;color:var(--paper);margin-right:2px}
+.lbr.me .lbs b{color:var(--ink)}.lbr.me .lbs{color:#444}
+@media(max-width:700px){.join{grid-template-columns:1fr 1fr}.join>div{grid-column:1/-1}.join input{grid-column:1/-1}.lbr{grid-template-columns:44px minmax(0,1fr) auto;row-gap:2px}.lbs{grid-column:3}.lbc{display:none}.lbn{font-size:24px}}
 @media(max-width:700px){.ch{grid-template-columns:70px minmax(0,1fr);padding:12px 16px}.ch .code{font-size:30px}.mast{grid-column:1/-1;text-align:left}.res{grid-template-columns:1fr}.rk{font-size:160px;max-width:240px;margin:auto}.tf{grid-template-columns:1fr}.logo{font-size:22px}.pill{font-size:12px;padding:3px 9px;min-height:32px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;transition:none!important}.press{animation:none!important}}
 body.noanim *,body.noanim *::before,body.noanim *::after{animation-duration:1ms!important;animation-delay:0s!important;transition:none!important}
@@ -304,7 +324,7 @@ body.noanim .press{animation:none!important}
 <header class="hud"><div class="row">
 <button class="logo" id="home" aria-label="Sommaire"><b>BARBARE</b></button>
 <div class="xp"><div class="m"><span id="rank">Rang</span><span id="xpt">0 XP</span></div><div class="gauge"><i id="xpg"></i></div></div>
-<div class="pills"><span class="pill"><span>Maîtrise <em id="mst">0 %</em></span></span><button class="gear" id="bookB" aria-label="Le cours" title="Le cours"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5zM8 6v2h8V6z"/></svg></button><button class="pill pbtn" id="modeB" aria-label="Changer de session"><span><em id="mode">Normale</em> ▾</span></button><button class="gear" id="gearB" aria-label="Paramètres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg></button></div>
+<div class="pills"><span class="pill"><span>Maîtrise <em id="mst">0 %</em></span></span><button class="gear" id="bookB" aria-label="Le cours" title="Le cours"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5zM8 6v2h8V6z"/></svg></button><button class="gear" id="lbB" aria-label="Classement" title="Classement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h4v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 16v3h4v2H7v-2h4v-3a5 5 0 0 1-3.4-3A5 5 0 0 1 3 8V5h4zm0 4H5v1a3 3 0 0 0 2 2.8zm10 0v3.8A3 3 0 0 0 19 8V7z"/></svg></button><button class="pill pbtn" id="modeB" aria-label="Changer de session"><span><em id="mode">Normale</em> ▾</span></button><button class="gear" id="gearB" aria-label="Paramètres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg></button></div>
 </div></header>
 <main>
 <section class="view on" id="v-title"></section>
@@ -317,7 +337,9 @@ body.noanim .press{animation:none!important}
 <script>
 /* ===== BARBARE : DONNÉES DU COURS (seul bloc à remplacer pour un autre cours) ===== */
 /* Cours d'exemple, inventé pour la démonstration. Remplace tout ce bloc par les données de ton cours. */
-const META={course:"Les Probabilités",titleLines:["Les","Probabilités"],key:"demo-proba",credit:"Cours d'exemple",sources:"un cours d'exemple"};
+const META={course:"Les Probabilités",titleLines:["Les","Probabilités"],key:"demo-proba",credit:"",sources:"un cours d'exemple",
+  // Classement multijoueur (optionnel) : adresse du projet Supabase + clé PUBLIQUE (publishable/anon). Supprime la ligne pour jouer sans classement.
+  board:{url:"https://xahhmschfstmwtvoikkn.supabase.co",key:"sb_publishable_N0bmWYrF89VhPu7UzE2XTA_uPt-j3b3"}};
 const LEVELS=[
 {id:"cm1",code:"CM1",name:"Événements et probabilités",alt:"Camp de base",boss:0,
 lesson:[
@@ -530,12 +552,12 @@ function menu(){
   const due=dueList().length,p=plan();
   const rows=ALL.map((l,i)=>{const o=isOpen(i),d=S.done[l.id];const pc=l.id==="final"?pct(ALLQ):pct(l.qs);const today=i<p.target&&!d&&l.id!=="final";
     return '<button class="ch'+(l.boss?" boss":"")+(o&&!d?" open":"")+'" data-i="'+i+'" '+(o&&!d?"data-af ":"")+(o?"":"disabled")+' style="animation-delay:'+(i*45)+'ms"><span class="code">'+esc(l.code)+'</span><span><span class="nm">'+esc(l.name)+(today?' <span class="td">Aujourd’hui</span>':"")+'</span><br><span class="sb">'+esc(o?(l.id==="final"?"30 questions · "+(D().fin-1?(D().fin-1)+" erreurs max":"zéro faute"):l.alt):"Verrouillé : boucle le chapitre précédent")+'</span></span><span class="mast">'+(d&&d.g?'<span class="grade">'+d.g+'</span>':"")+'<span>Maîtrise '+pc+' %</span><span class="mbar"><i style="width:'+pc+'%"></i></span></span></button>';}).join("");
-  $("#v-menu").innerHTML='<div class="head"><h1>Sommaire</h1></div>'+planBox()+
+  $("#v-menu").innerHTML='<div class="head"><h1>Sommaire</h1></div>'+boardBanner()+planBox()+
   '<div class="tally"><div class="tile"><b>'+doneN()+'/'+LEVELS.length+'</b><span>chapitres bouclés</span></div><div class="tile"><b>'+mastered(ALLQ)+'/'+ALLQ.length+'</b><span>questions maîtrisées</span></div><div class="tile"><b>'+due+'</b><span>'+(T().per==="h"?"à réviser cette heure":"à réviser aujourd’hui")+'</span></div><div class="tile"><b>'+S.best+'</b><span>meilleur combo</span></div></div>'+
-  '<div class="btns"><button class="btn y" id="revB" '+(seenList().length?"":"disabled")+'><span>'+(due?"Révisions du jour ("+due+")":"Révision libre")+'</span></button><button class="btn" id="carB"><span>Carnet ('+S.miss.length+')</span></button><button class="btn g" id="bgB"><span>Badges '+S.badges.length+'/'+BADGES.length+'</span></button><button class="btn g" id="wkM"><span>Le cours</span></button><button class="btn g" id="setB"><span>Changer de session</span></button></div>'+
+  '<div class="btns"><button class="btn y" id="revB" '+(seenList().length?"":"disabled")+'><span>'+(due?"Révisions du jour ("+due+")":"Révision libre")+'</span></button><button class="btn" id="carB"><span>Carnet ('+S.miss.length+')</span></button><button class="btn g" id="bgB"><span>Badges '+S.badges.length+'/'+BADGES.length+'</span></button><button class="btn g" id="wkM"><span>Le cours</span></button>'+(BOARD?'<button class="btn g" id="lbM"><span>Classement</span></button>':'')+'<button class="btn g" id="setB"><span>Changer de session</span></button></div>'+
   '<div class="menu" style="margin-top:26px">'+rows+'</div>';
   document.querySelectorAll(".ch").forEach(b=>b.onclick=()=>lesson(+b.dataset.i));
-  $("#revB").onclick=()=>run(null,"review");$("#carB").onclick=carnet;$("#bgB").onclick=badgeView;$("#setB").onclick=settings;$("#wkM").onclick=()=>wiki();
+  $("#revB").onclick=()=>run(null,"review");$("#carB").onclick=carnet;$("#bgB").onclick=badgeView;$("#setB").onclick=settings;$("#wkM").onclick=()=>wiki();if($("#lbM"))$("#lbM").onclick=boardView;bindBanner();
   hud();show("menu");
 }
 /* ---------- FICHE ---------- */
@@ -637,7 +659,7 @@ function end(win){
   if(win&&(m==="level"||m==="final")){const p=S.done[l.id];const order="DCBAS";
     bonus=Math.round(((!p?(l.boss?120:60):0)+(p&&order.indexOf(g)>order.indexOf(p.g)?40:0))*(R.diff==="hardcore"?1.6:R.diff==="normale"?1.3:1));
     S.done[l.id]={g:p&&order.indexOf(p.g)>order.indexOf(g)?p.g:g,hc:(p&&p.hc)||R.diff==="hardcore"};S.xp+=bonus;}
-  save();hud();badges();
+  save();hud();badges();boardSubmit(true);
   const i=ALL.indexOf(l),nx=ALL[i+1];
   const title=m==="review"?"Révisions faites":m==="carnet"?"Carnet travaillé":win?(m==="final"?"Examen réussi !":l.boss?"Boss vaincu !":"Chapitre bouclé !"):"K.O.";
   const sub=m==="review"||m==="carnet"?"Maîtrise globale : "+pct(ALLQ)+" %. "+(dueList().length?"Il reste "+dueList().length+" question(s) à revoir "+(T().per==="h"?"cette heure-ci":"aujourd’hui")+".":"Toutes tes questions reviennent "+nextTxt()+"."):win?(m==="final"?"Tu tiens tout le cours. Vise maintenant 100 % de maîtrise.":"Maîtrise du chapitre : "+pct(l.qs)+" %."+(nx&&i<LEVELS.length?" Suivant : "+nx.code+" · "+nx.name+".":"")):(R.diff==="hardcore"?"Une erreur et c’est fini : c’est la règle du Hardcore. ":"Plus de vies. ")+"Tes erreurs sont dans le carnet : relis la fiche et relance.";
@@ -761,9 +783,72 @@ function search(qs){
   A.scrollTop=0;A.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{$("#wkS").value="";A.dataset.mode="";WK.page=null;go(b.dataset.s);});
 }
 function closeWiki(){const wk=document.querySelector(".wk");if(wk)wk.remove();WK.page=null;if(WK.ret&&document.contains(WK.ret)&&WK.ret!==document.body)WK.ret.focus({preventScroll:true});else autofocus();}
+/* ---------- CLASSEMENT MULTIJOUEUR (Supabase, optionnel : META.board) ---------- */
+const BOARD=META.board&&META.board.url&&META.board.key?META.board:null;
+const RPC=n=>BOARD.url.replace(/\/$/,"")+"/rest/v1/rpc/"+n;
+async function rpc(name,body){
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),8000);
+  try{const r=await fetch(RPC(name),{method:"POST",headers:{"apikey":BOARD.key,"Content-Type":"application/json"},body:JSON.stringify(body),signal:ac.signal});
+    if(!r.ok)throw new Error("HTTP "+r.status);const tx=await r.text();return tx?JSON.parse(tx):null;}finally{clearTimeout(t);}
+}
+const cleanPseudo=p=>String(p||"").replace(/[\u0000-\u001f<>]/g,"").trim().slice(0,20);
+function myStats(){
+  const ss=Object.values(STORE.sessions||{});if(S.setup&&!ss.includes(S))ss.push(S);
+  const xp=ss.reduce((a,x)=>a+(x.xp||0),0);
+  const m=Math.max(0,...ss.map(x=>Math.round(ALLQ.filter(q=>x.box&&x.box[q.id]&&x.box[q.id].b>=3).length/ALLQ.length*100)));
+  const ch=Math.max(0,...ss.map(x=>LEVELS.filter(l=>x.done&&x.done[l.id]).length));
+  return {xp,mastery:m,chapters:ch};
+}
+let boardCache=null;
+async function boardSubmit(announce){
+  if(!BOARD||!STORE.player)return;
+  const st=myStats(),p=STORE.player;
+  try{await rpc("submit_score",{p_course:META.key,p_player:p.id,p_secret:p.secret,p_pseudo:p.pseudo,p_xp:st.xp,p_mastery:st.mastery,p_chapters:st.chapters,p_diff:S.setup?D().n:"",p_tempo:S.setup?T().n:""});
+    if(announce){const rows=await rpc("get_board",{p_course:META.key});boardCache=rows;const i=rows.findIndex(r=>r.player===p.id);
+      if(i>=0){const prev=STORE.lastRank;STORE.lastRank=i+1;persist();const t=document.createElement("div");t.className="toast";
+        t.innerHTML="<b>Classement : "+(i+1)+(i?"e":"er")+" sur "+rows.length+"</b>"+(prev&&prev>i+1?"Tu gagnes "+(prev-i-1)+" place"+(prev-i-1>1?"s":"")+" !":(i===0?"Tu mènes la horde.":"Encore "+(rows[i-1].xp-rows[i].xp+1)+" XP pour passer devant "+esc(rows[i-1].pseudo)+"."));
+        document.body.appendChild(t);setTimeout(()=>t.remove(),3600);}}
+  }catch(e){}
+}
+function joinBoard(pseudo){
+  pseudo=cleanPseudo(pseudo);if(pseudo.length<2)return false;
+  if(!STORE.player){const a=new Uint8Array(24);crypto.getRandomValues(a);STORE.player={id:crypto.randomUUID(),secret:[...a].map(x=>x.toString(16).padStart(2,"0")).join(""),pseudo};}
+  else STORE.player.pseudo=pseudo;
+  STORE.boardSkip=false;persist();boardSubmit(false);return true;
+}
+function boardBanner(){
+  if(!BOARD||STORE.player||STORE.boardSkip)return "";
+  return '<form class="join" id="joinF"><div><b>Classement de la promo</b><span>Choisis un pseudo pour apparaître dans le classement avec tous ceux qui jouent avec ce lien. Pas de compte, pas d’e-mail.</span></div><input id="joinP" maxlength="20" autocomplete="nickname" placeholder="Ton pseudo" aria-label="Ton pseudo"><button class="btn y" type="submit"><span>Rejoindre</span></button><button class="btn g" type="button" id="joinX"><span>Plus tard</span></button></form>';
+}
+function bindBanner(){
+  const f=$("#joinF");if(!f)return;
+  f.onsubmit=e=>{e.preventDefault();if(joinBoard($("#joinP").value)){menu();}else $("#joinP").focus();};
+  $("#joinX").onclick=()=>{STORE.boardSkip=true;persist();menu();};
+}
+async function boardView(){
+  const v=$("#v-list");
+  const head='<div class="pnl" style="max-width:980px"><span class="tag">Classement</span><h2>La horde de '+esc(META.course)+'</h2>';
+  if(!BOARD){v.innerHTML=head+'<div class="empty">Ce jeu n’a pas de classement en ligne.</div><div class="btns" style="margin-top:18px"><button class="btn y" id="bk"><span>Sommaire</span></button></div></div>';$("#v-list #bk").onclick=menu;show("list");return;}
+  const me=STORE.player;
+  v.innerHTML=head+'<p class="lead">Tous ceux qui jouent avec ce lien. XP cumulés sur toutes tes sessions, maîtrise de ta meilleure session.</p>'+
+   '<form class="join" id="pF"><div><b>'+(me?"Ton pseudo":"Rejoins le classement")+'</b><span>'+(me?"Tu peux le changer quand tu veux.":"Pas de compte, pas d’e-mail : juste un pseudo.")+'</span></div><input id="pP" maxlength="20" autocomplete="nickname" placeholder="Ton pseudo" aria-label="Ton pseudo" value="'+esc(me?me.pseudo:"")+'"><button class="btn y" type="submit"><span>'+(me?"Changer":"Rejoindre")+'</span></button></form>'+
+   '<div id="lbBox"><div class="empty">Chargement du classement…</div></div><div class="btns" style="margin-top:20px"><button class="btn y" id="lbR"><span>Actualiser</span></button><button class="btn g" id="bk"><span>Sommaire</span></button></div></div>';
+  $("#v-list #bk").onclick=menu;$("#lbR").onclick=()=>loadBoard();
+  $("#pF").onsubmit=async e=>{e.preventDefault();if(joinBoard($("#pP").value)){await new Promise(r=>setTimeout(r,600));boardView();}else $("#pP").focus();};
+  show("list");loadBoard();
+}
+async function loadBoard(){
+  const box=$("#lbBox");if(!box)return;box.innerHTML='<div class="empty">Chargement du classement…</div>';
+  try{if(STORE.player)await boardSubmit(false);const rows=await rpc("get_board",{p_course:META.key});boardCache=rows;
+    if(!$("#lbBox"))return;
+    if(!rows.length){box.innerHTML='<div class="empty">Personne pour l’instant. Sois le premier barbare du classement !</div>';return;}
+    const meId=STORE.player&&STORE.player.id;
+    box.innerHTML='<div class="lb">'+rows.map((r,i)=>'<div class="lbr'+(r.player===meId?" me":"")+(i<3?" top":"")+'"><span class="lbn">'+(i+1)+'</span><span class="lbp">'+esc(r.pseudo)+(r.player===meId?' <em>toi</em>':"")+'<small>'+esc([r.diff,r.tempo].filter(Boolean).join(" · "))+'</small></span><span class="lbs"><b>'+r.xp+'</b> XP</span><span class="lbs"><b>'+r.mastery+' %</b> maîtrise</span><span class="lbs lbc"><b>'+r.chapters+'/'+LEVELS.length+'</b> chap.</span></div>').join("")+'</div>';
+  }catch(e){if($("#lbBox"))box.innerHTML='<div class="empty">Classement indisponible pour le moment (pas de connexion, ou page ouverte dans un lecteur qui bloque Internet). Ta progression, elle, est bien enregistrée.</div>';}
+}
 $("#home").onclick=()=>{R=null;S.setup?menu():titleScreen();};
 $("#modeB").onclick=()=>{R=null;settings();};
-$("#gearB").onclick=prefs;$("#bookB").onclick=()=>wiki(R&&R.cur?secFor(R.cur):undefined);
+$("#gearB").onclick=prefs;if(BOARD)$("#lbB").onclick=()=>{R=null;boardView();};else $("#lbB").remove();$("#bookB").onclick=()=>wiki(R&&R.cur?secFor(R.cur):undefined);
 applyPrefs();
 hud();titleScreen();
 }
