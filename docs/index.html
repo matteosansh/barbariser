@@ -313,6 +313,12 @@ a.wl:focus-visible{outline:2px solid currentColor;outline-offset:2px;text-decora
 .lbs b{font-family:Anton;font-weight:400;font-size:22px;color:var(--paper);margin-right:2px}
 .lbr.me .lbs b{color:var(--ink)}.lbr.me .lbs{color:#444}
 @media(max-width:700px){.join{grid-template-columns:1fr 1fr}.join>div{grid-column:1/-1}.join input{grid-column:1/-1}.lbr{grid-template-columns:44px minmax(0,1fr) auto;row-gap:2px}.lbs{grid-column:3}.lbc{display:none}.lbn{font-size:24px}}
+.lbtabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.lbtabs.sub{margin-top:0}
+.lbt{background:var(--ink2);color:var(--paper);border:2px solid color-mix(in srgb,var(--paper) 22%,var(--ink));padding:8px 18px;min-height:44px;font-family:Anton;font-size:20px;text-transform:uppercase;transform:skewX(-12deg)}
+.lbtabs.sub .lbt{font-family:Archivo;font-weight:800;font-size:14px;text-transform:none;min-height:40px;padding:6px 14px}
+.lbt:hover{border-color:var(--acid)}
+.lbt.on{background:var(--acid);color:var(--ink);border-color:var(--acid);box-shadow:5px 5px 0 var(--paper)}
 @media(max-width:700px){.ch{grid-template-columns:70px minmax(0,1fr);padding:12px 16px}.ch .code{font-size:30px}.mast{grid-column:1/-1;text-align:left}.res{grid-template-columns:1fr}.rk{font-size:160px;max-width:240px;margin:auto}.tf{grid-template-columns:1fr}.logo{font-size:22px}.pill{font-size:12px;padding:3px 9px;min-height:32px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;transition:none!important}.press{animation:none!important}}
 body.noanim *,body.noanim *::before,body.noanim *::after{animation-duration:1ms!important;animation-delay:0s!important;transition:none!important}
@@ -791,29 +797,34 @@ async function rpc(name,body){
     if(!r.ok)throw new Error("HTTP "+r.status);const tx=await r.text();return tx?JSON.parse(tx):null;}finally{clearTimeout(t);}
 }
 const cleanPseudo=p=>String(p||"").replace(/[\u0000-\u001f<>]/g,"").trim().slice(0,20);
-function myStats(){
-  const ss=Object.values(STORE.sessions||{});if(S.setup&&!ss.includes(S))ss.push(S);
-  const xp=ss.reduce((a,x)=>a+(x.xp||0),0);
-  const m=Math.max(0,...ss.map(x=>Math.round(ALLQ.filter(q=>x.box&&x.box[q.id]&&x.box[q.id].b>=3).length/ALLQ.length*100)));
-  const ch=Math.max(0,...ss.map(x=>LEVELS.filter(l=>x.done&&x.done[l.id]).length));
-  return {xp,mastery:m,chapters:ch};
-}
+function sessStats(x){return {xp:x.xp||0,mastery:Math.round(ALLQ.filter(q=>x.box&&x.box[q.id]&&x.box[q.id].b>=3).length/ALLQ.length*100),chapters:LEVELS.filter(l=>x.done&&x.done[l.id]).length};}
+function allSess(){const ss=Object.values(STORE.sessions||{});if(S.setup&&!ss.includes(S))ss.push(S);return ss;}
+function myStats(){const ss=allSess().map(sessStats);
+  return {xp:ss.reduce((a,x)=>a+x.xp,0),mastery:Math.max(0,...ss.map(x=>x.mastery)),chapters:Math.max(0,...ss.map(x=>x.chapters))};}
+const modeKey=(d,t)=>META.key+"|"+d+"|"+t;
 let boardCache=null;
-async function boardSubmit(announce){
+async function sendRow(course,st,d,t){const p=STORE.player;
+  return rpc("submit_score",{p_course:course,p_player:p.id,p_secret:p.secret,p_pseudo:p.pseudo,p_xp:st.xp,p_mastery:st.mastery,p_chapters:st.chapters,p_diff:d,p_tempo:t});}
+async function boardSubmit(announce,all){
   if(!BOARD||!STORE.player)return;
-  const st=myStats(),p=STORE.player;
-  try{await rpc("submit_score",{p_course:META.key,p_player:p.id,p_secret:p.secret,p_pseudo:p.pseudo,p_xp:st.xp,p_mastery:st.mastery,p_chapters:st.chapters,p_diff:S.setup?D().n:"",p_tempo:S.setup?T().n:""});
-    if(announce){const rows=await rpc("get_board",{p_course:META.key});boardCache=rows;const i=rows.findIndex(r=>r.player===p.id);
+  try{
+    await sendRow(META.key,myStats(),S.setup?D().n:"",S.setup?T().n:"");
+    const ss=all?allSess():(S.setup?[S]:[]);
+    for(const x of ss)await sendRow(modeKey(x.diff,x.tempo),sessStats(x),DIFF[x.diff].n,TEMPO[x.tempo].n);
+    if(announce&&S.setup){const p=STORE.player;
+      const [tot,mode]=await Promise.all([rpc("get_board",{p_course:META.key}),rpc("get_board",{p_course:modeKey(S.diff,S.tempo)})]);
+      const i=tot.findIndex(r=>r.player===p.id),j=mode.findIndex(r=>r.player===p.id);
       if(i>=0){const prev=STORE.lastRank;STORE.lastRank=i+1;persist();const t=document.createElement("div");t.className="toast";
-        t.innerHTML="<b>Classement : "+(i+1)+(i?"e":"er")+" sur "+rows.length+"</b>"+(prev&&prev>i+1?"Tu gagnes "+(prev-i-1)+" place"+(prev-i-1>1?"s":"")+" !":(i===0?"Tu mènes la horde.":"Encore "+(rows[i-1].xp-rows[i].xp+1)+" XP pour passer devant "+esc(rows[i-1].pseudo)+"."));
-        document.body.appendChild(t);setTimeout(()=>t.remove(),3600);}}
+        const ord=n=>n+(n===1?"er":"e");
+        t.innerHTML="<b>Classement : "+ord(i+1)+" sur "+tot.length+"</b>"+(j>=0?ord(j+1)+" en "+esc(D().n+" · "+T().n)+". ":"")+(prev&&prev>i+1?"Tu gagnes "+(prev-i-1)+" place"+(prev-i-1>1?"s":"")+" !":(i===0?"Tu mènes la horde.":"Encore "+(tot[i-1].xp-tot[i].xp+1)+" XP pour passer devant "+esc(tot[i-1].pseudo)+"."));
+        document.body.appendChild(t);setTimeout(()=>t.remove(),4000);}}
   }catch(e){}
 }
 function joinBoard(pseudo){
   pseudo=cleanPseudo(pseudo);if(pseudo.length<2)return false;
   if(!STORE.player){const a=new Uint8Array(24);crypto.getRandomValues(a);STORE.player={id:crypto.randomUUID(),secret:[...a].map(x=>x.toString(16).padStart(2,"0")).join(""),pseudo};}
   else STORE.player.pseudo=pseudo;
-  STORE.boardSkip=false;persist();boardSubmit(false);return true;
+  STORE.boardSkip=false;persist();boardSubmit(false,true);return true;
 }
 function boardBanner(){
   if(!BOARD||STORE.player||STORE.boardSkip)return "";
@@ -824,27 +835,52 @@ function bindBanner(){
   f.onsubmit=e=>{e.preventDefault();if(joinBoard($("#joinP").value)){menu();}else $("#joinP").focus();};
   $("#joinX").onclick=()=>{STORE.boardSkip=true;persist();menu();};
 }
+let LBT={d:"total",t:"all"};
+function lbTabs(){
+  const b=(k,on,lab,attr)=>'<button class="lbt'+(on?" on":"")+'" '+attr+'="'+k+'" aria-pressed="'+on+'">'+esc(lab)+'</button>';
+  let h='<div class="lbtabs" role="group" aria-label="Classement par mode">'+b("total",LBT.d==="total","Total","data-d")+Object.entries(DIFF).map(([k,o])=>b(k,LBT.d===k,o.n,"data-d")).join("")+'</div>';
+  if(LBT.d!=="total")h+='<div class="lbtabs sub" role="group" aria-label="Rythme">'+b("all",LBT.t==="all","Tous les rythmes","data-t")+Object.entries(TEMPO).map(([k,o])=>b(k,LBT.t===k,o.n+" · "+o.s,"data-t")).join("")+'</div>';
+  return h;
+}
+function bindTabs(){
+  document.querySelectorAll(".lbt").forEach(x=>x.onclick=()=>{if(x.dataset.d){LBT.d=x.dataset.d;LBT.t="all";}else LBT.t=x.dataset.t;
+    $("#lbTabs").innerHTML=lbTabs();bindTabs();const f=document.querySelector('.lbt[data-'+(x.dataset.d?"d":"t")+'="'+(x.dataset.d||x.dataset.t)+'"]');if(f)f.focus({preventScroll:true});loadBoard();});
+}
 async function boardView(){
   const v=$("#v-list");
   const head='<div class="pnl" style="max-width:980px"><span class="tag">Classement</span><h2>La horde de '+esc(META.course)+'</h2>';
   if(!BOARD){v.innerHTML=head+'<div class="empty">Ce jeu n’a pas de classement en ligne.</div><div class="btns" style="margin-top:18px"><button class="btn y" id="bk"><span>Sommaire</span></button></div></div>';$("#v-list #bk").onclick=menu;show("list");return;}
   const me=STORE.player;
-  v.innerHTML=head+'<p class="lead">Tous ceux qui jouent avec ce lien. XP cumulés sur toutes tes sessions, maîtrise de ta meilleure session.</p>'+
+  v.innerHTML=head+'<p class="lead">Tous ceux qui jouent avec ce lien. Total : XP cumulés sur toutes les sessions. Par mode : seulement les sessions de ce mode.</p>'+
    '<form class="join" id="pF"><div><b>'+(me?"Ton pseudo":"Rejoins le classement")+'</b><span>'+(me?"Tu peux le changer quand tu veux.":"Pas de compte, pas d’e-mail : juste un pseudo.")+'</span></div><input id="pP" maxlength="20" autocomplete="nickname" placeholder="Ton pseudo" aria-label="Ton pseudo" value="'+esc(me?me.pseudo:"")+'"><button class="btn y" type="submit"><span>'+(me?"Changer":"Rejoindre")+'</span></button></form>'+
-   '<div id="lbBox"><div class="empty">Chargement du classement…</div></div><div class="btns" style="margin-top:20px"><button class="btn y" id="lbR"><span>Actualiser</span></button><button class="btn g" id="bk"><span>Sommaire</span></button></div></div>';
-  $("#v-list #bk").onclick=menu;$("#lbR").onclick=()=>loadBoard();
+   '<div id="lbTabs">'+lbTabs()+'</div><div id="lbBox"><div class="empty">Chargement du classement…</div></div><div class="btns" style="margin-top:20px"><button class="btn y" id="lbR"><span>Actualiser</span></button><button class="btn g" id="bk"><span>Sommaire</span></button></div></div>';
+  $("#v-list #bk").onclick=menu;$("#lbR").onclick=()=>loadBoard();bindTabs();
   $("#pF").onsubmit=async e=>{e.preventDefault();if(joinBoard($("#pP").value)){await new Promise(r=>setTimeout(r,600));boardView();}else $("#pP").focus();};
   show("list");loadBoard();
 }
+async function fetchTab(){
+  if(LBT.d==="total")return rpc("get_board",{p_course:META.key});
+  const ts=LBT.t==="all"?Object.keys(TEMPO):[LBT.t];
+  const lists=await Promise.all(ts.map(t=>rpc("get_board",{p_course:modeKey(LBT.d,t)})));
+  if(lists.length===1)return lists[0];
+  const m=new Map();lists.flat().forEach(r=>{const o=m.get(r.player);
+    if(!o)m.set(r.player,Object.assign({},r,{tempos:[r.tempo]}));
+    else{o.xp+=r.xp;o.mastery=Math.max(o.mastery,r.mastery);o.chapters=Math.max(o.chapters,r.chapters);o.tempos.push(r.tempo);if(r.updated_at>o.updated_at){o.pseudo=r.pseudo;o.updated_at=r.updated_at;}}});
+  return [...m.values()].map(o=>Object.assign(o,{tempo:o.tempos.join(", ")})).sort((a,b)=>b.xp-a.xp||b.mastery-a.mastery);
+}
 async function loadBoard(){
   const box=$("#lbBox");if(!box)return;box.innerHTML='<div class="empty">Chargement du classement…</div>';
-  try{if(STORE.player)await boardSubmit(false);const rows=await rpc("get_board",{p_course:META.key});boardCache=rows;
-    if(!$("#lbBox"))return;
-    if(!rows.length){box.innerHTML='<div class="empty">Personne pour l’instant. Sois le premier barbare du classement !</div>';return;}
+  const tab=LBT.d+"|"+LBT.t;
+  try{if(STORE.player&&!loadBoard.synced){await boardSubmit(false,true);loadBoard.synced=true;}
+    const rows=await fetchTab();if(!$("#lbBox")||tab!==LBT.d+"|"+LBT.t)return;
+    const label=LBT.d==="total"?"":DIFF[LBT.d].n+(LBT.t==="all"?"":" · "+TEMPO[LBT.t].n);
+    if(!rows.length){box.innerHTML='<div class="empty">'+(label?"Personne n’a encore joué en "+esc(label)+". Lance une session dans ce mode pour prendre la première place !":"Personne pour l’instant. Sois le premier barbare du classement !")+'</div>';return;}
     const meId=STORE.player&&STORE.player.id;
-    box.innerHTML='<div class="lb">'+rows.map((r,i)=>'<div class="lbr'+(r.player===meId?" me":"")+(i<3?" top":"")+'"><span class="lbn">'+(i+1)+'</span><span class="lbp">'+esc(r.pseudo)+(r.player===meId?' <em>toi</em>':"")+'<small>'+esc([r.diff,r.tempo].filter(Boolean).join(" · "))+'</small></span><span class="lbs"><b>'+r.xp+'</b> XP</span><span class="lbs"><b>'+r.mastery+' %</b> maîtrise</span><span class="lbs lbc"><b>'+r.chapters+'/'+LEVELS.length+'</b> chap.</span></div>').join("")+'</div>';
+    const sub=r=>LBT.d==="total"?[r.diff,r.tempo].filter(Boolean).join(" · "):(LBT.t==="all"?r.tempo:"");
+    box.innerHTML='<div class="lb">'+rows.map((r,i)=>'<div class="lbr'+(r.player===meId?" me":"")+(i<3?" top":"")+'"><span class="lbn">'+(i+1)+'</span><span class="lbp">'+esc(r.pseudo)+(r.player===meId?' <em>toi</em>':"")+(sub(r)?'<small>'+esc(sub(r))+'</small>':"")+'</span><span class="lbs"><b>'+r.xp+'</b> XP</span><span class="lbs"><b>'+r.mastery+' %</b> maîtrise</span><span class="lbs lbc"><b>'+r.chapters+'/'+LEVELS.length+'</b> chap.</span></div>').join("")+'</div>';
   }catch(e){if($("#lbBox"))box.innerHTML='<div class="empty">Classement indisponible pour le moment (pas de connexion, ou page ouverte dans un lecteur qui bloque Internet). Ta progression, elle, est bien enregistrée.</div>';}
 }
+
 $("#home").onclick=()=>{R=null;S.setup?menu():titleScreen();};
 $("#modeB").onclick=()=>{R=null;settings();};
 $("#gearB").onclick=prefs;if(BOARD)$("#lbB").onclick=()=>{R=null;boardView();};else $("#lbB").remove();$("#bookB").onclick=()=>wiki(R&&R.cur?secFor(R.cur):undefined);
