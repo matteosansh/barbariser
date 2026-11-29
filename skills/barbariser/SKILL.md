@@ -50,7 +50,7 @@ Pars de `assets/demo-data.js` (un cours d'exemple complet) et remplace tout son 
 
 ```js
 /* ===== BARBARE : DONNÉES DU COURS (seul bloc à remplacer pour un autre cours) ===== */
-const META={course:"La Thermodynamique",titleLines:["La","Thermodynamique"],key:"thermo",credit:"Prénom Nom, 2026",sources:"tes CM, TD et TP"};
+const META={course:"La Thermodynamique",titleLines:["La","Thermodynamique"],key:"thermo",credit:"",sources:"tes CM, TD et TP"};
 const LEVELS=[ /* chapitres */ ];
 const EXTRA={};   // obligatoire, même vide : {idChapitre:[questions en plus]}
 const WIKI=[ /* tout le cours */ ];
