@@ -29,7 +29,7 @@ Le jeu est **un seul fichier HTML** : il s'ouvre dans n'importe quel navigateur,
 
 ## Installation
 
-Télécharge `barbariser.zip` depuis la [dernière version](https://github.com/matteosansh/barbariser/releases/latest), ou prends le dossier [`skills/barbariser`](skills/barbariser).
+Télécharge [`barbariser.zip`](https://github.com/matteosansh/barbariser/raw/main/dist/barbariser.zip), ou prends le dossier [`skills/barbariser`](skills/barbariser).
 
 - **Claude (web, bureau, mobile)** : dans les paramètres de Claude, va dans la section des compétences (Skills) et importe `barbariser.zip`. L'exécution de code doit être activée.
 - **Claude Code** : copie le dossier dans tes compétences :
