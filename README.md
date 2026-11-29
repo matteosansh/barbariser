@@ -1,4 +1,4 @@
-# Barbariser 🪓
+# <img src="docs/img/icone.svg" width="40" alt=""> Barbariser
 
 **Une compétence (skill) pour Claude qui transforme n'importe quel cours en jeu de révision.**
 

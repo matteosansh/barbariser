@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cpolygon%20points%3D%2712%2C1%2064%2C1%2052%2C63%200%2C63%27%20fill%3D%27%23ff2233%27/%3E%3Cpath%20d%3D%27M17%2031C7%2028%203%2017%207%205c3%2010%209%2016%2017%2018z%27%20fill%3D%27%23f7f5ef%27%20stroke%3D%27%230d0d0d%27%20stroke-width%3D%272.5%27/%3E%3Cpath%20d%3D%27M47%2031c10-3%2014-14%2010-26-3%2010-9%2016-17%2018z%27%20fill%3D%27%23f7f5ef%27%20stroke%3D%27%230d0d0d%27%20stroke-width%3D%272.5%27/%3E%3Cpath%20d%3D%27M14%2042c0-15%208-23%2018-23s18%208%2018%2023z%27%20fill%3D%27%230d0d0d%27/%3E%3Crect%20x%3D%2712%27%20y%3D%2740%27%20width%3D%2740%27%20height%3D%277%27%20fill%3D%27%23f7f5ef%27%20stroke%3D%27%230d0d0d%27%20stroke-width%3D%272.5%27/%3E%3Cpath%20d%3D%27M28%2044h8v15l-4%203-4-3z%27%20fill%3D%27%230d0d0d%27/%3E%3Ccircle%20cx%3D%2719%27%20cy%3D%2743.5%27%20r%3D%271.6%27%20fill%3D%27%230d0d0d%27/%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%2743.5%27%20r%3D%271.6%27%20fill%3D%27%230d0d0d%27/%3E%3C/svg%3E">
 <title>Barbare : Les Probabilités</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;800;900&display=swap" rel="stylesheet">
@@ -561,8 +562,10 @@ const THEMES={
  menthe:{n:"Menthe néon",acid:"#2ee6a8",ink:"#06130f",ink2:"#0f211b",paper:"#effff8"},
  rose:{n:"Rose bonbon",acid:"#ff5fa2",ink:"#120a10",ink2:"#22131e",paper:"#fff2f8"},
  papier:{n:"Encre sur papier",acid:"#e8202a",ink:"#f4f1ea",ink2:"#e4dfd4",paper:"#111111",light:1}};
+function favSvg(t){return "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><polygon points='12,1 64,1 52,63 0,63' fill='"+t.acid+"'/><path d='M17 31C7 28 3 17 7 5c3 10 9 16 17 18z' fill='"+t.paper+"' stroke='"+t.ink+"' stroke-width='2.5'/><path d='M47 31c10-3 14-14 10-26-3 10-9 16-17 18z' fill='"+t.paper+"' stroke='"+t.ink+"' stroke-width='2.5'/><path d='M14 42c0-15 8-23 18-23s18 8 18 23z' fill='"+t.ink+"'/><rect x='12' y='40' width='40' height='7' fill='"+t.paper+"' stroke='"+t.ink+"' stroke-width='2.5'/><path d='M28 44h8v15l-4 3-4-3z' fill='"+t.ink+"'/><circle cx='19' cy='43.5' r='1.6' fill='"+t.ink+"'/><circle cx='45' cy='43.5' r='1.6' fill='"+t.ink+"'/></svg>";}
+function setFav(t){let l=document.querySelector("link[rel~='icon']");if(!l){l=document.createElement("link");l.rel="icon";document.head.appendChild(l);}l.type="image/svg+xml";l.href="data:image/svg+xml,"+encodeURIComponent(favSvg(t));}
 function applyPrefs(){
-  const t=THEMES[STORE.theme]||THEMES.rouge,r=document.documentElement.style;
+  const t=THEMES[STORE.theme]||THEMES.rouge,r=document.documentElement.style;setFav(t);
   r.setProperty("--acid",t.acid);r.setProperty("--ink",t.ink);r.setProperty("--ink2",t.ink2);r.setProperty("--paper",t.paper);
   document.body.classList.toggle("light",!!t.light);document.body.classList.toggle("noanim",STORE.anim==="off");
 }
