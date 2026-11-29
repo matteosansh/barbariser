@@ -7,6 +7,8 @@ description: Transforme un cours (lien Moodle et/ou dossiers de CM, TD, TP) en j
 
 « Barbariser » = transformer un cours en jeu de révision **Barbare**. Le moteur du jeu est fourni dans `assets/template.html` et ne se réécrit pas : on écrit uniquement le bloc de données du cours, on assemble, on vérifie, on livre.
 
+Si les dossiers `assets/` et `scripts/` ne sont pas à côté de ce fichier (compétence enregistrée sans ses fichiers), récupère-les : `git clone --depth 1 https://github.com/matteosansh/barbariser` ; ils sont dans `barbariser/skills/barbariser/`.
+
 Le jeu obtenu contient :
 - un écran titre « BARBARE » + nom du cours, 8 thèmes de couleurs (engrenage), animations réglables ;
 - des sessions séparées par combinaison difficulté × rythme (case en haut à droite) :
