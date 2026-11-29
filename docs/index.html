@@ -319,6 +319,10 @@ a.wl:focus-visible{outline:2px solid currentColor;outline-offset:2px;text-decora
 .lbtabs.sub .lbt{font-family:Archivo;font-weight:800;font-size:14px;text-transform:none;min-height:40px;padding:6px 14px}
 .lbt:hover{border-color:var(--acid)}
 .lbt.on{background:var(--acid);color:var(--ink);border-color:var(--acid);box-shadow:5px 5px 0 var(--paper)}
+.bgp{display:block;height:6px;background:color-mix(in srgb,var(--paper) 15%,var(--ink));margin-top:8px;transform:skewX(-20deg)}
+.bgp>i{display:block;height:100%;background:var(--acid)}
+.bgn{display:block;font-size:12px;font-weight:800;color:var(--mute);margin-top:3px}
+.bg{opacity:.55}.bg.got{opacity:1}
 @media(max-width:700px){.ch{grid-template-columns:70px minmax(0,1fr);padding:12px 16px}.ch .code{font-size:30px}.mast{grid-column:1/-1;text-align:left}.res{grid-template-columns:1fr}.rk{font-size:160px;max-width:240px;margin:auto}.tf{grid-template-columns:1fr}.logo{font-size:22px}.pill{font-size:12px;padding:3px 9px;min-height:32px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;transition:none!important}.press{animation:none!important}}
 body.noanim *,body.noanim *::before,body.noanim *::after{animation-duration:1ms!important;animation-delay:0s!important;transition:none!important}
@@ -421,16 +425,48 @@ const TEMPO={
  tunnel:{n:"Tunnel",s:"2 semaines et +",days:14,learn:11,per:"d",d:"1 chapitre par jour pendant 11 jours, puis révisions. Chaque jour, toutes les questions vues reviennent : +1 de maîtrise par jour."}};
 const RANKS=[[0,"Gueux"],[300,"Pillard"],[700,"Guerrier"],[1200,"Berserker"],[1800,"Chef de horde"],[2600,"Barbare légendaire"]];
 const BADGES=[
-["first","1","Premier sang","Boucler ton premier chapitre"],
-["c5","×5","Combo ×5","5 bonnes réponses d'affilée"],
-["c15","×15","Combo ×15","15 bonnes réponses d'affilée"],
-["S","S","Rang S","Finir un chapitre sans aucune erreur"],
-["boss","TD","Boss tombé","Vaincre un premier TD ou TP"],
-["hc","1♥","Sans armure","Boucler un chapitre en Hardcore"],
-["all","11","Tout le cours","Boucler les 11 chapitres"],
-["carnet","0","Carnet à zéro","Corriger toutes tes erreurs"],
-["final","EX","Examen réussi","Réussir l'examen blanc"],
-["master","100","Maîtrise totale","Maîtriser les "+ALLQ.length+" questions"]];
+["Progression","first","1","Premier sang","Boucler ton premier chapitre"],
+["Progression","trio","3","Échauffement","Boucler 3 chapitres"],
+["Progression","half","6","Mi-parcours","Boucler 6 chapitres"],
+["Progression","all","11","Tout le cours","Boucler tous les chapitres"],
+["Progression","boss","TD","Boss tombé","Vaincre un premier TD ou TP"],
+["Progression","bosses","★","Chasseur de boss","Vaincre tous les TD et TP"],
+["Progression","final","EX","Examen réussi","Réussir l'examen blanc"],
+["Progression","finalS","EX★","Copie parfaite","Réussir l'examen blanc sans aucune erreur"],
+["Exploits","S","S","Rang S","Finir un chapitre sans aucune erreur"],
+["Exploits","S5","5S","Collectionneur de S","Obtenir le rang S sur 5 chapitres"],
+["Exploits","c5","×5","Combo ×5","5 bonnes réponses d'affilée"],
+["Exploits","c15","×15","Combo ×15","15 bonnes réponses d'affilée"],
+["Exploits","c30","×30","Déchaîné","30 bonnes réponses d'affilée"],
+["Exploits","hc","1♥","Sans armure","Boucler un chapitre en Hardcore"],
+["Exploits","sprint","»","Sprinteur","Boucler 3 chapitres le même jour"],
+["Exploits","calc","Σ","Calculatrice humaine","Réussir 20 calculs"],
+["Exploits","writer","✎","Plume barbare","Réussir 20 réponses écrites (Normale ou Hardcore)"],
+["Maîtrise","m25","25","Premières racines","25 % des questions maîtrisées"],
+["Maîtrise","m50","50","À moitié barbare","50 % des questions maîtrisées"],
+["Maîtrise","m75","75","Presque invincible","75 % des questions maîtrisées"],
+["Maîtrise","master","100","Maîtrise totale","Maîtriser toutes les questions"],
+["Maîtrise","carnet","0","Carnet à zéro","Corriger toutes tes erreurs"],
+["Maîtrise","fix20","20","Réparateur","Corriger 20 erreurs du carnet"],
+["Assiduité","q100","100","Centurion","Répondre à 100 questions"],
+["Assiduité","q500","500","Légionnaire","Répondre à 500 questions"],
+["Assiduité","xp1k","1k","Mille XP","Atteindre 1 000 XP"],
+["Assiduité","xp3k","3k","Trois mille XP","Atteindre 3 000 XP"],
+["Assiduité","d3","3j","Trois jours de suite","Jouer 3 jours d'affilée"],
+["Assiduité","d7","7j","Semaine de fer","Jouer 7 jours d'affilée"],
+["Assiduité","rev","↻","Révision du jour","Terminer une séance de révisions"],
+["Assiduité","rev5","5↻","Rituel","Faire des révisions 5 jours différents"],
+["Curiosité","wiki","Lu","Lecteur","Ouvrir le cours"],
+["Curiosité","wiki20","20","Rat de bibliothèque","Lire 20 sections différentes du cours"],
+["Curiosité","search","?","Enquêteur","Faire une recherche dans le cours"],
+["Curiosité","theme","◐","Styliste","Changer de thème de couleurs"],
+["Curiosité","kb","⌨","Sans souris","Répondre à 20 questions au clavier"],
+["Curiosité","early","☀","Lève-tôt","Réussir une question avant 8 h"],
+["Curiosité","night","☾","Oiseau de nuit","Réussir une question après 23 h"],
+["Curiosité","poly","3","Polyvalent","Jouer dans les 3 difficultés"],
+["Horde","join","♟","Membre de la horde","Rejoindre le classement"],
+["Horde","top3","3e","Podium","Être dans les 3 premiers du classement total"],
+["Horde","top1","1er","Chef de la horde","Être 1er du classement total"]].map(b=>b.slice(1).concat([b[0]]));
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -461,10 +497,23 @@ function hud(){
 }
 function toast(b){const t=document.createElement("div");t.className="toast";t.innerHTML="<b>Badge : "+esc(b[2])+"</b>"+esc(b[3]);document.body.appendChild(t);setTimeout(()=>t.remove(),3200);}
 function award(id){if(S.badges.includes(id))return;S.badges.push(id);save();setTimeout(()=>toast(BADGES.find(b=>b[0]===id)),500);}
-function badges(){const d=doneN();if(d>=1)award("first");if(d>=LEVELS.length)award("all");
-  if(S.best>=5)award("c5");if(S.best>=15)award("c15");if(LEVELS.some(l=>S.done[l.id]&&S.done[l.id].g==="S"))award("S");
-  if(LEVELS.some(l=>l.boss&&S.done[l.id]))award("boss");if(LEVELS.some(l=>S.done[l.id]&&S.done[l.id].hc))award("hc");if(S.done.final)award("final");
-  if(S.hadMiss&&!S.miss.length)award("carnet");if(mastered(ALLQ)===ALLQ.length)award("master");}
+const st=()=>{S.st=S.st||{};return S.st;};
+function bump(k,n){if(!S.setup)return;const o=st();o[k]=(o[k]||0)+(n||1);}
+function badges(){if(!S.setup)return;const d=doneN(),o=st(),p=pct(ALLQ);
+  const A=(c,id)=>{if(c)award(id);};
+  A(d>=1,"first");A(d>=3,"trio");A(d>=6,"half");A(d>=LEVELS.length,"all");
+  A(LEVELS.some(l=>l.boss&&S.done[l.id]),"boss");A(LEVELS.filter(l=>l.boss).every(l=>S.done[l.id]),"bosses");
+  A(S.done.final,"final");A(o.finalS,"finalS");
+  const nS=LEVELS.filter(l=>S.done[l.id]&&S.done[l.id].g==="S").length;A(nS>=1,"S");A(nS>=5,"S5");
+  A(S.best>=5,"c5");A(S.best>=15,"c15");A(S.best>=30,"c30");
+  A(LEVELS.some(l=>S.done[l.id]&&S.done[l.id].hc),"hc");A(o.sprint,"sprint");A((o.calc||0)>=20,"calc");A((o.free||0)>=20,"writer");
+  A(p>=25,"m25");A(p>=50,"m50");A(p>=75,"m75");A(mastered(ALLQ)===ALLQ.length,"master");
+  A(S.hadMiss&&!S.miss.length,"carnet");A((o.fix||0)>=20,"fix20");
+  A((o.ans||0)>=100,"q100");A((o.ans||0)>=500,"q500");A(S.xp>=1000,"xp1k");A(S.xp>=3000,"xp3k");
+  A(S.days>=3,"d3");A(S.days>=7,"d7");A((o.rev||0)>=1,"rev");A((o.revDays||[]).length>=5,"rev5");
+  A(o.wiki,"wiki");A((o.secs||[]).length>=20,"wiki20");A(o.search,"search");A(o.theme,"theme");A((o.kb||0)>=20,"kb");A(o.early,"early");A(o.night,"night");
+  A(new Set(Object.values(STORE.sessions||{}).filter(x=>(x.xp||0)>0).map(x=>x.diff)).size>=3,"poly");
+  A(STORE.player,"join");A(o.rank&&o.rank<=3,"top3");A(o.rank===1,"top1");}
 /* ---------- PLANNING ---------- */
 function plan(){
   const t=T(),d0=new Date(S.start||Date.now());d0.setHours(0,0,0,0);
@@ -522,7 +571,7 @@ function prefs(){
   const draw=()=>{ov.innerHTML='<div class="sheet"><div class="sh"><h2>Paramètres</h2><button class="x" id="pc" aria-label="Fermer">×</button></div><h3 class="gh">Thème</h3><div class="themes">'+
     Object.entries(THEMES).map(([k,t])=>'<button class="th'+((STORE.theme||"rouge")===k?" on":"")+'" data-k="'+k+'" aria-pressed="'+((STORE.theme||"rouge")===k)+'"><span class="sw" style="background:'+t.ink+'"><i style="background:'+t.acid+'"></i><i style="background:'+t.paper+'"></i></span><b>'+esc(t.n)+'</b></button>').join("")+
     '</div><h3 class="gh">Animations</h3><div class="seg"><button data-a="on" class="'+(STORE.anim!=="off"?"on":"")+'">Activées</button><button data-a="off" class="'+(STORE.anim==="off"?"on":"")+'">Réduites</button></div><h3 class="gh">Clavier</h3><p class="lead" style="font-size:14px;margin:0">Flèches : se déplacer entre les boutons · Entrée : valider · A à D ou 1 à 4 : choisir une réponse · Échap : revenir ou fermer · réponses écrites : Entrée révèle la correction, puis 1 ou 2 pour te noter.</p><p class="lead" style="margin-top:14px;font-size:14px">Le thème et les animations s’appliquent à toutes tes sessions.</p></div>';
-    ov.querySelectorAll(".th").forEach(b=>b.onclick=()=>{STORE.theme=b.dataset.k;persist();applyPrefs();draw();});
+    ov.querySelectorAll(".th").forEach(b=>b.onclick=()=>{STORE.theme=b.dataset.k;persist();applyPrefs();if(S.setup){st().theme=1;save();badges();}draw();});
     ov.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{STORE.anim=b.dataset.a;persist();applyPrefs();draw();});
     ov.querySelector("#pc").onclick=close;ov.querySelector("#pc").focus();};
   const close=()=>{ov.remove();document.removeEventListener("keydown",esck);};
@@ -559,10 +608,10 @@ function menu(){
     return '<button class="ch'+(l.boss?" boss":"")+(o&&!d?" open":"")+'" data-i="'+i+'" '+(o&&!d?"data-af ":"")+(o?"":"disabled")+' style="animation-delay:'+(i*45)+'ms"><span class="code">'+esc(l.code)+'</span><span><span class="nm">'+esc(l.name)+(today?' <span class="td">Aujourd’hui</span>':"")+'</span><br><span class="sb">'+esc(o?(l.id==="final"?"30 questions · "+(D().fin-1?(D().fin-1)+" erreurs max":"zéro faute"):l.alt):"Verrouillé : boucle le chapitre précédent")+'</span></span><span class="mast">'+(d&&d.g?'<span class="grade">'+d.g+'</span>':"")+'<span>Maîtrise '+pc+' %</span><span class="mbar"><i style="width:'+pc+'%"></i></span></span></button>';}).join("");
   $("#v-menu").innerHTML='<div class="head"><h1>Sommaire</h1></div>'+boardBanner()+planBox()+
   '<div class="tally"><div class="tile"><b>'+doneN()+'/'+LEVELS.length+'</b><span>chapitres bouclés</span></div><div class="tile"><b>'+mastered(ALLQ)+'/'+ALLQ.length+'</b><span>questions maîtrisées</span></div><div class="tile"><b>'+due+'</b><span>'+(T().per==="h"?"à réviser cette heure":"à réviser aujourd’hui")+'</span></div><div class="tile"><b>'+S.best+'</b><span>meilleur combo</span></div></div>'+
-  '<div class="btns"><button class="btn y" id="revB" '+(seenList().length?"":"disabled")+'><span>'+(due?"Révisions du jour ("+due+")":"Révision libre")+'</span></button><button class="btn" id="carB"><span>Carnet ('+S.miss.length+')</span></button><button class="btn g" id="bgB"><span>Badges '+S.badges.length+'/'+BADGES.length+'</span></button><button class="btn g" id="wkM"><span>Le cours</span></button>'+(BOARD?'<button class="btn g" id="lbM"><span>Classement</span></button>':'')+'<button class="btn g" id="setB"><span>Changer de session</span></button></div>'+
+  '<div class="btns"><button class="btn y" id="revB" '+(seenList().length?"":"disabled")+'><span>'+(due?"Révisions du jour ("+due+")":"Révision libre")+'</span></button><button class="btn" id="carB"><span>Carnet ('+S.miss.length+')</span></button><button class="btn g" id="bgB"><span>Succès '+S.badges.length+'/'+(BOARD?BADGES.length:BADGES.filter(b=>b[4]!=="Horde").length)+'</span></button><button class="btn g" id="wkM"><span>Le cours</span></button>'+(BOARD?'<button class="btn g" id="lbM"><span>Classement</span></button>':'')+'</div>'+
   '<div class="menu" style="margin-top:26px">'+rows+'</div>';
   document.querySelectorAll(".ch").forEach(b=>b.onclick=()=>lesson(+b.dataset.i));
-  $("#revB").onclick=()=>run(null,"review");$("#carB").onclick=carnet;$("#bgB").onclick=badgeView;$("#setB").onclick=settings;$("#wkM").onclick=()=>wiki();if($("#lbM"))$("#lbM").onclick=boardView;bindBanner();
+  $("#revB").onclick=()=>run(null,"review");$("#carB").onclick=carnet;$("#bgB").onclick=badgeView;$("#wkM").onclick=()=>wiki();if($("#lbM"))$("#lbM").onclick=boardView;bindBanner();
   hud();show("menu");
 }
 /* ---------- FICHE ---------- */
@@ -637,13 +686,15 @@ function check(){
 function apply(ok,right){
   const q=R.cur;R.done=true;R.queue.shift();
   const d=new Date().toISOString().slice(0,10);if(S.last!==d){S.days=S.last===new Date(Date.now()-DAY).toISOString().slice(0,10)?S.days+1:1;S.last=d;}
-  const box=S.box[q.id]||{b:0,p:""};let up=false;
+  const box=S.box[q.id]||{b:0,p:""};let up=false;bump("ans");if(R.kbUsed){bump("kb");R.kbUsed=false;}
   if(ok){
     R.ok++;R.combo++;R.top=Math.max(R.top,R.combo);S.best=Math.max(S.best,R.combo);
     if(!R.firstTry[q.id]&&box.p!==period()){box.b=Math.min(3,box.b+1);box.p=period();up=true;}
     const mult=(R.diff==="hardcore"?1.6:R.diff==="normale"?1.3:1)*(1+Math.min(2,Math.floor((R.combo-1)/3)*.5));
     const g=Math.round((R.mode==="final"?20:R.l&&R.l.boss?15:10)*mult);R.gain+=g;S.xp+=g;
-    if(R.mode==="carnet"||box.b>=3)S.miss=S.miss.filter(x=>x!==q.id);
+    if((R.mode==="carnet"||box.b>=3)&&S.miss.includes(q.id)){S.miss=S.miss.filter(x=>x!==q.id);bump("fix");}
+    if(q.n!==undefined)bump("calc");if(q.o&&DIFF[R.diff].free)bump("free");
+    {const h=new Date().getHours();if(h<8&&h>=4)st().early=1;if(h>=23||h<4)st().night=1;}
     stamp(true,R.combo>=3?"combo ×"+R.combo:"+"+g+" XP");
   }else{
     R.err++;R.combo=0;if(R.max)R.lives--;R.firstTry[q.id]=1;box.b=0;box.p="";
@@ -661,6 +712,9 @@ function apply(ok,right){
 }
 function end(win){
   const l=R.l,m=R.mode;let bonus=0,g=win?(R.err===0?"S":R.err<=1?"A":R.err<=3?"B":"C"):"D";
+  if(m==="review"&&R.ok){bump("rev");const td=new Date().toDateString(),o=st();o.revDays=o.revDays||[];if(!o.revDays.includes(td))o.revDays.push(td);}
+  if(win&&m==="final"&&R.err===0)st().finalS=1;
+  if(win&&m==="level"&&!S.done[l.id]){const td=new Date().toDateString(),o=st();o.dayCh=o.dayCh&&o.dayCh.d===td?o.dayCh:{d:td,n:0};o.dayCh.n++;if(o.dayCh.n>=3)o.sprint=1;}
   if(win&&(m==="level"||m==="final")){const p=S.done[l.id];const order="DCBAS";
     bonus=Math.round(((!p?(l.boss?120:60):0)+(p&&order.indexOf(g)>order.indexOf(p.g)?40:0))*(R.diff==="hardcore"?1.6:R.diff==="normale"?1.3:1));
     S.done[l.id]={g:p&&order.indexOf(p.g)>order.indexOf(g)?p.g:g,hc:(p&&p.hc)||R.diff==="hardcore"};S.xp+=bonus;}
@@ -685,7 +739,12 @@ function carnet(){
   $("#v-list #bk").onclick=menu;if($("#v-list #go"))$("#v-list #go").onclick=()=>run(null,"carnet");show("list");
 }
 function badgeView(){
-  $("#v-list").innerHTML='<div class="pnl" style="max-width:980px"><span class="tag">Badges</span><h2>'+S.badges.length+' sur '+BADGES.length+'</h2><div class="bgs">'+BADGES.map(b=>'<div class="bg'+(S.badges.includes(b[0])?" got":"")+'"><div class="md">'+esc(b[1])+'</div><div><b>'+esc(b[2])+'</b><br><span>'+esc(b[3])+'</span></div></div>').join("")+'</div><div class="btns" style="margin-top:24px"><button class="btn y" id="bk"><span>Sommaire</span></button></div></div>';
+  const o=S.st||{},prog={calc:[o.calc,20],writer:[o.free,20],fix20:[o.fix,20],q100:[o.ans,100],q500:[o.ans,500],xp1k:[S.xp,1000],xp3k:[S.xp,3000],d3:[S.days,3],d7:[S.days,7],rev5:[(o.revDays||[]).length,5],wiki20:[(o.secs||[]).length,20],kb:[o.kb,20],c30:[S.best,30],S5:[LEVELS.filter(l=>S.done[l.id]&&S.done[l.id].g==="S").length,5],m25:[pct(ALLQ),25],m50:[pct(ALLQ),50],m75:[pct(ALLQ),75],master:[pct(ALLQ),100]};
+  const LIST=BADGES.filter(b=>BOARD||b[4]!=="Horde"),cats=[...new Set(LIST.map(b=>b[4]))];
+  $("#v-list").innerHTML='<div class="pnl" style="max-width:1040px"><span class="tag">Succès</span><h2>'+S.badges.filter(id=>LIST.some(b=>b[0]===id)).length+' sur '+LIST.length+'</h2><p class="lead">Les succès sont propres à chaque session.</p>'+cats.map(c=>'<h3 class="gh">'+esc(c)+'</h3><div class="bgs">'+BADGES.filter(b=>b[4]===c).map(b=>{const got=S.badges.includes(b[0]),pr=prog[b[0]];
+    const bar=!got&&pr?'<i class="bgp"><i style="width:'+Math.min(100,Math.round((pr[0]||0)/pr[1]*100))+'%"></i></i><small class="bgn">'+Math.min(pr[0]||0,pr[1])+' / '+pr[1]+'</small>':"";
+    return '<div class="bg'+(got?" got":"")+'"><div class="md">'+esc(b[1])+'</div><div><b>'+esc(b[2])+'</b><br><span>'+esc(b[3])+'</span>'+bar+'</div></div>';}).join("")+'</div>').join("")+
+  '<div class="btns" style="margin-top:24px"><button class="btn y" id="bk"><span>Sommaire</span></button></div></div>';
   $("#v-list #bk").onclick=menu;show("list");
 }
 document.addEventListener("keydown",e=>{
@@ -698,11 +757,12 @@ document.addEventListener("keydown",e=>{
   if(R.phase==="judge"){if(e.key==="1")judge(true);if(e.key==="2")judge(false);return;}
   if(e.key==="Enter"&&tag==="TEXTAREA"&&e.shiftKey)return;
   if(e.key==="Enter"){const a=document.activeElement;
-    if(a&&a.classList.contains("opt")&&!R.done){e.preventDefault();pick(+a.dataset.k);check();return;}
+    if(a&&a.classList.contains("opt")&&!R.done){e.preventDefault();R.kbUsed=true;pick(+a.dataset.k);check();return;}
+    if(!R.done)R.kbUsed=true;
     if(a&&(a.classList.contains("wl")||a.id==="wkQ"||a.id==="quit"))return;
     const b=$("#act");if(b&&!b.disabled&&b.style.display!=="none"){e.preventDefault();b.click();}return;}
   if(R.done||!R.opts||tag==="INPUT"||tag==="TEXTAREA")return;
-  const m={"1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3}[e.key.toLowerCase()];if(m!==undefined&&m<R.opts.length)pick(m);
+  const m={"1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3}[e.key.toLowerCase()];if(m!==undefined&&m<R.opts.length){R.kbUsed=true;pick(m);}
 });
 /* ---------- NAVIGATION AUX FLÈCHES ---------- */
 document.addEventListener("keydown",e=>{
@@ -769,9 +829,10 @@ function wiki(target){
     wk.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();if(document.activeElement.id==="wkS"&&$("#wkS").value){$("#wkS").value="";search("");}else closeWiki();}});
   }
   go(target||(WK.page?WK.page.sections[0].id:WIKI[0].sections[0].id));
+  if(S.setup){st().wiki=1;save();badges();}
 }
 function go(id){
-  const x=SEC[id];if(!x)return;const p=x.page;if(WK.hist[WK.hist.length-1]!==id)WK.hist.push(id);$("#wkB").disabled=WK.hist.length<2;
+  const x=SEC[id];if(!x)return;const p=x.page;if(S.setup){const o=st();o.secs=o.secs||[];if(!o.secs.includes(id)){o.secs.push(id);save();badges();}}if(WK.hist[WK.hist.length-1]!==id)WK.hist.push(id);$("#wkB").disabled=WK.hist.length<2;
   $("#wkN").innerHTML=WIKI.map(w=>'<div class="wkp'+(w===p?" on":"")+'"><button class="wkpb" data-s="'+w.sections[0].id+'"><b>'+esc(w.code)+'</b> '+esc(w.title)+'</button>'+(w===p?'<div class="wks">'+w.sections.map(z=>'<button class="wksb'+(z.id===id?" on":"")+'" data-s="'+z.id+'">'+esc(z.h)+'</button>').join("")+'</div>':"")+'</div>').join("");
   const A=$("#wkA");
   if(WK.page!==p||A.dataset.mode!=="page"){WK.page=p;A.dataset.mode="page";
@@ -783,7 +844,7 @@ function go(id){
 }
 function search(qs){
   const q=norm(qs.trim()),A=$("#wkA");if(!q){A.dataset.mode="";WK.page=null;go(WK.hist[WK.hist.length-1]||WIKI[0].sections[0].id);return;}
-  const hits=Object.values(SEC).filter(x=>SECTXT[x.id].includes(q));A.dataset.mode="search";
+  const hits=Object.values(SEC).filter(x=>SECTXT[x.id].includes(q));if(S.setup&&q.length>=3&&!st().search){st().search=1;save();badges();}A.dataset.mode="search";
   A.innerHTML='<header class="wkh"><h3>'+hits.length+' résultat'+(hits.length>1?"s":"")+' pour « '+esc(qs.trim())+' »</h3></header>'+(hits.length?'<div class="list">'+hits.map(x=>{const t=x.b.replace(/\n/g," ");const i=norm(t).indexOf(q);const sn=i<0?t.slice(0,140):(i>50?"…":"")+t.slice(Math.max(0,i-50),i+110)+"…";return '<button class="li sw" data-s="'+x.id+'"><small>'+esc(x.page.code+" · "+x.h)+'</small>'+esc(sn)+'</button>';}).join("")+'</div>':'<div class="empty">Aucun passage ne contient ce mot.</div>');
   A.scrollTop=0;A.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{$("#wkS").value="";A.dataset.mode="";WK.page=null;go(b.dataset.s);});
 }
@@ -814,7 +875,7 @@ async function boardSubmit(announce,all){
     if(announce&&S.setup){const p=STORE.player;
       const [tot,mode]=await Promise.all([rpc("get_board",{p_course:META.key}),rpc("get_board",{p_course:modeKey(S.diff,S.tempo)})]);
       const i=tot.findIndex(r=>r.player===p.id),j=mode.findIndex(r=>r.player===p.id);
-      if(i>=0){const prev=STORE.lastRank;STORE.lastRank=i+1;persist();const t=document.createElement("div");t.className="toast";
+      if(i>=0){const prev=STORE.lastRank;STORE.lastRank=i+1;persist();st().rank=i+1;save();badges();const t=document.createElement("div");t.className="toast";
         const ord=n=>n+(n===1?"er":"e");
         t.innerHTML="<b>Classement : "+ord(i+1)+" sur "+tot.length+"</b>"+(j>=0?ord(j+1)+" en "+esc(D().n+" · "+T().n)+". ":"")+(prev&&prev>i+1?"Tu gagnes "+(prev-i-1)+" place"+(prev-i-1>1?"s":"")+" !":(i===0?"Tu mènes la horde.":"Encore "+(tot[i-1].xp-tot[i].xp+1)+" XP pour passer devant "+esc(tot[i-1].pseudo)+"."));
         document.body.appendChild(t);setTimeout(()=>t.remove(),4000);}}
@@ -824,7 +885,7 @@ function joinBoard(pseudo){
   pseudo=cleanPseudo(pseudo);if(pseudo.length<2)return false;
   if(!STORE.player){const a=new Uint8Array(24);crypto.getRandomValues(a);STORE.player={id:crypto.randomUUID(),secret:[...a].map(x=>x.toString(16).padStart(2,"0")).join(""),pseudo};}
   else STORE.player.pseudo=pseudo;
-  STORE.boardSkip=false;persist();boardSubmit(false,true);return true;
+  STORE.boardSkip=false;persist();save();badges();boardSubmit(false,true);return true;
 }
 function boardBanner(){
   if(!BOARD||STORE.player||STORE.boardSkip)return "";

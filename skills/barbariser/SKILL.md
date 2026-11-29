@@ -14,7 +14,7 @@ Le jeu obtenu contient :
 - des sessions séparées par combinaison difficulté × rythme (case en haut à droite) :
   - difficultés : Facile (QCM, 3 vies), Normale (réponses écrites puis auto-évaluation, 3 vies), Hardcore (1 vie) ;
   - rythmes : Express (1 jour), Normal (7 jours), Tunnel (2 semaines) ;
-- un chapitre par document (CM = chapitre, TD et TP = boss), avec fiche de cours puis défi, XP, combos, rangs, badges, carnet d'erreurs et examen blanc final ;
+- un chapitre par document (CM = chapitre, TD et TP = boss), avec fiche de cours puis défi, XP, combos, rangs, 42 succès (progression, exploits, maîtrise, assiduité, curiosité, horde), carnet d'erreurs et examen blanc final ;
 - une maîtrise par question : +1 par jour (par heure en Express), 3/3 = maîtrisée. Chaque jour, toutes les questions déjà vues reviennent en révision ;
 - un wiki contenant **tout** le cours : mots en gras cliquables vers leur définition, recherche, bouton « Voir le cours » dans chaque question ;
 - une navigation entièrement au clavier : flèches, Entrée, A à D ou 1 à 4, Échap.

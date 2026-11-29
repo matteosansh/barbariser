@@ -18,7 +18,7 @@ Donne à Claude le lien de ton cours sur Moodle et/ou tes fichiers (CM, TD, TP),
 | **Sessions** | chaque combinaison difficulté × rythme garde sa propre progression ; on passe de l'une à l'autre depuis la case en haut à droite. |
 | **Vraie maîtrise** | une question n'est maîtrisée qu'après 3 bonnes réponses sur 3 jours différents. Chaque jour, toutes les questions vues reviennent. |
 | **Wiki du cours** | tout le cours, avec les formules et les corrections. Les mots en gras mènent à leur définition, et le bouton « Voir le cours » de chaque question ouvre la bonne section. |
-| **Jeu** | XP, combos, rangs (de Gueux à Barbare légendaire), badges, carnet d'erreurs, examen blanc final. |
+| **Jeu** | XP, combos, rangs (de Gueux à Barbare légendaire), 42 succès en 6 catégories avec barres de progression, carnet d'erreurs, examen blanc final. |
 | **Classement de la promo** | optionnel : chacun choisit un pseudo, et tous ceux qui jouent avec le même lien apparaissent dans un classement (XP, maîtrise, chapitres), avec un onglet Total et un onglet par difficulté, filtrable par rythme. Base gratuite Supabase, sans compte pour les joueurs. |
 | **Confort** | 8 thèmes de couleurs, animations réductibles, entièrement jouable au clavier (flèches, Entrée, A à D, Échap). |
 
