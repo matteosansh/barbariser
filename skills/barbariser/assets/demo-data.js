@@ -1,0 +1,58 @@
+/* ===== BARBARE : DONNÉES DU COURS (seul bloc à remplacer pour un autre cours) ===== */
+/* Cours d'exemple, inventé pour la démonstration. Remplace tout ce bloc par les données de ton cours. */
+const META={course:"Les Probabilités",titleLines:["Les","Probabilités"],key:"demo-proba",credit:"Cours d'exemple",sources:"un cours d'exemple"};
+const LEVELS=[
+{id:"cm1",code:"CM1",name:"Événements et probabilités",alt:"Camp de base",boss:0,
+lesson:[
+["Univers et événements","L'univers Ω est l'ensemble des issues possibles d'une expérience. Un événement est une partie de Ω. Exemple : pour un dé, Ω = {1, 2, 3, 4, 5, 6} et « obtenir un nombre pair » = {2, 4, 6}."],
+["Probabilité","Une probabilité P associe à chaque événement un nombre entre 0 et 1, avec P(Ω) = 1. En cas d'équiprobabilité : P(A) = nombre d'issues favorables / nombre d'issues possibles."],
+["Complémentaire et réunion","P(Ā) = 1 − P(A). P(A ∪ B) = P(A) + P(B) − P(A ∩ B). Si A et B sont incompatibles, P(A ∩ B) = 0."],
+["Indépendance","A et B sont indépendants si P(A ∩ B) = P(A) × P(B) : savoir que A s'est produit ne change pas la probabilité de B."]],
+qs:[
+{q:"On lance un dé équilibré. Quelle est la probabilité d'obtenir un nombre pair ? (décimal)",n:0.5,t:0.001,e:"3 issues favorables (2, 4, 6) sur 6 : 3/6 = 0,5."},
+{q:"Si P(A) = 0,3, combien vaut P(Ā) ?",n:0.7,t:0.001,e:"P(Ā) = 1 − P(A) = 0,7."},
+{q:"Quelle formule donne P(A ∪ B) dans le cas général ?",o:["P(A) + P(B) − P(A ∩ B)","P(A) + P(B)","P(A) × P(B)","P(A) − P(B)"],e:"On retire P(A ∩ B), compté deux fois."},
+{q:"Deux événements sont indépendants si…",o:["P(A ∩ B) = P(A) × P(B)","P(A ∩ B) = 0","P(A) = P(B)","P(A ∪ B) = 1"],e:"P(A ∩ B) = 0 correspond aux événements incompatibles, pas indépendants."},
+{tf:false,q:"Vrai ou faux : deux événements incompatibles de probabilités non nulles sont indépendants.",e:"Faux : P(A ∩ B) = 0 alors que P(A) × P(B) > 0."},
+{q:"Que vaut P(Ω) ?",n:1,t:0,e:"L'univers est certain : sa probabilité vaut 1."}]},
+{id:"td1",code:"TD1",name:"Probabilités conditionnelles",alt:"Boss · Le test de dépistage",boss:1,
+lesson:[
+["Probabilité conditionnelle","P(A | B) = P(A ∩ B) / P(B), avec P(B) > 0 : probabilité de A sachant que B est réalisé."],
+["Formule des probabilités totales","Si B et B̄ partitionnent Ω : P(A) = P(A | B) P(B) + P(A | B̄) P(B̄)."],
+["Formule de Bayes","P(B | A) = P(A | B) P(B) / P(A). Elle permet d'inverser le conditionnement."]],
+qs:[
+{q:"P(A ∩ B) = 0,12 et P(B) = 0,4. Combien vaut P(A | B) ?",n:0.3,t:0.001,e:"0,12 / 0,4 = 0,3."},
+{q:"Maladie : P(M) = 0,01 ; test positif si malade : 0,99 ; positif si sain : 0,05. P(positif) ? (4 décimales)",n:0.0594,t:0.0001,e:"0,99 × 0,01 + 0,05 × 0,99 = 0,0099 + 0,0495 = 0,0594."},
+{q:"Même test : P(malade | positif) ? (3 décimales)",n:0.167,t:0.002,e:"Bayes : 0,0099 / 0,0594 ≈ 0,167. Un test positif ne signifie pas qu'on est malade quand la maladie est rare."},
+{q:"À quoi sert la formule de Bayes ?",o:["Inverser le conditionnement : passer de P(A | B) à P(B | A)","Calculer P(A ∪ B)","Vérifier l'indépendance","Calculer une espérance"],e:"Elle relie les deux conditionnements via P(A) et P(B)."}]}
+];
+const EXTRA={};
+const WIKI=[
+{id:"cm1",code:"CM1",title:"Événements et probabilités",sections:[
+{id:"cm1-univers",h:"1. Univers et événements",b:`L'univers Ω est l'ensemble des issues possibles d'une expérience aléatoire. Un événement est une partie de Ω.
+Exemple : pour un dé à six faces, Ω = {1, 2, 3, 4, 5, 6}.
+- Événement certain : Ω.
+- Événement impossible : ∅.
+- Événements incompatibles : A ∩ B = ∅.`},
+{id:"cm1-proba",h:"2. Probabilité",b:`Une probabilité associe à chaque événement A un nombre P(A) entre 0 et 1, avec P(Ω) = 1.
+## Équiprobabilité
+$ P(A) = nombre d'issues favorables / nombre d'issues possibles
+## Complémentaire
+$ P(Ā) = 1 − P(A)`},
+{id:"cm1-reunion",h:"3. Réunion de deux événements",b:`$ P(A ∪ B) = P(A) + P(B) − P(A ∩ B)
+On retire l'intersection, comptée deux fois. Si les événements sont incompatibles, P(A ∪ B) = P(A) + P(B).`},
+{id:"cm1-indep",h:"4. Indépendance",b:`A et B sont indépendants si :
+$ P(A ∩ B) = P(A) × P(B)
+Ne pas confondre avec des événements incompatibles : deux événements incompatibles de probabilité non nulle ne sont jamais indépendants.`}]},
+{id:"td1",code:"TD1",title:"Probabilités conditionnelles",sections:[
+{id:"td1-cond",h:"1. Probabilité conditionnelle",b:`$ P(A | B) = P(A ∩ B) / P(B), avec P(B) > 0
+Exemple : P(A ∩ B) = 0,12 et P(B) = 0,4 donnent P(A | B) = 0,3.`},
+{id:"td1-totales",h:"2. Formule des probabilités totales",b:`Si B et B̄ forment une partition de l'univers :
+$ P(A) = P(A | B) P(B) + P(A | B̄) P(B̄)`},
+{id:"td1-bayes",h:"3. Formule de Bayes et test de dépistage",b:`$ P(B | A) = P(A | B) P(B) / P(A)
+Exercice : P(M) = 0,01, P(+ | M) = 0,99, P(+ | M̄) = 0,05.
+- P(+) = 0,99 × 0,01 + 0,05 × 0,99 = 0,0594 (probabilités totales).
+- P(M | +) = 0,0099 / 0,0594 ≈ 0,167.
+Quand la maladie est rare, la plupart des tests positifs sont des faux positifs.`}]}
+];
+const GLOSS=[["univers","cm1-univers"],["événement","cm1-univers"],["incompatibles","cm1-univers"],["probabilité","cm1-proba"],["équiprobabilité","cm1-proba"],["complémentaire","cm1-proba"],["indépendants","cm1-indep"],["indépendance","cm1-indep"],["probabilité conditionnelle","td1-cond"],["sachant","td1-cond"],["probabilités totales","td1-totales"],["partition","td1-totales"],["Bayes","td1-bayes"],["faux positifs","td1-bayes"]];

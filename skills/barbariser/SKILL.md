@@ -1,0 +1,134 @@
+---
+name: barbariser
+description: Transforme un cours (lien Moodle et/ou dossiers de CM, TD, TP) en jeu de révision « Barbare : Nom du cours » avec chapitres, QCM, questions-réponses, mode hardcore, planning de révision et wiki complet cliquable.
+---
+
+# Barbariser un cours
+
+« Barbariser » = transformer un cours en jeu de révision **Barbare**. Le moteur du jeu est fourni dans `assets/template.html` et ne se réécrit pas : on écrit uniquement le bloc de données du cours, on assemble, on vérifie, on livre.
+
+Le jeu obtenu contient :
+- un écran titre « BARBARE » + nom du cours, 8 thèmes de couleurs (engrenage), animations réglables ;
+- des sessions séparées par combinaison difficulté × rythme (case en haut à droite) :
+  - difficultés : Facile (QCM, 3 vies), Normale (réponses écrites puis auto-évaluation, 3 vies), Hardcore (1 vie) ;
+  - rythmes : Express (1 jour), Normal (7 jours), Tunnel (2 semaines) ;
+- un chapitre par document (CM = chapitre, TD et TP = boss), avec fiche de cours puis défi, XP, combos, rangs, badges, carnet d'erreurs et examen blanc final ;
+- une maîtrise par question : +1 par jour (par heure en Express), 3/3 = maîtrisée. Chaque jour, toutes les questions déjà vues reviennent en révision ;
+- un wiki contenant **tout** le cours : mots en gras cliquables vers leur définition, recherche, bouton « Voir le cours » dans chaque question ;
+- une navigation entièrement au clavier : flèches, Entrée, A à D ou 1 à 4, Échap.
+
+Parle à l'utilisateur dans sa langue (le jeu est en français). Tiens une liste de tâches visible.
+
+## 1. Récupérer le cours
+
+Si l'utilisateur ne donne ni lien ni fichier, demande-lui le lien Moodle (ou d'une autre plateforme) et/ou les fichiers.
+
+### Dossiers ou fichiers (le plus fiable)
+- Fichiers joints : lis-les avec les outils adaptés au format (PDF, PPTX, DOCX).
+- Dossier sur l'ordinateur de l'utilisateur : demande l'accès, copie les fichiers dans ton espace de travail, puis extrais le texte avec `pdftotext -layout` ou `pypdf`.
+
+### Lien Moodle
+1. Ouvre le lien dans un nouvel onglet du navigateur de l'utilisateur (il est déjà connecté). Ne demande jamais son mot de passe.
+2. Liste les ressources avec du JavaScript dans la page : les liens `a[href*="/mod/resource/"]`, `/mod/page/`, `/mod/folder/` et `/mod/quiz/`, avec leur texte et leur section (CM, TD, TP…).
+3. Résous chaque fichier : `fetch('/mod/resource/view.php?id=ID&redirect=1')`, puis lis `r.url` et l'en-tête `content-type`.
+4. Extrais le texte sans injecter de script distant dans la page :
+   - pages Moodle : lecture du texte de la page ;
+   - PDF : colle le contenu de `scripts/moodle_pdf_extract.js` dans la page Moodle, puis appelle `await pdfText(url)` ;
+   - quiz : seulement si la relecture est autorisée, sinon signale-le.
+5. Les sorties JavaScript longues sont tronquées, et les chaînes contenant `=`, `&` ou `;` peuvent être bloquées. Appelle plutôt `showText(titre, texte)`, qui écrit le texte dans la page, puis lis la page avec l'outil de lecture de texte. Un ou deux documents à la fois.
+6. Ferme les onglets que tu as ouverts.
+
+Les formules sortent souvent vides (images, polices mathématiques) : reconstitue-les à partir du contexte. Si un PDF reste illisible, demande le fichier ou l'accès au dossier.
+
+## 2. Écrire `data.js`
+
+Pars de `assets/demo-data.js` (un cours d'exemple complet) et remplace tout son contenu. Six constantes, dans cet ordre, avec la première ligne identique :
+
+```js
+/* ===== BARBARE : DONNÉES DU COURS (seul bloc à remplacer pour un autre cours) ===== */
+const META={course:"La Thermodynamique",titleLines:["La","Thermodynamique"],key:"thermo",credit:"Prénom Nom, 2026",sources:"tes CM, TD et TP"};
+const LEVELS=[ /* chapitres */ ];
+const EXTRA={};   // obligatoire, même vide : {idChapitre:[questions en plus]}
+const WIKI=[ /* tout le cours */ ];
+const GLOSS=[ /* ["terme","idSection"] */ ];
+```
+
+### META
+- `course` : nom du cours avec son article. Le jeu s'appellera « Barbare : » suivi de ce nom.
+- `titleLines` : 2 ou 3 morceaux affichés en grand sur l'écran titre ; le dernier est dessiné en contour.
+- `key` : identifiant court, sans espace, propre à ce cours. Il sépare les sauvegardes. Ne le change jamais pour un jeu déjà diffusé.
+- `credit` : enseignant et année, ou `""`. Il s'affiche sous la forme « D'après le CM1 — … ».
+- `sources` : par exemple « tes CM, TD et TP ».
+
+### LEVELS : un chapitre par document
+
+```js
+{id:"cm1",code:"CM1",name:"Titre court",alt:"Sous-titre",boss:0,
+ lesson:[["Titre de la carte","2 à 4 phrases claires, formules en Unicode."], …],
+ qs:[ … ]}
+```
+
+- Un niveau par CM (`boss:0`) et un par TD ou TP (`boss:1`, avec un `alt` commençant par « Boss · »).
+- L'ordre du tableau donne l'ordre de progression : place chaque TD ou TP juste après les CM dont il dépend. L'examen final est ajouté automatiquement.
+- `lesson` : 4 à 6 cartes « à retenir », compréhensibles par un débutant.
+- `qs` : 12 à 18 questions par chapitre, qui couvrent tout le document : définitions, formules, interprétations, pièges, exercices, code. Trois formes possibles :
+  - **QCM** : `{q:"…",o:["bonne réponse","leurre","leurre","leurre"],e:"explication"}`.
+    - La **première option est la bonne** ; les options sont mélangées à l'affichage.
+    - Prévois 4 options (2 sont permises pour un choix binaire), avec des leurres plausibles.
+    - La bonne réponse doit se comprendre seule : en mode Normale, elle est affichée comme « réponse attendue ».
+  - **Calcul** : `{q:"… (2 décimales)",n:0.917,t:0.002,e:"détail du calcul"}`.
+    - `t` est la tolérance (0 pour un entier). Précise l'arrondi ou l'unité dans l'énoncé.
+    - En mode Facile, le moteur génère lui-même les leurres numériques.
+    - Recalcule chaque résultat avec du code avant de l'écrire.
+  - **Vrai ou faux** : `{tf:true,q:"Vrai ou faux : …",e:"…"}`. À utiliser avec parcimonie.
+- `e` : 1 ou 2 phrases qui expliquent pourquoi la réponse est la bonne, sans simplement la répéter.
+
+### WIKI : le cours entier
+Une page par chapitre, **avec le même `id` que le niveau** : le bouton « Voir le cours » cherche la page de l'`id` du niveau.
+
+```js
+{id:"cm1",code:"CM1",title:"Titre complet",sections:[{id:"cm1-notion",h:"2. Notion",b:`texte`}, …]}
+```
+
+Dans `b`, chaque ligne forme un bloc :
+- `## Sous-titre` : sous-titre ;
+- `- élément` : élément de liste ;
+- `$ formule` : formule encadrée, écrite en Unicode (β̂ = (XᵀX)⁻¹Xᵀy, Σ, √, ≤, ‖w‖, x², σ…) ;
+- `> code` : ligne de code (les lignes consécutives sont regroupées) ;
+- toute autre ligne non vide : paragraphe.
+
+Le contenu doit être **fidèle et complet** : toutes les diapositives, tous les exercices avec leur correction, le code des TP, le tout réécrit proprement. N'invente rien qui sorte du cours. Prévois 6 à 15 sections par document, avec des ids uniques. N'utilise jamais d'accent grave (`) dans `b`.
+
+### GLOSS : les mots cliquables
+Ce sont des paires `["terme tel qu'il apparaît","idSection"]`. Prévois 100 à 160 entrées pour un cours complet :
+- les notions, sigles, noms de méthodes et fonctions de code importantes ;
+- leurs variantes (singulier et pluriel, sigle et nom long).
+
+Le moteur met en gras la première occurrence de chaque terme dans une section, et ne fait jamais pointer une section vers elle-même.
+
+## 3. Assembler, vérifier
+
+```bash
+python3 scripts/assemble.py data.js barbare.html          # injecte data.js dans assets/template.html
+node scripts/validate.mjs barbare.html                    # syntaxe + cohérence des données
+python3 scripts/smoke_test.py barbare.html --shots captures   # Playwright (ajoute --chrome CHEMIN si besoin)
+```
+
+`validate.mjs` vérifie :
+- chaque niveau a une page de wiki du même id ;
+- chaque terme du glossaire pointe vers une section qui existe ;
+- les ids sont uniques ;
+- les options des QCM et les nombres des calculs sont bien formés.
+
+`smoke_test.py` joue une partie en Facile (questions, wiki, lien en gras), puis en Normale au clavier, sur ordinateur et sur mobile, et enregistre des captures. Regarde ces captures, puis corrige jusqu'à zéro erreur. Ne modifie ni le CSS ni le moteur.
+
+## 4. Livrer
+
+- Si tu peux publier une page web (artifact, hébergement), publie `barbare.html` sous le titre « Barbare : Nom du cours ».
+- Sinon, livre le fichier `barbare.html` : il s'ouvre dans n'importe quel navigateur, sans installation.
+- Pour une mise à jour, garde la même `META.key` et republie au même endroit.
+
+Termine en quelques lignes :
+- nombre de chapitres, de questions, de sections du wiki et de mots cliquables ;
+- ce qui n'a pas pu être récupéré (quiz non relisibles, PDF illisibles, formules reconstituées) ;
+- un rappel que la progression est sauvegardée dans le navigateur de l'appareil.

@@ -1,0 +1,35 @@
+// Vérifie un jeu Barbare assemblé : syntaxe et cohérence des données.
+// Usage : node validate.mjs sortie.html
+import fs from "fs";
+const html = fs.readFileSync(process.argv[2], "utf8");
+const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+let bad = 0;
+const err = m => { bad++; console.log("ERREUR :", m); };
+scripts.forEach((s, i) => { try { new Function(s); } catch (e) { err(`script ${i} : ${e.message}`); } });
+const data = scripts.find(s => s.includes("BARBARE : DONNÉES DU COURS"));
+if (!data) { err("bloc de données introuvable"); process.exit(1); }
+const D = new Function(data + ";return {META,LEVELS,EXTRA,WIKI,GLOSS};")();
+const { META, LEVELS, EXTRA, WIKI, GLOSS } = D;
+for (const k of ["course", "titleLines", "key", "sources"]) if (META[k] === undefined) err(`META.${k} manquant`);
+if (/\s/.test(META.key)) err("META.key ne doit pas contenir d'espace");
+const lids = new Set(), sids = new Set();
+LEVELS.forEach(l => {
+  if (lids.has(l.id)) err(`niveau en double : ${l.id}`); lids.add(l.id);
+  if (!l.lesson?.length) err(`${l.id} : pas de fiche`);
+  if (!WIKI.find(w => w.id === l.id)) err(`${l.id} : pas de page WIKI de même id`);
+  const qs = l.qs.concat(EXTRA[l.id] || []);
+  if (qs.length < 8) console.log(`attention : ${l.id} n'a que ${qs.length} questions`);
+  qs.forEach((q, i) => {
+    const w = `${l.id} q${i}`;
+    if (!q.q || !q.e) err(`${w} : q ou e manquant`);
+    if (q.o) { if (q.o.length < 2 || q.o.length > 4) err(`${w} : il faut 2 à 4 options`); if (new Set(q.o).size !== q.o.length) err(`${w} : options en double`); }
+    else if (q.n !== undefined) { if (typeof q.n !== "number" || typeof q.t !== "number") err(`${w} : n et t doivent être des nombres`); }
+    else if (typeof q.tf !== "boolean") err(`${w} : type de question inconnu`);
+  });
+});
+Object.keys(EXTRA).forEach(k => { if (!lids.has(k)) err(`EXTRA.${k} ne correspond à aucun niveau`); });
+WIKI.forEach(p => p.sections.forEach(s => { if (sids.has(s.id)) err(`section en double : ${s.id}`); sids.add(s.id); if (!s.h || !s.b) err(`section ${s.id} incomplète`); }));
+GLOSS.forEach(([t, id]) => { if (!sids.has(id)) err(`GLOSS « ${t} » → section inconnue ${id}`); });
+const nq = LEVELS.reduce((n, l) => n + l.qs.length + (EXTRA[l.id] || []).length, 0);
+console.log(`${LEVELS.length} chapitres, ${nq} questions, ${sids.size} sections, ${GLOSS.length} mots cliquables.`);
+if (bad) { console.log(`${bad} erreur(s).`); process.exit(1); } else console.log("Tout est bon.");
