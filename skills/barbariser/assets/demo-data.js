@@ -23,9 +23,9 @@ lesson:[
 ["Formule des probabilités totales","Si B et B̄ partitionnent Ω : P(A) = P(A | B) P(B) + P(A | B̄) P(B̄)."],
 ["Formule de Bayes","P(B | A) = P(A | B) P(B) / P(A). Elle permet d'inverser le conditionnement."]],
 qs:[
-{q:"P(A ∩ B) = 0,12 et P(B) = 0,4. Combien vaut P(A | B) ?",n:0.3,t:0.001,e:"0,12 / 0,4 = 0,3."},
+{g:"cond",p:{},q:"P(A ∩ B) = 0,12 et P(B) = 0,4. Combien vaut P(A | B) ?",n:0.3,t:0.001,e:"0,12 / 0,4 = 0,3."},
 {q:"Maladie : P(M) = 0,01 ; test positif si malade : 0,99 ; positif si sain : 0,05. P(positif) ? (4 décimales)",n:0.0594,t:0.0001,e:"0,99 × 0,01 + 0,05 × 0,99 = 0,0099 + 0,0495 = 0,0594."},
-{q:"Même test : P(malade | positif) ? (3 décimales)",n:0.167,t:0.002,e:"Bayes : 0,0099 / 0,0594 ≈ 0,167. Un test positif ne signifie pas qu'on est malade quand la maladie est rare."},
+{q:"Maladie : P(M) = 0,01, P(positif | M) = 0,99, P(positif | sain) = 0,05. Quelle est P(malade | positif) ? (3 décimales)",n:0.167,t:0.002,e:"Bayes : 0,0099 / 0,0594 ≈ 0,167. Un test positif ne signifie pas qu'on est malade quand la maladie est rare."},
 {q:"À quoi sert la formule de Bayes ?",o:["Inverser le conditionnement : passer de P(A | B) à P(B | A)","Calculer P(A ∪ B)","Vérifier l'indépendance","Calculer une espérance"],e:"Elle relie les deux conditionnements via P(A) et P(B)."}]}
 ];
 const EXTRA={};
@@ -58,3 +58,10 @@ Exercice : P(M) = 0,01, P(+ | M) = 0,99, P(+ | M̄) = 0,05.
 Quand la maladie est rare, la plupart des tests positifs sont des faux positifs.`}]}
 ];
 const GLOSS=[["univers","cm1-univers"],["événement","cm1-univers"],["incompatibles","cm1-univers"],["probabilité","cm1-proba"],["équiprobabilité","cm1-proba"],["complémentaire","cm1-proba"],["indépendants","cm1-indep"],["indépendance","cm1-indep"],["probabilité conditionnelle","td1-cond"],["sachant","td1-cond"],["probabilités totales","td1-totales"],["partition","td1-totales"],["Bayes","td1-bayes"],["faux positifs","td1-bayes"]];
+/* Exercices générés (optionnel) : une question {g:"nom",p:{…}} est recréée avec de nouvelles valeurs à chaque partie. */
+const GEN=(()=>{const R=Math.random,pick=a=>a[Math.floor(R()*a.length)],f=(v,d)=>(d==null?String(v):(Math.round(v*10**d)/10**d).toFixed(d)).replace(".",",");
+return {
+ cond(){const pb=pick([0.2,0.25,0.4,0.5,0.6,0.8]),pab=Math.round(pb*pick([0.1,0.2,0.25,0.3,0.5,0.6,0.75])*1000)/1000,v=Math.round(pab/pb*1000)/1000;
+  return {q:"Avec ces probabilités, combien vaut P(A | B) (3 décimales) ?",n:v,t:0.002,e:"P(A | B) = P(A ∩ B) / P(B) = "+f(pab)+" / "+f(pb)+" ≈ "+f(v,3)+".",
+   fig:'<table class="qtab"><tbody><tr><th>P(A ∩ B)</th><td>'+f(pab)+'</td></tr><tr><th>P(B)</th><td>'+f(pb)+'</td></tr></tbody></table>',side:"right"};}
+};})();

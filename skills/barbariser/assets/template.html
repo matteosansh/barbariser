@@ -328,6 +328,30 @@ a.wl:focus-visible{outline:2px solid currentColor;outline-offset:2px;text-decora
 .art .ink-s{stroke:var(--ink);fill:none}.art .acid-s{stroke:var(--acid);fill:none}.art .paper-s{stroke:var(--paper);fill:none}
 .art .draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:cut 1s 1.1s cubic-bezier(.7,0,.3,1) forwards}
 .art .pop{animation:dot .45s cubic-bezier(.2,1.6,.4,1) both;transform-box:fill-box;transform-origin:center}
+.pnl:has(.qwrap){max-width:1100px}
+.qwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,320px);gap:22px;align-items:start}
+.qwrap.fl{grid-template-columns:minmax(230px,320px) minmax(0,1fr)}.qwrap.fl .qfig{order:-1}
+.qfig{margin:0;background:var(--paper);color:var(--ink);padding:14px 16px;transform:rotate(1deg);box-shadow:8px 8px 0 var(--acid);animation:vin .4s}
+.qwrap.fl .qfig{transform:rotate(-1deg)}
+.qsvg{display:block;width:100%;height:auto}
+.qsvg .grid{stroke:color-mix(in srgb,var(--ink) 14%,var(--paper));stroke-width:1}
+.qsvg .ax{font:700 10px Archivo,sans-serif;fill:color-mix(in srgb,var(--ink) 55%,var(--paper));text-anchor:middle}
+.qsvg .fk{fill:var(--ink)}.qsvg .fa{fill:var(--acid);stroke:var(--ink);stroke-width:2}.qsvg .fa-s{stroke:var(--acid);stroke-width:4;stroke-linecap:round;fill:none}
+.qsvg .ft{font:900 13px Archivo,sans-serif;fill:var(--ink)}
+.leg{margin:8px 0 0;font-size:12.5px;font-weight:800;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.leg .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.leg .crs{font-style:normal;color:var(--acid);font-weight:900;font-size:16px}
+.leg .dia{display:inline-block;width:10px;height:10px;background:var(--acid);transform:rotate(45deg);outline:2px solid var(--ink)}
+.qtab{width:100%;border-collapse:collapse;font-weight:800;font-size:15px}
+.qtab th,.qtab td{border:2px solid var(--ink);padding:7px 9px;text-align:center}
+.qtab th{background:var(--ink);color:var(--paper);font-size:13px}
+.tree{display:grid;justify-items:center;gap:14px}
+.tree .tk{display:flex;gap:14px;position:relative;padding-top:12px;border-top:3px solid var(--ink)}
+.tn{border:3px solid var(--ink);padding:6px 10px;text-align:center;min-width:92px;background:var(--paper)}
+.tn b{display:block;font-size:13px}.tn span{font-weight:800;font-size:14px}
+.tree.two{grid-template-columns:1fr 1fr;align-items:start}.tree.two>div{display:grid;justify-items:center;gap:8px}
+.tl{font-family:Anton;font-weight:400;font-size:18px;text-transform:uppercase;background:var(--acid);color:var(--ink);padding:2px 10px}
+@media(max-width:760px){.qwrap,.qwrap.fl{grid-template-columns:1fr}.qwrap .qfig,.qwrap.fl .qfig{order:0;transform:none}}
 @media(max-width:700px){.ch{grid-template-columns:70px minmax(0,1fr);padding:12px 16px}.ch .code{font-size:30px}.mast{grid-column:1/-1;text-align:left}.res{grid-template-columns:1fr}.rk{font-size:160px;max-width:240px;margin:auto}.tf{grid-template-columns:1fr}.logo{font-size:22px}.pill{font-size:12px;padding:3px 9px;min-height:32px}}
 body.noanim *,body.noanim *::before,body.noanim *::after{animation-duration:1ms!important;animation-delay:0s!important;transition:none!important}
 body.noanim .press{animation:none!important}
@@ -374,9 +398,9 @@ lesson:[
 ["Formule des probabilités totales","Si B et B̄ partitionnent Ω : P(A) = P(A | B) P(B) + P(A | B̄) P(B̄)."],
 ["Formule de Bayes","P(B | A) = P(A | B) P(B) / P(A). Elle permet d'inverser le conditionnement."]],
 qs:[
-{q:"P(A ∩ B) = 0,12 et P(B) = 0,4. Combien vaut P(A | B) ?",n:0.3,t:0.001,e:"0,12 / 0,4 = 0,3."},
+{g:"cond",p:{},q:"P(A ∩ B) = 0,12 et P(B) = 0,4. Combien vaut P(A | B) ?",n:0.3,t:0.001,e:"0,12 / 0,4 = 0,3."},
 {q:"Maladie : P(M) = 0,01 ; test positif si malade : 0,99 ; positif si sain : 0,05. P(positif) ? (4 décimales)",n:0.0594,t:0.0001,e:"0,99 × 0,01 + 0,05 × 0,99 = 0,0099 + 0,0495 = 0,0594."},
-{q:"Même test : P(malade | positif) ? (3 décimales)",n:0.167,t:0.002,e:"Bayes : 0,0099 / 0,0594 ≈ 0,167. Un test positif ne signifie pas qu'on est malade quand la maladie est rare."},
+{q:"Maladie : P(M) = 0,01, P(positif | M) = 0,99, P(positif | sain) = 0,05. Quelle est P(malade | positif) ? (3 décimales)",n:0.167,t:0.002,e:"Bayes : 0,0099 / 0,0594 ≈ 0,167. Un test positif ne signifie pas qu'on est malade quand la maladie est rare."},
 {q:"À quoi sert la formule de Bayes ?",o:["Inverser le conditionnement : passer de P(A | B) à P(B | A)","Calculer P(A ∪ B)","Vérifier l'indépendance","Calculer une espérance"],e:"Elle relie les deux conditionnements via P(A) et P(B)."}]}
 ];
 const EXTRA={};
@@ -409,6 +433,13 @@ Exercice : P(M) = 0,01, P(+ | M) = 0,99, P(+ | M̄) = 0,05.
 Quand la maladie est rare, la plupart des tests positifs sont des faux positifs.`}]}
 ];
 const GLOSS=[["univers","cm1-univers"],["événement","cm1-univers"],["incompatibles","cm1-univers"],["probabilité","cm1-proba"],["équiprobabilité","cm1-proba"],["complémentaire","cm1-proba"],["indépendants","cm1-indep"],["indépendance","cm1-indep"],["probabilité conditionnelle","td1-cond"],["sachant","td1-cond"],["probabilités totales","td1-totales"],["partition","td1-totales"],["Bayes","td1-bayes"],["faux positifs","td1-bayes"]];
+/* Exercices générés (optionnel) : une question {g:"nom",p:{…}} est recréée avec de nouvelles valeurs à chaque partie. */
+const GEN=(()=>{const R=Math.random,pick=a=>a[Math.floor(R()*a.length)],f=(v,d)=>(d==null?String(v):(Math.round(v*10**d)/10**d).toFixed(d)).replace(".",",");
+return {
+ cond(){const pb=pick([0.2,0.25,0.4,0.5,0.6,0.8]),pab=Math.round(pb*pick([0.1,0.2,0.25,0.3,0.5,0.6,0.75])*1000)/1000,v=Math.round(pab/pb*1000)/1000;
+  return {q:"Avec ces probabilités, combien vaut P(A | B) (3 décimales) ?",n:v,t:0.002,e:"P(A | B) = P(A ∩ B) / P(B) = "+f(pab)+" / "+f(pb)+" ≈ "+f(v,3)+".",
+   fig:'<table class="qtab"><tbody><tr><th>P(A ∩ B)</th><td>'+f(pab)+'</td></tr><tr><th>P(B)</th><td>'+f(pb)+'</td></tr></tbody></table>',side:"right"};}
+};})();
 
 </script>
 <script>
@@ -643,7 +674,7 @@ function run(l,mode){
   else qs=shuffle(l.qs);
   if(!qs.length)return menu();
   const lives=mode==="final"?D().fin:mode==="level"?D().lives:0;
-  R={l,mode,diff:S.diff,queue:qs,total:qs.length,ok:0,lives,max:lives,err:0,combo:0,top:0,gain:0,cur:null,done:false,sel:-1,opts:null,phase:"",firstTry:{}};
+  R={l,mode,diff:S.diff,inst:{},bag:{},queue:qs,total:qs.length,ok:0,lives,max:lives,err:0,combo:0,top:0,gain:0,cur:null,done:false,sel:-1,opts:null,phase:"",firstTry:{}};
   show("quiz");setTimeout(ask,240);
 }
 function top(){
@@ -651,25 +682,42 @@ function top(){
   return '<div class="qtop" id="qtop"><button class="x" id="quit" aria-label="Quitter">×</button><div class="gauge"><i style="width:'+(R.ok/R.total*100)+'%"></i></div>'+lv+'<span class="cmb" id="cmb">'+(R.combo>=2?"×"+R.combo:"")+'</span></div>';
 }
 function fmtN(v,dec){return (Math.round(v*10**dec)/10**dec).toFixed(dec).replace(".",",").replace(/^-0(,0+)?$/,"0$1");}
+function instQ(q){
+  if(!q.g||typeof GEN==="undefined"||!GEN[q.g])return q;
+  let i=R.inst[q.id];if(!i){try{i=GEN[q.g](q.p||{});}catch(e){return q;}R.inst[q.id]=i;}
+  const o=Object.assign({},q,i);if(!i.qo)delete o.qo;if(i.o){delete o.n;delete o.t;}if(i.n!==undefined)delete o.o;if(i.tf===undefined)delete o.tf;return o;
+}
+function nextPos(id,n){
+  let bag=R.bag[n];if(!bag||!bag.length)bag=R.bag[n]=shuffle([...Array(n).keys()]);
+  S.lp=S.lp||{};const last=S.lp[id];let k=bag.findIndex(x=>x!==last);if(k<0)k=0;const pos=bag.splice(k,1)[0];S.lp[id]=pos;return pos;
+}
+function placeOpts(q){
+  let w=q.o.slice(1);if(q.oh&&bx(q.id)>=2)w=shuffle(q.oh).concat(shuffle(w)).slice(0,q.o.length-1);
+  const list=shuffle(w).map(t=>({t,ok:false}));list.splice(nextPos(q.id,list.length+1),0,{t:q.o[0],ok:true});return list;
+}
 function numOpts(q){
   const dec=Math.max((String(q.n).split(".")[1]||"").length,(String(q.t).split(".")[1]||"").length>2?0:0);
   const right=fmtN(q.n,dec),n=q.n,step=dec?10**-dec:1;
-  const cand=n===0?[1,0.5,-1,0.25,2]:[n*2,n/2,n*1.5,-n,n+step*3,n-step*3,n+step*10,n*10];
+  const lv=bx(q.id);
+  const cand=n===0?(lv>=2?[step,-step,2*step,-2*step]:[1,0.5,-1,0.25,2])
+   :lv>=2?[n+step,n-step,n+2*step,n-2*step,n*1.05,n*0.95,n*1.1,n*0.9]
+   :lv===1?[n*1.25,n*0.8,n*1.5,n/1.5,n+step*3,n-step*3]
+   :[n*2,n/2,n*1.5,-n,n+step*3,n-step*3,n+step*10,n*10];
   const seen=new Set([right]),out=[];
   shuffle(cand).forEach(c=>{const s=fmtN(c,dec);if(!seen.has(s)&&out.length<3){seen.add(s);out.push(s);}});
   let k=2;while(out.length<3){const s=fmtN(n+step*k++,dec);if(!seen.has(s)){seen.add(s);out.push(s);}}
-  return shuffle([{t:right,ok:true}].concat(out.map(t=>({t,ok:false}))));
+  const list=shuffle(out).map(t=>({t,ok:false}));list.splice(nextPos(q.id,list.length+1),0,{t:right,ok:true});return list;
 }
-function optsHTML(cls){return '<div class="opts'+cls+'">'+R.opts.map((o,k)=>'<button class="opt" data-k="'+k+'" style="animation-delay:'+(k*60)+'ms"><span class="kk">'+(R.opts.length===2?k+1:"ABCD"[k])+'</span><span>'+esc(o.t)+'</span></button>').join("")+'</div>';}
+function optsHTML(cls){return '<div class="opts'+cls+'">'+R.opts.map((o,k)=>'<button class="opt" data-k="'+k+'" style="animation-delay:'+(k*60)+'ms"><span class="kk">'+(R.opts.length===2&&R.cur&&R.cur.tf!==undefined?k+1:"ABCD"[k])+'</span><span>'+esc(o.t)+'</span></button>').join("")+'</div>';}
 function ask(){
   if(!R.queue.length)return end(true);
-  const q=R.queue[0],REFOPT=/\b(de ces|parmi ces|ces deux|ci-dessous|ces (propositions|options|réponses|affirmations))\b/i,free=DIFF[R.diff].free&&!(q.o&&!q.qo&&REFOPT.test(q.q));R.cur=q;R.qtext=free&&q.o&&q.qo?q.qo:q.q;R.done=false;R.sel=-1;R.opts=null;R.phase="";let body,kind;
+  const q=instQ(R.queue[0]),REFOPT=/\b(de ces|parmi ces|ces deux|ci-dessous|ces (propositions|options|réponses|affirmations))\b/i,free=DIFF[R.diff].free&&!(q.o&&!q.qo&&REFOPT.test(q.q));R.cur=q;R.qtext=free&&q.o&&q.qo?q.qo:q.q;R.done=false;R.sel=-1;R.opts=null;R.phase="";let body,kind;
   if(q.tf!==undefined){R.opts=[{t:"Vrai",ok:q.tf},{t:"Faux",ok:!q.tf}];body=optsHTML(" tf");kind="Vrai ou faux";}
   else if(q.n!==undefined&&free){body='<div class="num"><input id="num" inputmode="decimal" autocomplete="off" placeholder="Ta réponse" aria-label="Ta réponse"></div><div class="hint">Virgule ou point acceptés.</div>';kind="Calcul";}
   else if(q.n!==undefined){R.opts=numOpts(q);body=optsHTML("");kind="Calcul";}
   else if(free){R.phase="write";body='<div class="num"><textarea id="free" rows="3" placeholder="Écris ta réponse avec tes mots" aria-label="Ta réponse"></textarea></div><div class="hint">Écris au moins quelques mots, puis Entrée (ou le bouton) pour révéler la correction. Maj + Entrée pour aller à la ligne.</div>';kind="Question ouverte";}
-  else{R.opts=shuffle(q.o.map((t,k)=>({t,ok:k===0})));body=optsHTML("");kind="QCM";}
-  $("#v-quiz").innerHTML='<div class="pnl" style="margin-top:0">'+top()+'<div class="q"><div class="k">'+esc(q.lvl.code+" · "+kind+" · maîtrise "+bx(q.id)+"/3")+'</div><p class="t">'+linkify(R.qtext,null,new Set())+'</p></div>'+body+'<div id="reveal"></div><div class="fb" id="fb"></div><div class="qf"><button class="btn g" id="wkQ"><span>Voir le cours</span></button><button class="btn y" id="act" disabled><span>'+(R.phase==="write"?"Révéler la correction":"Valider")+'</span></button></div></div>';
+  else{R.opts=placeOpts(q);body=optsHTML("");kind="QCM";}
+  $("#v-quiz").innerHTML='<div class="pnl" style="margin-top:0">'+top()+(q.fig?'<div class="qwrap '+(q.side==="left"?"fl":"fr")+'"><div class="qmain">':'')+'<div class="q"><div class="k">'+esc(q.lvl.code+" · "+kind+(q.g?" · nouvelles valeurs":"")+(q.n!==undefined&&R.opts&&bx(q.id)>=1?" · propositions resserrées":"")+" · maîtrise "+bx(q.id)+"/3")+'</div><p class="t">'+linkify(R.qtext,null,new Set())+'</p></div>'+body+(q.fig?'</div><figure class="qfig">'+q.fig+'</figure></div>':'')+'<div id="reveal"></div><div class="fb" id="fb"></div><div class="qf"><button class="btn g" id="wkQ"><span>Voir le cours</span></button><button class="btn y" id="act" disabled><span>'+(R.phase==="write"?"Révéler la correction":"Valider")+'</span></button></div></div>';
   $("#quit").onclick=()=>{R=null;menu();};$("#wkQ").onclick=()=>wiki(secFor(q));bindLinks($("#v-quiz .q"));
   document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k));
   const fo=document.querySelector(".opt");if(fo)setTimeout(()=>{if(!document.querySelector(".ov,.wk"))fo.focus({preventScroll:true});},420);

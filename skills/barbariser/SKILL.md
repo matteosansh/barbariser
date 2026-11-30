@@ -117,6 +117,22 @@ Vérifie le rendu sur la capture de l'écran titre faite par `smoke_test.py`.
     - Recalcule chaque résultat avec du code avant de l'écrire.
   - **Vrai ou faux** : `{tf:true,q:"Vrai ou faux : …",e:"…"}`. À utiliser avec parcimonie.
 - `e` : 1 ou 2 phrases qui expliquent pourquoi la réponse est la bonne, sans simplement la répéter.
+- **Chaque question doit être autonome.** Les questions sont mélangées : ne commence jamais par « Même matrice… », « Même exercice… ». Ne demande jamais une valeur « du TP » ou « du cours » sans la donner dans l'énoncé.
+- **Les exercices chiffrés sont générés au hasard** dès qu'ils s'y prêtent : calculs, lectures de tableau, de graphe ou d'arbre, petits algorithmes à la main. Ils ont de nouvelles valeurs à chaque partie, avec un schéma si besoin. Écris `{g:"nom",p:{…},q:"énoncé de secours",n:…,t:…,e:"…"}` et définis le générateur dans `GEN` (voir ci-dessous). Vise au moins 2 à 4 exercices générés par chapitre qui contient des calculs.
+- **Leurres difficiles (optionnel).** `oh:["leurre proche","leurre proche"]` remplace des leurres d'un QCM quand la question est déjà maîtrisée à 2/3 : les propositions deviennent plus proches de la bonne réponse. Pour les calculs, le moteur resserre seul les propositions avec la maîtrise. La position de la bonne réponse est répartie automatiquement entre A, B, C et D, jamais deux fois de suite au même endroit.
+
+### GEN : les exercices générés
+Une constante facultative placée après GLOSS dans `data.js` :
+```js
+const GEN=(()=>{const R=Math.random,pick=a=>a[Math.floor(R()*a.length)];
+return {
+  cond(p){ /* tire des valeurs */ return {q:"…", n:0.3, t:0.002, e:"détail du calcul", fig:"<table class='qtab'>…</table>", side:"right"}; }
+};})();
+```
+- Le générateur renvoie un objet de question complet : `q`, `e` et la réponse (`n`+`t`, `o` dont la première option est la bonne, ou `tf`). Il peut aussi renvoyer `qo`.
+- `fig` est un schéma optionnel en HTML ou en SVG, affiché à côté de la question : `side:"left"` ou `"right"`. Pour un tableau, utilise la classe `qtab`. Pour un SVG, ajoute la classe `qsvg` et les classes `fk` (encre), `fa` (couleur du thème), `fa-s` (trait de couleur), `ft` (texte), `grid`, `ax` (graduations). Pour un nœud d'arbre, utilise `.tree`, `.tk` et `.tn`, comme dans `assets/demo-data.js` et dans le jeu modèle (KNN avec nuage de points, matrice de confusion, Gini, SVM, Ridge/Lasso…).
+- Les valeurs tirées doivent donner une réponse unique et propre : rejette et retire les tirages ambigus (égalités, divisions par zéro). Écris l'explication avec les valeurs réellement tirées.
+- `validate.mjs` exécute chaque générateur 60 fois et refuse les sorties invalides.
 
 ### WIKI : le cours entier
 Une page par chapitre, **avec le même `id` que le niveau** : le bouton « Voir le cours » cherche la page de l'`id` du niveau.

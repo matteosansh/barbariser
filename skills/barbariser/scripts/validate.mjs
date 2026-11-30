@@ -8,8 +8,8 @@ const err = m => { bad++; console.log("ERREUR :", m); };
 scripts.forEach((s, i) => { try { new Function(s); } catch (e) { err(`script ${i} : ${e.message}`); } });
 const data = scripts.find(s => s.includes("BARBARE : DONNÉES DU COURS"));
 if (!data) { err("bloc de données introuvable"); process.exit(1); }
-const D = new Function(data + ";return {META,LEVELS,EXTRA,WIKI,GLOSS};")();
-const { META, LEVELS, EXTRA, WIKI, GLOSS } = D;
+const D = new Function(data + ";return {META,LEVELS,EXTRA,WIKI,GLOSS,GEN:typeof GEN!==\"undefined\"?GEN:{}};")();
+const { META, LEVELS, EXTRA, WIKI, GLOSS, GEN } = D;
 for (const k of ["course", "titleLines", "key", "sources"]) if (META[k] === undefined) err(`META.${k} manquant`);
 if (/\s/.test(META.key)) err("META.key ne doit pas contenir d'espace");
 if (!META.art) console.log("attention : META.art manquant — dessine une illustration d'accueil propre au cours (l'image par défaut sera utilisée).");
@@ -29,6 +29,10 @@ LEVELS.forEach(l => {
   if (qs.length < 8) console.log(`attention : ${l.id} n'a que ${qs.length} questions`);
   qs.forEach((q, i) => {
     const w = `${l.id} q${i}`;
+    if (q.g) { if (!GEN[q.g]) err(`${w} : générateur inconnu « ${q.g} »`); else for (let k = 0; k < 60; k++) { let r; try { r = GEN[q.g](q.p || {}); } catch (e) { err(`${w} : le générateur ${q.g} plante : ${e.message}`); break; }
+        const okr = r && r.q && r.e && ((typeof r.n === "number" && isFinite(r.n) && typeof r.t === "number") || (Array.isArray(r.o) && r.o.length >= 2 && new Set(r.o).size === r.o.length) || typeof r.tf === "boolean");
+        if (!okr || /NaN|undefined|Infinity/.test(r.q + r.e + (r.fig || ""))) { err(`${w} : le générateur ${q.g} renvoie une question invalide`); break; } } }
+    if (!q.g && /^(Même|Mêmes|Toujours le même|Avec la même)\b/.test(q.q)) err(`${w} : la question dépend d'une autre (les questions sont mélangées) — rends-la autonome ou utilise un générateur : « ${q.q.slice(0,50)} »`);
     if (!q.q || !q.e) err(`${w} : q ou e manquant`);
     if (q.o) { if (q.o.length < 2 || q.o.length > 4) err(`${w} : il faut 2 à 4 options`); if (!q.qo && /\b(de ces|parmi ces|ces deux|ci-dessous|suivant(e|es|s)?|ces (propositions|options|réponses|affirmations))\b/i.test(q.q)) err(`${w} : la question renvoie aux propositions, ajoute une version ouverte qo (modes Normale/Hardcore) : « ${q.q.slice(0,60)} »`); if (new Set(q.o).size !== q.o.length) err(`${w} : options en double`); }
     else if (q.n !== undefined) { if (typeof q.n !== "number" || typeof q.t !== "number") err(`${w} : n et t doivent être des nombres`); }
