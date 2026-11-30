@@ -453,8 +453,8 @@ LEVELS.forEach(l=>l.qs.forEach((q,i)=>{q.id=l.id+"."+i;q.lvl=l;QMAP[q.id]=q;}));
 const ALLQ=Object.values(QMAP);
 const MIN=6e4,HOUR=36e5,DAY=864e5;
 const DIFF={
- facile:{n:"Facile",s:"Mode QCM",d:"Tu choisis parmi 4 réponses, même pour les calculs. 3 vies : si tu les perds, le chapitre est validé de justesse (rang D) et tes erreurs partent au carnet.",lives:3,fin:4,free:false},
- normale:{n:"Normale",s:"Questions-réponses",d:"Pas de propositions : tu écris ta réponse, puis tu la compares à la correction. Les calculs sont vérifiés automatiquement. 3 vies, sans blocage : à 0, chapitre validé de justesse.",lives:3,fin:4,free:true},
+ facile:{n:"Facile",s:"Mode QCM",d:"Tu choisis parmi 4 réponses, même pour les calculs. 3 vies par chapitre : à 0, le chapitre n’est pas validé et il faut le recommencer.",lives:3,fin:4,free:false},
+ normale:{n:"Normale",s:"Questions-réponses",d:"Pas de propositions : tu écris ta réponse, puis tu la compares à la correction. Les calculs sont vérifiés automatiquement. 3 vies : à 0, le chapitre est à recommencer.",lives:3,fin:4,free:true},
  hardcore:{n:"Hardcore",s:"Une seule vie",d:"Questions-réponses, une seule vie : la moindre erreur et tu recommences le chapitre. Examen blanc sans faute.",lives:1,fin:1,free:true}};
 const TEMPO={
  express:{n:"Express",s:"1 jour",days:1,learn:1,per:"h",d:"Tout le cours aujourd'hui. Chaque question réussie fait +1 de maîtrise par heure : 3 heures de révisions pour tout maîtriser."},
@@ -514,6 +514,7 @@ let STORE={cur:null,sessions:{}};
 try{const r=localStorage.getItem(KEY);if(r)STORE=Object.assign(STORE,JSON.parse(r));}catch(e){}
 let S=STORE.cur&&STORE.sessions[STORE.cur]?STORE.sessions[STORE.cur]:Object.assign(fresh("normale","normal"),{setup:false});
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(STORE));}catch(e){}};
+Object.values(STORE.sessions||{}).forEach(x=>{if(x&&x.done)Object.keys(x.done).forEach(k=>{if(x.done[k]&&x.done[k].g==="D")delete x.done[k];});});
 const save=()=>{if(!S.setup)return;const k=skey(S.diff,S.tempo);STORE.sessions[k]=S;STORE.cur=k;try{localStorage.setItem(KEY,JSON.stringify(STORE));}catch(e){}};
 const period=()=>{const d=new Date();const p=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();return T().per==="h"?p+"T"+d.getHours():p;};
 const earned=id=>S.box[id]&&S.box[id].p===period();
@@ -769,7 +770,7 @@ function apply(ok,right){
   const b=$("#act");b.disabled=false;const dead=R.max&&R.lives<=0;b.innerHTML="<span>"+(dead?"Résultat":"Suivant")+"</span>";b.onclick=dead?()=>end(false):ask;b.focus();
 }
 function end(win){
-  const l=R.l,m=R.mode;let bonus=0,g=win?(R.err===0?"S":R.err<=1?"A":R.err<=3?"B":"C"):"D";R.ko=0;if(!win&&m==="level"&&R.diff!=="hardcore"){win=true;R.ko=1;}
+  const l=R.l,m=R.mode;let bonus=0,g=win?(R.err===0?"S":R.err<=1?"A":R.err<=3?"B":"C"):"D";
   if(m==="review"&&R.ok){bump("rev");const td=new Date().toDateString(),o=st();o.revDays=o.revDays||[];if(!o.revDays.includes(td))o.revDays.push(td);}
   if(win&&m==="final"&&R.err===0)st().finalS=1;
   if(win&&m==="level"&&!S.done[l.id]){const td=new Date().toDateString(),o=st();o.dayCh=o.dayCh&&o.dayCh.d===td?o.dayCh:{d:td,n:0};o.dayCh.n++;if(o.dayCh.n>=3)o.sprint=1;}
@@ -778,8 +779,8 @@ function end(win){
     S.done[l.id]={g:p&&order.indexOf(p.g)>order.indexOf(g)?p.g:g,hc:(p&&p.hc)||R.diff==="hardcore"};S.xp+=bonus;}
   save();hud();badges();boardSubmit(true);
   const i=ALL.indexOf(l),nx=ALL[i+1];
-  const title=m==="review"?"Révisions faites":m==="carnet"?"Carnet travaillé":R.ko?"Validé de justesse":win?(m==="final"?"Examen réussi !":l.boss?"Boss vaincu !":"Chapitre bouclé !"):"K.O.";
-  const sub=m==="review"||m==="carnet"?"Maîtrise globale : "+pct(ALLQ)+" %. "+(dueList().length?"Il reste "+dueList().length+" question(s) à revoir "+(T().per==="h"?"cette heure-ci":"aujourd’hui")+".":"Toutes tes questions reviennent "+nextTxt()+"."):R.ko?"Plus de vies, mais tu peux avancer : tes erreurs sont dans le carnet et toutes les questions du chapitre reviendront dans tes révisions. Maîtrise du chapitre : "+pct(l.qs)+" %."+(nx&&i<LEVELS.length?" Suivant : "+nx.code+" · "+nx.name+".":""):win?(m==="final"?"Tu tiens tout le cours. Vise maintenant 100 % de maîtrise.":"Maîtrise du chapitre : "+pct(l.qs)+" %."+(nx&&i<LEVELS.length?" Suivant : "+nx.code+" · "+nx.name+".":"")):(R.diff==="hardcore"?"Une erreur et c’est fini : c’est la règle du Hardcore. ":"Plus de vies. ")+"Tes erreurs sont dans le carnet : relis la fiche et relance.";
+  const title=m==="review"?"Révisions faites":m==="carnet"?"Carnet travaillé":win?(m==="final"?"Examen réussi !":l.boss?"Boss vaincu !":"Chapitre bouclé !"):"K.O.";
+  const sub=m==="review"||m==="carnet"?"Maîtrise globale : "+pct(ALLQ)+" %. "+(dueList().length?"Il reste "+dueList().length+" question(s) à revoir "+(T().per==="h"?"cette heure-ci":"aujourd’hui")+".":"Toutes tes questions reviennent "+nextTxt()+"."):win?(m==="final"?"Tu tiens tout le cours. Vise maintenant 100 % de maîtrise.":"Maîtrise du chapitre : "+pct(l.qs)+" %."+(nx&&i<LEVELS.length?" Suivant : "+nx.code+" · "+nx.name+".":"")):(R.diff==="hardcore"?"Une erreur et c’est fini : c’est la règle du Hardcore. ":"Plus de vies. ")+"Chapitre non validé : le suivant reste verrouillé tant que tu ne l’as pas réussi. Tes erreurs sont dans le carnet : relis la fiche et relance.";
   $("#v-result").innerHTML='<div class="res"><div><span class="tag'+(win?"":" p")+'">'+esc((l?l.code+" · "+l.name:"Entraînement")+" · "+DIFF[R.diff].n)+'</span><h2>'+esc(title)+'</h2><p class="lead">'+esc(sub)+'</p><div class="rstats"><div class="tile"><b>'+R.ok+'/'+R.total+'</b><span>réussies</span></div><div class="tile"><b>+'+(R.gain+bonus)+'</b><span>XP'+(bonus?" dont "+bonus+" de bonus":"")+'</span></div><div class="tile"><b>×'+R.top+'</b><span>meilleur combo</span></div></div><div class="btns">'+
   (win&&m==="level"&&nx&&isOpen(i+1)?'<button class="btn y" id="nB"><span>Chapitre suivant</span></button>':"")+
   (l?'<button class="btn'+(win?"":" y")+'" id="aB"><span>'+(win?"Viser le rang S":"Retenter")+'</span></button>':"")+

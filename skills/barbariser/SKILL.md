@@ -12,7 +12,7 @@ Si les dossiers `assets/` et `scripts/` ne sont pas à côté de ce fichier (com
 Le jeu obtenu contient :
 - un écran titre « BARBARE » + nom du cours, 8 thèmes de couleurs (engrenage), animations réglables (Activées par défaut, même si l'appareil réduit les animations ; Auto ou Réduites au choix) ;
 - des sessions séparées par combinaison difficulté × rythme (case en haut à droite) :
-  - difficultés : Facile (QCM, 3 vies), Normale (réponses écrites puis auto-évaluation, 3 vies), Hardcore (1 vie). En Facile et Normale, perdre ses vies ne bloque pas : le chapitre est « validé de justesse » (rang D), les erreurs vont au carnet ; seul le Hardcore oblige à recommencer ;
+  - difficultés : Facile (QCM, 3 vies), Normale (réponses écrites puis auto-évaluation, 3 vies), Hardcore (1 vie). Dans tous les modes, perdre toutes ses vies = K.O. : le chapitre n'est pas validé, le suivant reste verrouillé, les erreurs vont au carnet (le message le dit clairement) ;
   - rythmes : Express (1 jour), Normal (7 jours), Tunnel (2 semaines) ;
 - un chapitre par document (CM = chapitre, TD et TP = boss), avec fiche de cours puis défi, XP, combos, rangs, 42 succès (progression, exploits, maîtrise, assiduité, curiosité, horde), carnet d'erreurs et examen blanc final ;
 - une maîtrise par question : +1 par jour (par heure en Express), 3/3 = maîtrisée. Le pourcentage de maîtrise compte chaque cran (1/3 d'une question = 1/3 de point), donc il monte dès le premier chapitre réussi. Chaque jour, toutes les questions déjà vues reviennent en révision ;
