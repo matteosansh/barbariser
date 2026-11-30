@@ -130,8 +130,9 @@ return {
 };})();
 ```
 - Le générateur renvoie un objet de question complet : `q`, `e` et la réponse (`n`+`t`, `o` dont la première option est la bonne, ou `tf`). Il peut aussi renvoyer `qo`.
-- `fig` est un schéma optionnel en HTML ou en SVG, affiché à côté de la question : `side:"left"` ou `"right"`. Pour un tableau, utilise la classe `qtab`. Pour un SVG, ajoute la classe `qsvg` et les classes `fk` (encre), `fa` (couleur du thème), `fa-s` (trait de couleur), `ft` (texte), `grid`, `ax` (graduations). Pour un nœud d'arbre, utilise `.tree`, `.tk` et `.tn`, comme dans `assets/demo-data.js` et dans le jeu modèle (KNN avec nuage de points, matrice de confusion, Gini, SVM, Ridge/Lasso…).
+- `fig` est un schéma optionnel en HTML ou en SVG, affiché à côté de la question : `side:"left"` ou `"right"`. Pour un tableau, utilise la classe `qtab`. Pour un SVG, ajoute la classe `qsvg` et les classes `fk` (encre), `fa` (couleur du thème), `fa-s` (trait de couleur), `ft` (texte), `grid`, `ax` (graduations). Pour un nœud d'arbre, utilise `.tree`, `.tk`, `.tn` et `.tlab` (étiquette), comme dans `assets/demo-data.js` et dans le jeu modèle (KNN avec nuage de points, matrice de confusion, Gini, SVM, Ridge/Lasso…).
 - Les valeurs tirées doivent donner une réponse unique et propre : rejette et retire les tirages ambigus (égalités, divisions par zéro). Écris l'explication avec les valeurs réellement tirées.
+- N'invente pas d'autre nom de classe : le moteur en utilise déjà beaucoup (`tl`, `q`, `opt`…), et un nom en double casse la mise en page.
 - `validate.mjs` exécute chaque générateur 60 fois et refuse les sorties invalides.
 
 ### WIKI : le cours entier
