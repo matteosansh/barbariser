@@ -10,7 +10,7 @@ description: Transforme un cours (lien Moodle et/ou dossiers de CM, TD, TP) en j
 Si les dossiers `assets/` et `scripts/` ne sont pas à côté de ce fichier (compétence enregistrée sans ses fichiers), récupère-les : `git clone --depth 1 https://github.com/matteosansh/barbariser` ; ils sont dans `barbariser/skills/barbariser/`.
 
 Le jeu obtenu contient :
-- un écran titre « BARBARE » + nom du cours, 8 thèmes de couleurs (engrenage), animations réglables ;
+- un écran titre « BARBARE » + nom du cours, 8 thèmes de couleurs (engrenage), animations réglables (Activées par défaut, même si l'appareil réduit les animations ; Auto ou Réduites au choix) ;
 - des sessions séparées par combinaison difficulté × rythme (case en haut à droite) :
   - difficultés : Facile (QCM, 3 vies), Normale (réponses écrites puis auto-évaluation, 3 vies), Hardcore (1 vie) ;
   - rythmes : Express (1 jour), Normal (7 jours), Tunnel (2 semaines) ;
