@@ -12,6 +12,8 @@ const D = new Function(data + ";return {META,LEVELS,EXTRA,WIKI,GLOSS};")();
 const { META, LEVELS, EXTRA, WIKI, GLOSS } = D;
 for (const k of ["course", "titleLines", "key", "sources"]) if (META[k] === undefined) err(`META.${k} manquant`);
 if (/\s/.test(META.key)) err("META.key ne doit pas contenir d'espace");
+if (!META.art) console.log("attention : META.art manquant — dessine une illustration d'accueil propre au cours (l'image par défaut sera utilisée).");
+else { if (/<\/?svg\b/i.test(META.art)) err("META.art ne doit pas contenir la balise <svg> (le moteur l'ajoute)"); if (/<script|on\w+=/i.test(META.art)) err("META.art ne doit contenir ni script ni attribut on…"); if (/#[0-9a-f]{3,6}\b/i.test(META.art)) console.log("attention : couleur en dur dans META.art — utilise les classes ink-f, acid-f, paper-f…"); if (!META.artLabel) console.log("attention : META.artLabel manquant (description de l'illustration)"); }
 if (META.credit) console.log("attention : META.credit n'est pas vide. Ne mets jamais le nom d'un enseignant ni d'information personnelle.");
 if (META.board) { if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(META.board.url || "")) err("META.board.url doit être https://xxxx.supabase.co"); if (/secret|service_role/i.test(META.board.key || "")) err("META.board.key doit être la clé PUBLIQUE (publishable/anon), jamais la clé secrète"); }
 { const all = data.replace(/board:\{[^}]*\}/, "");

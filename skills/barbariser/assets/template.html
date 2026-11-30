@@ -324,6 +324,10 @@ a.wl:focus-visible{outline:2px solid currentColor;outline-offset:2px;text-decora
 .bgp>i{display:block;height:100%;background:var(--acid)}
 .bgn{display:block;font-size:12px;font-weight:800;color:var(--mute);margin-top:3px}
 .bg{opacity:.55}.bg.got{opacity:1}
+.art .ink-f{fill:var(--ink)}.art .acid-f{fill:var(--acid)}.art .paper-f{fill:var(--paper)}
+.art .ink-s{stroke:var(--ink);fill:none}.art .acid-s{stroke:var(--acid);fill:none}.art .paper-s{stroke:var(--paper);fill:none}
+.art .draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:cut 1s 1.1s cubic-bezier(.7,0,.3,1) forwards}
+.art .pop{animation:dot .45s cubic-bezier(.2,1.6,.4,1) both;transform-box:fill-box;transform-origin:center}
 @media(max-width:700px){.ch{grid-template-columns:70px minmax(0,1fr);padding:12px 16px}.ch .code{font-size:30px}.mast{grid-column:1/-1;text-align:left}.res{grid-template-columns:1fr}.rk{font-size:160px;max-width:240px;margin:auto}.tf{grid-template-columns:1fr}.logo{font-size:22px}.pill{font-size:12px;padding:3px 9px;min-height:32px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;transition:none!important}.press{animation:none!important}}
 body.noanim *,body.noanim *::before,body.noanim *::after{animation-duration:1ms!important;animation-delay:0s!important;transition:none!important}
@@ -348,7 +352,7 @@ body.noanim .press{animation:none!important}
 <script>
 /* ===== BARBARE : DONNÉES DU COURS (seul bloc à remplacer pour un autre cours) ===== */
 /* Cours d'exemple, inventé pour la démonstration. Remplace tout ce bloc par les données de ton cours. */
-const META={course:"Les Probabilités",titleLines:["Les","Probabilités"],key:"demo-proba",credit:"",sources:"un cours d'exemple",
+const META={course:"Les Probabilités",titleLines:["Les","Probabilités"],key:"demo-proba",credit:"",sources:"un cours d'exemple",art:"<polygon class=\"slab\" points=\"70,0 480,0 410,500 0,500\"/><polygon class=\"card\" points=\"96,34 448,26 392,470 40,478\"/><g clip-path=\"url(#cl)\"><clipPath id=\"cl\"><polygon points=\"96,34 448,26 392,470 40,478\"/></clipPath><path class=\"acid-f pop\" style=\"animation-delay:1.7s;opacity:.35\" d=\"M200 360 C230 300 240 250 250 250 C260 250 270 300 300 360 L300 420 L200 420 Z\"/><path class=\"ink-s\" stroke-width=\"3\" d=\"M70 422 H430\"/><path class=\"draw ink-s\" stroke-width=\"7\" stroke-linecap=\"round\" d=\"M80 420 C150 420 170 410 200 360 C230 300 240 250 250 250 C260 250 270 300 300 360 C330 410 350 420 420 420\"/><g class=\"pop\" style=\"animation-delay:500ms\" transform=\"translate(175 150) rotate(-14)\"><rect x=\"-48\" y=\"-48\" width=\"96\" height=\"96\" rx=\"12\" class=\"acid-f\"/><rect x=\"-48\" y=\"-48\" width=\"96\" height=\"96\" rx=\"12\" class=\"ink-s\" stroke-width=\"5\"/><circle cx=\"-24\" cy=\"-24\" r=\"7\" class=\"ink-f\"/><circle cx=\"24\" cy=\"-24\" r=\"7\" class=\"ink-f\"/><circle cx=\"0\" cy=\"0\" r=\"7\" class=\"ink-f\"/><circle cx=\"-24\" cy=\"24\" r=\"7\" class=\"ink-f\"/><circle cx=\"24\" cy=\"24\" r=\"7\" class=\"ink-f\"/></g><g class=\"pop\" style=\"animation-delay:750ms\" transform=\"translate(320 175) rotate(11)\"><rect x=\"-48\" y=\"-48\" width=\"96\" height=\"96\" rx=\"12\" class=\"acid-f\"/><rect x=\"-48\" y=\"-48\" width=\"96\" height=\"96\" rx=\"12\" class=\"ink-s\" stroke-width=\"5\"/><circle cx=\"-24\" cy=\"-24\" r=\"7\" class=\"ink-f\"/><circle cx=\"0\" cy=\"0\" r=\"7\" class=\"ink-f\"/><circle cx=\"24\" cy=\"24\" r=\"7\" class=\"ink-f\"/></g></g><text x=\"300\" y=\"470\" class=\"lbl\">P(A|B)</text>",artLabel:"Deux dés et une courbe en cloche",
   // Classement multijoueur (optionnel) : adresse du projet Supabase + clé PUBLIQUE (publishable/anon). Supprime la ligne pour jouer sans classement.
   board:{url:"https://xahhmschfstmwtvoikkn.supabase.co",key:"sb_publishable_N0bmWYrF89VhPu7UzE2XTA_uPt-j3b3"}};
 const LEVELS=[
@@ -535,6 +539,7 @@ function planBox(){
 }
 /* ---------- TITRE ET RÉGLAGES ---------- */
 function heroArt(){
+  if(META.art)return '<svg viewBox="0 0 480 500" role="img" aria-label="'+esc(META.artLabel||META.course)+'">'+META.art+'</svg>';
   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
   const pts=[];for(let i=0;i<34;i++){const x=40+rnd()*400,y=50+rnd()*400;const d=(x*0.62+y-430)/1.18;if(Math.abs(d)<26)continue;pts.push([x,y,d>0?1:0,Math.abs(d)<70]);}
   const dots=pts.map((p,i)=>{const st='style="animation-delay:'+(600+i*35)+'ms"';

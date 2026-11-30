@@ -65,6 +65,34 @@ const GLOSS=[ /* ["terme","idSection"] */ ];
 - `credit` : toujours `""` (jamais de nom d'enseignant, voir la règle absolue).
 - `sources` : par exemple « tes CM, TD et TP ».
 - `board` (optionnel) : classement multijoueur, voir la section 4. Sans `board`, le jeu fonctionne seul, sans classement.
+- `art` et `artLabel` : **l'illustration de l'écran d'accueil, obligatoire et propre au cours** (voir ci-dessous), avec sa description pour les lecteurs d'écran.
+
+### L'illustration d'accueil (`META.art`)
+Chaque cours a sa propre image d'accueil, dessinée par toi en SVG, qui montre l'idée centrale du cours. Par exemple :
+- probabilités : des dés et une courbe en cloche ;
+- thermodynamique : un piston et un cycle de Carnot ;
+- apprentissage automatique : des points séparés par une frontière, une sigmoïde et un arbre de décision ;
+- droit des contrats : un contrat signé et une balance ;
+- biologie cellulaire : une cellule et son noyau.
+
+`META.art` contient le **contenu** d'un SVG de `viewBox="0 0 480 500"`, sans la balise `<svg>`. Le moteur ajoute la balise et le décrit avec `artLabel`. Commence toujours par le cadre, puis dessine dans la carte (zone de x 60 à 430 et de y 40 à 470), éventuellement découpée :
+```
+<polygon class="slab" points="70,0 480,0 410,500 0,500"/><polygon class="card" points="96,34 448,26 392,470 40,478"/>
+<g clip-path="url(#cl)"><clipPath id="cl"><polygon points="96,34 448,26 392,470 40,478"/></clipPath> … </g>
+```
+N'utilise que les classes du moteur, pour que l'image suive le thème choisi (pas de couleur écrite en dur) :
+- remplissages : `ink-f`, `acid-f`, `paper-f` ;
+- contours : `ink-s`, `acid-s`, `paper-s` (avec `stroke-width`) ;
+- texte : `lbl` (grande police d'affichage) ;
+- animations : `draw` pour un tracé qui se dessine, `pop` pour une forme qui apparaît (décale-la avec `style="animation-delay:…ms"`) ; `mg` pour une ligne pointillée.
+
+Règles :
+- 3 à 5 formes fortes, lisibles de loin, sans texte long (une étiquette `lbl` courte au maximum) ;
+- une création **originale** : aucun personnage existant, aucun logo, aucune reprise d'une figure des supports ;
+- aucun nom de personne ;
+- les guillemets doubles du SVG sont échappés dans la chaîne JavaScript : utilise `json.dumps` pour l'écrire.
+
+Vérifie le rendu sur la capture de l'écran titre faite par `smoke_test.py`.
 
 ### LEVELS : un chapitre par document
 
