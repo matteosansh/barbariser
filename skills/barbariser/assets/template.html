@@ -663,13 +663,13 @@ function numOpts(q){
 function optsHTML(cls){return '<div class="opts'+cls+'">'+R.opts.map((o,k)=>'<button class="opt" data-k="'+k+'" style="animation-delay:'+(k*60)+'ms"><span class="kk">'+(R.opts.length===2?k+1:"ABCD"[k])+'</span><span>'+esc(o.t)+'</span></button>').join("")+'</div>';}
 function ask(){
   if(!R.queue.length)return end(true);
-  const q=R.queue[0],free=DIFF[R.diff].free;R.cur=q;R.done=false;R.sel=-1;R.opts=null;R.phase="";let body,kind;
+  const q=R.queue[0],REFOPT=/\b(de ces|parmi ces|ces deux|ci-dessous|ces (propositions|options|réponses|affirmations))\b/i,free=DIFF[R.diff].free&&!(q.o&&!q.qo&&REFOPT.test(q.q));R.cur=q;R.qtext=free&&q.o&&q.qo?q.qo:q.q;R.done=false;R.sel=-1;R.opts=null;R.phase="";let body,kind;
   if(q.tf!==undefined){R.opts=[{t:"Vrai",ok:q.tf},{t:"Faux",ok:!q.tf}];body=optsHTML(" tf");kind="Vrai ou faux";}
   else if(q.n!==undefined&&free){body='<div class="num"><input id="num" inputmode="decimal" autocomplete="off" placeholder="Ta réponse" aria-label="Ta réponse"></div><div class="hint">Virgule ou point acceptés.</div>';kind="Calcul";}
   else if(q.n!==undefined){R.opts=numOpts(q);body=optsHTML("");kind="Calcul";}
   else if(free){R.phase="write";body='<div class="num"><textarea id="free" rows="3" placeholder="Écris ta réponse avec tes mots" aria-label="Ta réponse"></textarea></div><div class="hint">Écris au moins quelques mots, puis Entrée (ou le bouton) pour révéler la correction. Maj + Entrée pour aller à la ligne.</div>';kind="Question ouverte";}
   else{R.opts=shuffle(q.o.map((t,k)=>({t,ok:k===0})));body=optsHTML("");kind="QCM";}
-  $("#v-quiz").innerHTML='<div class="pnl" style="margin-top:0">'+top()+'<div class="q"><div class="k">'+esc(q.lvl.code+" · "+kind+" · maîtrise "+bx(q.id)+"/3")+'</div><p class="t">'+linkify(q.q,null,new Set())+'</p></div>'+body+'<div id="reveal"></div><div class="fb" id="fb"></div><div class="qf"><button class="btn g" id="wkQ"><span>Voir le cours</span></button><button class="btn y" id="act" disabled><span>'+(R.phase==="write"?"Révéler la correction":"Valider")+'</span></button></div></div>';
+  $("#v-quiz").innerHTML='<div class="pnl" style="margin-top:0">'+top()+'<div class="q"><div class="k">'+esc(q.lvl.code+" · "+kind+" · maîtrise "+bx(q.id)+"/3")+'</div><p class="t">'+linkify(R.qtext,null,new Set())+'</p></div>'+body+'<div id="reveal"></div><div class="fb" id="fb"></div><div class="qf"><button class="btn g" id="wkQ"><span>Voir le cours</span></button><button class="btn y" id="act" disabled><span>'+(R.phase==="write"?"Révéler la correction":"Valider")+'</span></button></div></div>';
   $("#quit").onclick=()=>{R=null;menu();};$("#wkQ").onclick=()=>wiki(secFor(q));bindLinks($("#v-quiz .q"));
   document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k));
   const fo=document.querySelector(".opt");if(fo)setTimeout(()=>{if(!document.querySelector(".ov,.wk"))fo.focus({preventScroll:true});},420);

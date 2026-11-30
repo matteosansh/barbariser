@@ -30,7 +30,7 @@ LEVELS.forEach(l => {
   qs.forEach((q, i) => {
     const w = `${l.id} q${i}`;
     if (!q.q || !q.e) err(`${w} : q ou e manquant`);
-    if (q.o) { if (q.o.length < 2 || q.o.length > 4) err(`${w} : il faut 2 à 4 options`); if (new Set(q.o).size !== q.o.length) err(`${w} : options en double`); }
+    if (q.o) { if (q.o.length < 2 || q.o.length > 4) err(`${w} : il faut 2 à 4 options`); if (!q.qo && /\b(de ces|parmi ces|ces deux|ci-dessous|suivant(e|es|s)?|ces (propositions|options|réponses|affirmations))\b/i.test(q.q)) err(`${w} : la question renvoie aux propositions, ajoute une version ouverte qo (modes Normale/Hardcore) : « ${q.q.slice(0,60)} »`); if (new Set(q.o).size !== q.o.length) err(`${w} : options en double`); }
     else if (q.n !== undefined) { if (typeof q.n !== "number" || typeof q.t !== "number") err(`${w} : n et t doivent être des nombres`); }
     else if (typeof q.tf !== "boolean") err(`${w} : type de question inconnu`);
   });

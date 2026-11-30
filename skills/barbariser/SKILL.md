@@ -110,6 +110,7 @@ Vérifie le rendu sur la capture de l'écran titre faite par `smoke_test.py`.
     - La **première option est la bonne** ; les options sont mélangées à l'affichage.
     - Prévois 4 options (2 sont permises pour un choix binaire), avec des leurres plausibles.
     - La bonne réponse doit se comprendre seule : en mode Normale, elle est affichée comme « réponse attendue ».
+    - **Chaque QCM doit aussi marcher en question ouverte** (modes Normale et Hardcore, où les propositions sont cachées). N'écris pas « Laquelle de ces… », « parmi les suivantes », « ci-dessous ». Si la question ne peut se poser qu'avec ses propositions, ajoute une version ouverte `qo` : `{q:"Laquelle de ces actions NE corrige PAS un sur-apprentissage ?",qo:"Cite une action qui NE corrige PAS un sur-apprentissage.",o:[…],e:"…"}`. Sans `qo`, le moteur affiche ces questions en QCM, même en mode Normale.
   - **Calcul** : `{q:"… (2 décimales)",n:0.917,t:0.002,e:"détail du calcul"}`.
     - `t` est la tolérance (0 pour un entier). Précise l'arrondi ou l'unité dans l'énoncé.
     - En mode Facile, le moteur génère lui-même les leurres numériques.
