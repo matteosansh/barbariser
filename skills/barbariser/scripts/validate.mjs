@@ -33,6 +33,9 @@ LEVELS.forEach(l => {
         const okr = r && r.q && r.e && ((typeof r.n === "number" && isFinite(r.n) && typeof r.t === "number") || (Array.isArray(r.o) && r.o.length >= 2 && new Set(r.o).size === r.o.length) || typeof r.tf === "boolean");
         if (!okr || /NaN|undefined|Infinity/.test(r.q + r.e + (r.fig || ""))) { err(`${w} : le générateur ${q.g} renvoie une question invalide`); break; } } }
     if (!q.g && /^(Même|Mêmes|Toujours le même|Avec la même)\b/.test(q.q)) err(`${w} : la question dépend d'une autre (les questions sont mélangées) — rends-la autonome ou utilise un générateur : « ${q.q.slice(0,50)} »`);
+    { const ctx = /\b(en cours|du cours|au cours|dans le cours|vu(e|s|es)? en (cours|TD|TP)|propos(é|ée|és|ées) en cours|du TP|au TP|du TD|au TD|T[PD] ?\d|ce jeu de données|sur ce jeu|ces données|ces (gros|grosses|points|tumeurs|exemples)|les trois modèles|le graphique|la figure ci)\b/i;
+      const txt = (q.q || "") + " " + (q.o || []).join(" ") + " " + (q.e || "");
+      if (!q.g && ctx.test(txt)) err(`${w} : la question dépend du contexte du cours/TP/TD (« ${txt.match(ctx)[0]} ») — donne les valeurs et le contexte dans l'énoncé : « ${(q.q||"").slice(0,60)} »`); }
     if (!q.q || !q.e) err(`${w} : q ou e manquant`);
     if (q.o) { if (q.o.length < 2 || q.o.length > 4) err(`${w} : il faut 2 à 4 options`); if (!q.qo && /\b(de ces|parmi ces|ces deux|ci-dessous|suivant(e|es|s)?|ces (propositions|options|réponses|affirmations))\b/i.test(q.q)) err(`${w} : la question renvoie aux propositions, ajoute une version ouverte qo (modes Normale/Hardcore) : « ${q.q.slice(0,60)} »`); if (new Set(q.o).size !== q.o.length) err(`${w} : options en double`); }
     else if (q.n !== undefined) { if (typeof q.n !== "number" || typeof q.t !== "number") err(`${w} : n et t doivent être des nombres`); }
