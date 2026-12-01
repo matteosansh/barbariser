@@ -340,8 +340,9 @@ a.wl:focus-visible{outline:2px solid currentColor;outline-offset:2px;text-decora
 body.light .calc .ck.d{background:#e9e4da}body.light .calc .ck,body.light .calc input{border-color:#c9c2b5}
 #calcB[aria-pressed="true"]{border-color:var(--acid)}
 @media (max-width:700px){.calc{left:8px;right:8px;bottom:8px;width:auto}}
-body.calcon main{padding-right:calc(max(4vw,14px) + 320px)}
-@media (max-width:1000px){body.calcon main{padding-right:max(4vw,14px);padding-bottom:470px}}
+body.calcon main{margin-left:max(0px,calc((100vw - 1100px - 340px)/2));margin-right:340px}
+@media (max-width:1300px) and (min-width:1001px){body.calcon .qwrap,body.calcon .qwrap.fl{grid-template-columns:1fr}body.calcon .qwrap .qfig,body.calcon .qwrap.fl .qfig{order:-1;transform:none;justify-self:start}}
+@media (max-width:1000px){body.calcon main{margin:auto;padding-bottom:470px}}
 @media (max-width:1000px) and (min-width:701px){.calc{right:12px;bottom:12px}}
 @media (max-width:700px){.calc{padding:8px;box-shadow:4px 4px 0 var(--acid)}.calc .ch2{margin-bottom:4px}.calc .ck{min-height:30px;padding:4px 0;font-size:14px}.calc .ckeys{gap:4px}.calc input{padding:6px 8px;font-size:16px}.calc .cres{font-size:16px;min-height:20px}.calc .chist{display:none}.calc .cuse{margin-top:6px;padding:6px}body.calcon main{padding-bottom:380px}}
 .join{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,220px) auto auto;gap:12px;align-items:center;background:var(--ink2);border-left:6px solid var(--acid);padding:14px 18px;margin:8px 0 14px}
@@ -1127,13 +1128,15 @@ function calcShow(on){
     calcPreview();calcUse();bump("calcUse");
   }
   const b=$("#calcB");if(b){b.setAttribute("aria-pressed","true");canim(b,"calcon2");}
-  setTimeout(()=>{const i=$("#calcI");if(i)i.focus();},50);
+  setTimeout(()=>{const i=$("#calcI");if(i)i.focus({preventScroll:true});calcFit();},50);
 }
+function calcFit(){/* petit écran : la calculatrice est en bas, on fait remonter la question et le bouton Valider au-dessus */
+  const c=$("#calc"),a=$("#act");if(!c||!a||innerWidth>1000)return;const d=a.getBoundingClientRect().bottom-c.getBoundingClientRect().top+12;if(d>0)window.scrollBy({top:d,behavior:"smooth"});}
 function calcSync(){
   /* appelé après chaque rendu de question : garde la calculatrice ouverte seulement sur les questions de calcul */
   const q=R&&R.cur,need=!!(q&&q.n!==undefined);
   if(!need&&$("#calc")){$("#calc").remove();document.body.classList.remove("calcon");}
-  else if(need&&CALC.open&&!$("#calc"))calcShow(true);
+  else if(need&&CALC.open&&!$("#calc"))calcShow(true);else if(need&&$("#calc"))setTimeout(calcFit,300);
   calcUse();
 }
 document.addEventListener("keydown",e=>{
