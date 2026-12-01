@@ -469,8 +469,8 @@ lesson:[
 qs:[
 {q:"On lance un dé équilibré. Quelle est la probabilité d'obtenir un nombre pair ? (décimal)",n:0.5,t:0.001,e:"3 issues favorables (2, 4, 6) sur 6 : 3/6 = 0,5."},
 {q:"Si P(A) = 0,3, combien vaut P(Ā) ?",n:0.7,t:0.001,e:"P(Ā) = 1 − P(A) = 0,7."},
-{ek:"venn",q:"Quelle formule donne P(A ∪ B) dans le cas général ?",o:["P(A) + P(B) − P(A ∩ B)","P(A) + P(B)","P(A) × P(B)","P(A) − P(B)"],e:"On retire P(A ∩ B), compté deux fois."},
-{q:"Deux événements sont indépendants si…",o:["P(A ∩ B) = P(A) × P(B)","P(A ∩ B) = 0","P(A) = P(B)","P(A ∪ B) = 1"],e:"P(A ∩ B) = 0 correspond aux événements incompatibles, pas indépendants."},
+{ek:"venn",q:"Quelle formule donne P(A ∪ B) dans le cas général ?",o:["P(A) + P(B) − P(A ∩ B)","P(A) + P(B) − P(A) × P(B)","P(A) + P(B) + P(A ∩ B)","P(A) × P(B) − P(A ∩ B)"],e:"On retire P(A ∩ B), compté deux fois."},
+{q:"Deux événements sont indépendants si…",o:["P(A ∩ B) = P(A) × P(B)","P(A ∩ B) = 0 (incompatibles)","P(A | B) = P(B | A) toujours","P(A ∪ B) = P(A) + P(B)"],e:"P(A ∩ B) = 0 correspond aux événements incompatibles, pas indépendants."},
 {tf:false,q:"Vrai ou faux : deux événements incompatibles de probabilités non nulles sont indépendants.",e:"Faux : P(A ∩ B) = 0 alors que P(A) × P(B) > 0."},
 {q:"Que vaut P(Ω) ?",n:1,t:0,e:"L'univers est certain : sa probabilité vaut 1."}]},
 {id:"td1",code:"TD1",name:"Probabilités conditionnelles",alt:"Boss · Le test de dépistage",boss:1,
@@ -482,7 +482,7 @@ qs:[
 {g:"cond",p:{},q:"P(A ∩ B) = 0,12 et P(B) = 0,4. Combien vaut P(A | B) ?",n:0.3,t:0.001,e:"0,12 / 0,4 = 0,3."},
 {q:"Maladie : P(M) = 0,01 ; test positif si malade : 0,99 ; positif si sain : 0,05. P(positif) ? (4 décimales)",n:0.0594,t:0.0001,e:"0,99 × 0,01 + 0,05 × 0,99 = 0,0099 + 0,0495 = 0,0594."},
 {q:"Maladie : P(M) = 0,01, P(positif | M) = 0,99, P(positif | sain) = 0,05. Quelle est P(malade | positif) ? (3 décimales)",n:0.167,t:0.002,e:"Bayes : 0,0099 / 0,0594 ≈ 0,167. Un test positif ne signifie pas qu'on est malade quand la maladie est rare."},
-{ek:"arbre",q:"À quoi sert la formule de Bayes ?",o:["Inverser le conditionnement : passer de P(A | B) à P(B | A)","Calculer P(A ∪ B)","Vérifier l'indépendance","Calculer une espérance"],e:"Elle relie les deux conditionnements via P(A) et P(B)."}]}
+{ek:"arbre",q:"À quoi sert la formule de Bayes ?",o:["Passer de P(A | B) à P(B | A)","Calculer P(A ∪ B) sans connaître P(A ∩ B)","Vérifier que A et B sont indépendants","Calculer l'espérance d'une variable aléatoire"],e:"Elle relie les deux conditionnements via P(A) et P(B)."}]}
 ];
 const EXTRA={};
 const WIKI=[

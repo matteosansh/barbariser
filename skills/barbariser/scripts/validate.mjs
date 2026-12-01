@@ -10,6 +10,7 @@ const data = scripts.find(s => s.includes("BARBARE : DONNÉES DU COURS"));
 if (!data) { err("bloc de données introuvable"); process.exit(1); }
 const D = new Function(data + ";return {META,LEVELS,EXTRA,WIKI,GLOSS,GEN:typeof GEN!==\"undefined\"?GEN:{},FIG:typeof FIG!==\"undefined\"?FIG:{}};")();
 const { META, LEVELS, EXTRA, WIKI, GLOSS, GEN, FIG } = D;
+let qcmN = 0, qcmLong = 0;
 const figOk = (k, where) => { if (!FIG[k]) { err(`${where} : schéma FIG inconnu « ${k} »`); return; } try { const h = FIG[k](); if (!/<svg|<table/.test(h) || /NaN|undefined/.test(h)) err(`${where} : le schéma ${k} est invalide`); } catch (e) { err(`${where} : le schéma ${k} plante : ${e.message}`); } };
 for (const k of ["course", "titleLines", "key", "sources"]) if (META[k] === undefined) err(`META.${k} manquant`);
 if (/\s/.test(META.key)) err("META.key ne doit pas contenir d'espace");
@@ -39,6 +40,7 @@ LEVELS.forEach(l => {
       if (!q.g && ctx.test(txt)) err(`${w} : la question dépend du contexte du cours/TP/TD (« ${txt.match(ctx)[0]} ») — donne les valeurs et le contexte dans l'énoncé : « ${(q.q||"").slice(0,60)} »`); }
     if (q.fk) figOk(q.fk, w); if (q.ek) figOk(q.ek, w);
     if (!q.q || !q.e) err(`${w} : q ou e manquant`);
+    if (!q.g && q.o && q.o.length >= 3) { qcmN++; const c = q.o[0].length, m = Math.max(...q.o.slice(1).map(x => x.length)); if (c > m) { qcmLong++; if (c > m * 1.25 + 3) console.log(`attention : ${w} : la bonne réponse est nettement la plus longue (${c} car. contre ${m} au plus) — allonge des leurres ou raccourcis la réponse`); } }
     [q.q, q.qo, q.e, ...(q.o || [])].forEach(t => { if (typeof t === "string" && (t.split("`").length - 1) % 2) err(`${w} : backtick de code non fermé : « ${t.slice(0, 60)} »`); });
     if (!q.g && q.e && q.e.split("\n")[0].length > 220) console.log(`attention : ${w} : explication longue (${q.e.split("\n")[0].length} car.) — garde le pourquoi en une phrase, mets les calculs ligne par ligne avec \\n`);
     if (q.o) { if (q.o.length < 2 || q.o.length > 4) err(`${w} : il faut 2 à 4 options`); if (!q.qo && /\b(de ces|parmi ces|ces deux|ci-dessous|suivant(e|es|s)?|ces (propositions|options|réponses|affirmations))\b/i.test(q.q)) err(`${w} : la question renvoie aux propositions, ajoute une version ouverte qo (modes Normale/Hardcore) : « ${q.q.slice(0,60)} »`); if (new Set(q.o).size !== q.o.length) err(`${w} : options en double`); }
@@ -46,6 +48,7 @@ LEVELS.forEach(l => {
     else if (typeof q.tf !== "boolean") err(`${w} : type de question inconnu`);
   });
 });
+if (qcmN && qcmLong / qcmN > 0.35) err(`la bonne réponse est la plus longue dans ${qcmLong}/${qcmN} QCM (${Math.round(qcmLong / qcmN * 100)} %) : on la devine à sa longueur. Vise ≤ 25 % : leurres aussi longs et détaillés que la bonne réponse.`);
 Object.keys(EXTRA).forEach(k => { if (!lids.has(k)) err(`EXTRA.${k} ne correspond à aucun niveau`); });
 WIKI.forEach(p => p.sections.forEach(s => { s.b.split("\n").forEach(l => { if (!l.startsWith("> ") && (l.split("`").length - 1) % 2) err(`section ${s.id} : backtick de code non fermé : « ${l.slice(0, 60)} »`); }); (s.b.match(/^!fig .*$/gm) || []).forEach(l => figOk(l.slice(5).trim(), "section " + s.id)); if (sids.has(s.id)) err(`section en double : ${s.id}`); sids.add(s.id); if (!s.h || !s.b) err(`section ${s.id} incomplète`); }));
 GLOSS.forEach(([t, id]) => { if (!sids.has(id)) err(`GLOSS « ${t} » → section inconnue ${id}`); });
