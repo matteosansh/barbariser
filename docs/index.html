@@ -296,6 +296,26 @@ a.wl:focus-visible{outline:2px solid currentColor;outline-offset:2px;text-decora
 @media(max-width:800px){.wkgrid{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.wknav{max-height:30vh;border-right:0;border-bottom:2px solid var(--ink2)}.wkbar h2{font-size:24px}.wkbar input{flex:1 1 100%;order:3}.wksec.hit{margin-left:-10px;padding-left:8px}}
 
 .mx{display:flex;align-items:center;gap:10px}.mx .mxl{font-weight:800;font-size:1.1em;white-space:nowrap}.mx .qtab{border-left:3px solid currentColor;border-right:3px solid currentColor}
+.calc{position:fixed;right:18px;bottom:18px;z-index:60;width:300px;background:var(--ink2);color:var(--paper);border:2px solid var(--acid);box-shadow:8px 8px 0 var(--acid);padding:12px;font-family:inherit;animation:calcIn .18s ease-out}
+@keyframes calcIn{from{transform:translateY(16px);opacity:0}}
+.calc .ch2{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.calc .ch2 b{font-family:Anton;text-transform:uppercase;letter-spacing:.04em;font-size:18px}
+.calc .cx{background:none;border:0;color:var(--paper);font-size:24px;line-height:1;cursor:pointer;width:32px;height:32px}
+.calc input{width:100%;box-sizing:border-box;background:var(--ink);color:var(--paper);border:2px solid #444;padding:9px 10px;font-size:18px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.calc input:focus{outline:none;border-color:var(--acid)}
+.calc .cres{min-height:26px;text-align:right;font-size:20px;font-weight:800;padding:4px 2px;color:var(--acid);font-family:ui-monospace,Menlo,Consolas,monospace}.calc .cres.err{color:#ff8a8a;font-size:14px}
+.calc .ckeys{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.calc .ck{background:var(--ink);color:var(--paper);border:1px solid #444;padding:8px 0;font-size:15px;font-weight:700;cursor:pointer;min-height:36px}
+.calc .ck.d{background:#2a2a2a}.calc .ck.eq{background:var(--acid);color:var(--ink);border-color:var(--acid)}
+.calc .ck:hover,.calc .ck:focus-visible{outline:2px solid var(--acid);outline-offset:-2px}
+.calc .chist{font-size:12px;opacity:.7;margin-top:8px;max-height:64px;overflow:auto;font-family:ui-monospace,Menlo,Consolas,monospace}
+.calc .cuse{margin-top:8px;width:100%;background:var(--paper);color:var(--ink);border:0;padding:8px;font-weight:800;cursor:pointer}.calc .cuse:disabled{opacity:.35;cursor:default}
+body.light .calc .ck.d{background:#e9e4da}body.light .calc .ck,body.light .calc input{border-color:#c9c2b5}
+#calcB[aria-pressed="true"]{border-color:var(--acid)}
+@media (max-width:700px){.calc{left:8px;right:8px;bottom:8px;width:auto}}
+body.calcon main{padding-right:calc(max(4vw,14px) + 320px)}
+@media (max-width:1000px){body.calcon main{padding-right:max(4vw,14px);padding-bottom:470px}}
+@media (max-width:1000px) and (min-width:701px){.calc{right:12px;bottom:12px}}
+@media (max-width:700px){.calc{padding:8px;box-shadow:4px 4px 0 var(--acid)}.calc .ch2{margin-bottom:4px}.calc .ck{min-height:30px;padding:4px 0;font-size:14px}.calc .ckeys{gap:4px}.calc input{padding:6px 8px;font-size:16px}.calc .cres{font-size:16px;min-height:20px}.calc .chist{display:none}.calc .cuse{margin-top:6px;padding:6px}body.calcon main{padding-bottom:380px}}
 .join{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,220px) auto auto;gap:12px;align-items:center;background:var(--ink2);border-left:6px solid var(--acid);padding:14px 18px;margin:8px 0 14px}
 .join b{display:block;font-family:Anton;font-weight:400;font-size:22px;text-transform:uppercase;line-height:1.1}
 .join>div span{font-size:14px;color:var(--mute)}
@@ -525,7 +545,7 @@ const pct=qs=>qs.length?Math.round(qs.reduce((a,q)=>a+Math.min(3,bx(q.id)),0)/(q
 const doneN=()=>LEVELS.filter(l=>S.done[l.id]).length;
 const isOpen=i=>i===0||(i<LEVELS.length?!!S.done[ALL[i-1].id]:doneN()===LEVELS.length);
 const nextTxt=()=>T().per==="h"?"dans une heure":"demain";
-function show(id){const w=$("#wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(()=>{document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+id));window.scrollTo(0,0);autofocus();},230);}
+function show(id){if(id!=="quiz"&&$("#calc")){$("#calc").remove();document.body.classList.remove("calcon");}const w=$("#wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(()=>{document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+id));window.scrollTo(0,0);autofocus();},230);}
 function autofocus(){if(document.querySelector(".ov,.wk"))return;const v=document.querySelector(".view.on");if(!v)return;const el=v.querySelector("[data-af]")||v.querySelector(".btn.y:not(:disabled)")||v.querySelector("button:not(:disabled)");if(el)el.focus({preventScroll:true});}
 function hud(){
   let r=RANKS[0],nx=null;RANKS.forEach((k,i)=>{if(S.xp>=k[0]){r=k;nx=RANKS[i+1]||null;}});
@@ -719,8 +739,8 @@ function ask(){
   else if(q.n!==undefined){R.opts=numOpts(q);body=optsHTML("");kind="Calcul";}
   else if(free){R.phase="write";body='<div class="num"><textarea id="free" rows="3" placeholder="Écris ta réponse avec tes mots" aria-label="Ta réponse"></textarea></div><div class="hint">Écris au moins quelques mots, puis Entrée (ou le bouton) pour révéler la correction. Maj + Entrée pour aller à la ligne.</div>';kind="Question ouverte";}
   else{R.opts=placeOpts(q);body=optsHTML("");kind="QCM";}
-  $("#v-quiz").innerHTML='<div class="pnl" style="margin-top:0">'+top()+(q.fig?'<div class="qwrap '+(q.side==="left"?"fl":"fr")+'"><div class="qmain">':'')+'<div class="q"><div class="k">'+esc(q.lvl.code+" · "+kind+(q.g?" · nouvelles valeurs":"")+(q.n!==undefined&&R.opts&&bx(q.id)>=1?" · propositions resserrées":"")+" · maîtrise "+bx(q.id)+"/3")+'</div><p class="t">'+linkify(R.qtext,null,new Set())+'</p></div>'+body+(q.fig?'</div><figure class="qfig">'+q.fig+'</figure></div>':'')+'<div id="reveal"></div><div class="fb" id="fb"></div><div class="qf"><button class="btn g" id="wkQ"><span>Voir le cours</span></button><button class="btn y" id="act" disabled><span>'+(R.phase==="write"?"Révéler la correction":"Valider")+'</span></button></div></div>';
-  $("#quit").onclick=()=>{R=null;menu();};$("#wkQ").onclick=()=>wiki(secFor(q));bindLinks($("#v-quiz .q"));
+  $("#v-quiz").innerHTML='<div class="pnl" style="margin-top:0">'+top()+(q.fig?'<div class="qwrap '+(q.side==="left"?"fl":"fr")+'"><div class="qmain">':'')+'<div class="q"><div class="k">'+esc(q.lvl.code+" · "+kind+(q.g?" · nouvelles valeurs":"")+(q.n!==undefined&&R.opts&&bx(q.id)>=1?" · propositions resserrées":"")+" · maîtrise "+bx(q.id)+"/3")+'</div><p class="t">'+linkify(R.qtext,null,new Set())+'</p></div>'+body+(q.fig?'</div><figure class="qfig">'+q.fig+'</figure></div>':'')+'<div id="reveal"></div><div class="fb" id="fb"></div><div class="qf"><button class="btn g" id="wkQ"><span>Voir le cours</span></button>'+(q.n!==undefined?'<button class="btn g" id="calcB" aria-pressed="false" title="Calculatrice (Ctrl+K)"><span>Calculatrice</span></button>':'')+'<button class="btn y" id="act" disabled><span>'+(R.phase==="write"?"Révéler la correction":"Valider")+'</span></button></div></div>';
+  $("#quit").onclick=()=>{R=null;menu();};$("#wkQ").onclick=()=>wiki(secFor(q));if($("#calcB"))$("#calcB").onclick=()=>calcShow(!$("#calc"));calcSync();bindLinks($("#v-quiz .q"));
   document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k));
   const fo=document.querySelector(".opt");if(fo)setTimeout(()=>{if(!document.querySelector(".ov,.wk"))fo.focus({preventScroll:true});},420);
   const n=$("#num");if(n){n.oninput=()=>$("#act").disabled=!n.value.trim();setTimeout(()=>n.focus(),300);}
@@ -765,7 +785,7 @@ function apply(ok,right){
   const back=R.mode!=="final"&&(R.lives>0||!R.max);
   const fb=$("#fb");fb.className="fb on"+(ok?"":" ko");
   fb.innerHTML='<h3>'+(ok?"Exact":"Réponse : "+esc(right))+'</h3><p>'+linkify(q.e,null,new Set())+'</p><p class="lv">'+(ok?"Maîtrise : "+box.b+"/3"+(up?(box.b>=3?" · maîtrisée ! Elle reste dans tes révisions pour ne pas l’oublier.":" · elle revient "+nextTxt()+" pour le cran suivant."):" · déjà comptée "+(T().per==="h"?"cette heure-ci":"aujourd’hui")+" : refais-la "+nextTxt()+" pour progresser."):"Maîtrise remise à 0/3."+(back?" Elle revient avant la fin.":""))+'</p>';
-  bindLinks(fb);$("#qtop").outerHTML=top();$("#quit").onclick=()=>{R=null;menu();};
+  bindLinks(fb);calcUse();$("#qtop").outerHTML=top();$("#quit").onclick=()=>{R=null;menu();};
   if(ok&&R.combo>=2)$("#cmb").classList.add("bump");
   const b=$("#act");b.disabled=false;const dead=R.max&&R.lives<=0;b.innerHTML="<span>"+(dead?"Résultat":"Suivant")+"</span>";b.onclick=dead?()=>end(false):ask;b.focus();
 }
@@ -830,7 +850,7 @@ document.addEventListener("keydown",e=>{
   if(a&&a.tagName==="TEXTAREA"){const atStart=a.selectionStart===0&&a.selectionEnd===0,atEnd=a.selectionStart===a.value.length;if(!((dir[1]<0&&atStart)||(dir[1]>0&&atEnd)))return;}
   if(a&&a.tagName==="INPUT"&&!dir[1])return;
   const scope=document.querySelector(".wk")||document.querySelector(".ov")||document;
-  const roots=scope===document?[$(".hud"),document.querySelector(".view.on")]:[scope];
+  const roots=scope===document?[$(".hud"),document.querySelector(".view.on"),$("#calc")]:[scope];
   const els=roots.flatMap(r=>r?[...r.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),textarea:not(:disabled)')]:[]).filter(x=>{const r=x.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(x).visibility!=="hidden";});
   if(!els.length)return;
   if(!a||a===document.body||!els.includes(a)){e.preventDefault();const vis=els.filter(x=>{const r=x.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;});(vis.find(x=>x.matches(".btn.y,.opt,.ch,.wksb.on"))||vis[0]||els[0]).focus({preventScroll:true});return;}
@@ -1006,6 +1026,89 @@ $("#modeB").onclick=()=>{R=null;settings();};
 $("#gearB").onclick=prefs;if(BOARD)$("#lbB").onclick=()=>{R=null;boardView();};else $("#lbB").remove();$("#bookB").onclick=()=>wiki(R&&R.cur?secFor(R.cur):undefined);
 applyPrefs();
 hud();titleScreen();
+/* ---------- CALCULATRICE SCIENTIFIQUE (questions de calcul) ---------- */
+const CALC={open:false,expr:"",ans:0,hist:[]};
+function calcEval(src){
+  const s=src.replace(/\s+/g,"").replace(/,/g,".").replace(/[×·]/g,"*").replace(/÷/g,"/").replace(/[−–]/g,"-").replace(/²/g,"^2").replace(/π/g,"pi");
+  let i=0;
+  const peek=()=>s[i],eat=c=>{if(s.startsWith(c,i)){i+=c.length;return true;}return false;};
+  const FN={sqrt:Math.sqrt,"√":Math.sqrt,ln:Math.log,log:Math.log10,exp:Math.exp,sin:Math.sin,cos:Math.cos,tan:Math.tan,abs:Math.abs};
+  function expr(){let v=term();for(;;){if(eat("+"))v+=term();else if(eat("-"))v-=term();else return v;}}
+  function term(){let v=unary();for(;;){if(eat("*"))v*=unary();else if(eat("/"))v/=unary();
+    else if(i<s.length&&/[0-9.(a-zπ√]/i.test(peek()))v*=unary();else return v;}}
+  function unary(){if(eat("-"))return -unary();if(eat("+"))return unary();return power();}
+  function power(){const b=postfix();if(eat("^"))return Math.pow(b,unary());return b;}
+  function postfix(){let v=atom();while(eat("!")){if(v<0||v>170||v%1)throw 0;let f=1;for(let k=2;k<=v;k++)f*=k;v=f;}return v;}
+  function atom(){
+    if(eat("(")){const v=expr();eat(")");return v;}
+    if(eat("√")){return Math.sqrt(atom());}
+    const m=/^[a-z]+/i.exec(s.slice(i));
+    if(m){const w=m[0].toLowerCase();
+      for(const f of Object.keys(FN))if(f!=="√"&&w.startsWith(f)&&w.length===f.length){i+=f.length;return FN[f](atom());}
+      if(w==="pi"){i+=2;return Math.PI;}if(w==="ans"){i+=3;return CALC.ans;}if(w==="e"){i+=1;return Math.E;}
+      if(w.startsWith("pi")){i+=2;return Math.PI;}if(w.startsWith("ans")){i+=3;return CALC.ans;}if(w[0]==="e"){i+=1;return Math.E;}
+      throw 0;}
+    const n=/^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i.exec(s.slice(i));if(!n)throw 0;i+=n[0].length;return parseFloat(n[0]);
+  }
+  if(!s)throw 0;const v=expr();if(i<s.length)throw 0;if(!isFinite(v))throw 0;return v;
+}
+function calcFmt(v){if(Math.abs(v)<1e-12)return "0";const a=Math.abs(v);let t=(a>=1e12||a<1e-6)?v.toExponential(6).replace(/\.?0+e/,"e"):String(+v.toPrecision(10));return t.replace(".",",").replace(/^-/,"−");}
+const CK=[["ln","ln("],["exp","exp("],["log","log("],["√","√("],["xʸ","^"],
+  ["(","("],[")",")"],["π","π"],["e","e"],["x²","^2"],
+  ["7"],["8"],["9"],["÷","÷"],["←","DEL"],
+  ["4"],["5"],["6"],["×","×"],["C","CLR"],
+  ["1"],["2"],["3"],["−","−"],["Ans","Ans"],
+  ["0"],[",",","],["n!","!"],["+","+"],["=","EQ"]];
+function calcHTML(){
+  return '<div class="calc" id="calc" role="dialog" aria-label="Calculatrice scientifique"><div class="ch2"><b>Calculatrice</b><button class="cx" id="calcX" aria-label="Fermer la calculatrice">×</button></div>'+
+  '<input id="calcI" autocomplete="off" spellcheck="false" inputmode="decimal" aria-label="Expression à calculer" placeholder="ex. ln(0,8) ou 1 − 0,3² − 0,7²">'+
+  '<div class="cres" id="calcR" aria-live="polite">&nbsp;</div>'+
+  '<div class="ckeys">'+CK.map(k=>'<button class="ck'+(/^\d$/.test(k[0])||k[0]===","?" d":k[1]==="EQ"?" eq":"")+'" data-v="'+esc(k[1]||k[0])+'">'+esc(k[0])+'</button>').join("")+'</div>'+
+  '<div class="chist" id="calcH"></div><button class="cuse" id="calcU" disabled>Mettre le résultat dans ma réponse</button></div>';
+}
+function calcPreview(){const r=$("#calcR");if(!r)return;try{const v=calcEval($("#calcI").value);r.textContent="= "+calcFmt(v);r.classList.remove("err");}catch(e){r.textContent=$("#calcI").value.trim()?"…":" ";}}
+function calcEq(){const inp=$("#calcI");try{const v=calcEval(inp.value);CALC.ans=v;CALC.hist.unshift(inp.value.trim()+" = "+calcFmt(v));CALC.hist=CALC.hist.slice(0,4);
+    $("#calcH").innerHTML=CALC.hist.map(h=>'<div>'+esc(h)+'</div>').join("");inp.value=calcFmt(v).replace("−","-");$("#calcR").textContent="= "+calcFmt(v);$("#calcR").classList.remove("err");calcUse();}
+  catch(e){$("#calcR").textContent="Expression invalide";$("#calcR").classList.add("err");}}
+function calcUse(){const u=$("#calcU");if(!u)return;u.style.display=$("#num")?"":"none";u.disabled=!($("#num")&&!$("#num").disabled&&CALC.hist.length);}
+function calcInsert(v){const inp=$("#calcI");
+  if(v==="EQ")return calcEq();
+  if(v==="CLR"){inp.value="";calcPreview();inp.focus();return;}
+  if(v==="DEL"){const a=inp.selectionStart,b=inp.selectionEnd;if(a!==b)inp.setRangeText("",a,b,"end");else if(a>0)inp.setRangeText("",a-1,a,"end");calcPreview();return;}
+  const a=inp.selectionStart??inp.value.length,b=inp.selectionEnd??inp.value.length;inp.setRangeText(v,a,b,"end");calcPreview();}
+function calcShow(on){
+  CALC.open=on;let c=$("#calc");document.body.classList.toggle("calcon",on);
+  if(!on){if(c)c.remove();const b=$("#calcB");if(b)b.setAttribute("aria-pressed","false");return;}
+  if(!c){document.body.insertAdjacentHTML("beforeend",calcHTML());c=$("#calc");
+    $("#calcH").innerHTML=CALC.hist.map(h=>'<div>'+esc(h)+'</div>').join("");
+    const inp=$("#calcI");inp.value=CALC.expr;
+    inp.addEventListener("input",()=>{CALC.expr=inp.value;calcPreview();});
+    c.addEventListener("keydown",e=>{
+      if(e.key==="Escape"){e.preventDefault();e.stopPropagation();calcShow(false);const b=$("#calcB");if(b)b.focus();return;}
+      if(e.target===inp){if(e.key==="Enter"){e.preventDefault();e.stopPropagation();calcEq();CALC.expr=inp.value;}else if(e.key!=="ArrowUp"&&e.key!=="ArrowDown")e.stopPropagation();}
+      else if(e.key==="Enter"||e.key===" "){e.stopPropagation();}
+    });
+    c.querySelectorAll(".ck").forEach(b=>b.onclick=()=>{calcInsert(b.dataset.v);CALC.expr=$("#calcI").value;if(matchMedia("(pointer:fine)").matches)$("#calcI").focus();});
+    $("#calcX").onclick=()=>calcShow(false);
+    $("#calcU").onclick=()=>{const n=$("#num");if(!n||n.disabled)return;n.value=calcFmt(CALC.ans).replace("−","-");n.dispatchEvent(new Event("input"));n.focus();};
+    calcPreview();calcUse();bump("calcUse");
+  }
+  const b=$("#calcB");if(b)b.setAttribute("aria-pressed","true");
+  setTimeout(()=>{const i=$("#calcI");if(i)i.focus();},50);
+}
+function calcSync(){
+  /* appelé après chaque rendu de question : garde la calculatrice ouverte seulement sur les questions de calcul */
+  const q=R&&R.cur,need=!!(q&&q.n!==undefined);
+  if(!need&&$("#calc")){$("#calc").remove();document.body.classList.remove("calcon");}
+  else if(need&&CALC.open&&!$("#calc"))calcShow(true);
+  calcUse();
+}
+document.addEventListener("keydown",e=>{
+  /* raccourci : touche « ² » ou Ctrl+K sur une question de calcul */
+  if(!R||!R.cur||R.cur.n===undefined||!$("#v-quiz").classList.contains("on")||document.querySelector(".ov,.wk"))return;
+  if((e.key==="k"&&(e.ctrlKey||e.metaKey))||e.key==="²"){e.preventDefault();calcShow(!$("#calc"));}
+});
+
 }
 
 </script>

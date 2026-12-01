@@ -15,6 +15,7 @@ Le jeu obtenu contient :
   - difficultés : Facile (QCM, 3 vies), Normale (réponses écrites puis auto-évaluation, 3 vies), Hardcore (1 vie). Dans tous les modes, perdre toutes ses vies = K.O. : le chapitre n'est pas validé, le suivant reste verrouillé, les erreurs vont au carnet (le message le dit clairement) ;
   - rythmes : Express (1 jour), Normal (7 jours), Tunnel (2 semaines) ;
 - un chapitre par document (CM = chapitre, TD et TP = boss), avec fiche de cours puis défi, XP, combos, rangs, 42 succès (progression, exploits, maîtrise, assiduité, curiosité, horde), carnet d'erreurs et examen blanc final ;
+- une calculatrice scientifique intégrée sur chaque question de calcul (bouton « Calculatrice », Ctrl+K ou touche ²) : ln, exp, log, √, puissances, π, e, factorielle, Ans, historique, virgule acceptée, et bouton « Mettre le résultat dans ma réponse ». Elle s'affiche automatiquement pour toute question numérique `n` (aucune donnée à ajouter) et se range à droite de la question sur grand écran, en bas sur téléphone ;
 - une maîtrise par question : +1 par jour (par heure en Express), 3/3 = maîtrisée. Le pourcentage de maîtrise compte chaque cran (1/3 d'une question = 1/3 de point), donc il monte dès le premier chapitre réussi. Chaque jour, toutes les questions déjà vues reviennent en révision ;
 - un wiki contenant **tout** le cours : mots en gras cliquables vers leur définition, recherche, bouton « Voir le cours » dans chaque question ;
 - une navigation entièrement au clavier : flèches, Entrée, A à D ou 1 à 4, Échap ;

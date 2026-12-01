@@ -13,14 +13,15 @@ Donne à Claude le lien de ton cours sur Moodle et/ou tes fichiers (CM, TD, TP),
 | | |
 |---|---|
 | **Chapitres** | un par document : les CM sont des chapitres, les TD et TP des boss. Chaque chapitre a une fiche « à retenir » puis un défi. |
-| **3 difficultés** | Facile (QCM, 3 vies), Normale (tu écris ta réponse puis tu la compares à la correction, 3 vies), Hardcore (une seule vie). |
+| **3 difficultés** | Facile (QCM, 3 vies), Normale (tu écris ta réponse puis tu la compares à la correction, 3 vies), Hardcore (une seule vie). Sans vie, le chapitre n'est pas validé. |
 | **3 rythmes** | Express (1 jour), Normal (7 jours), Tunnel (2 semaines) : le jeu planifie les chapitres du jour. |
 | **Sessions** | chaque combinaison difficulté × rythme garde sa propre progression ; on passe de l'une à l'autre depuis la case en haut à droite. |
-| **Vraie maîtrise** | une question n'est maîtrisée qu'après 3 bonnes réponses sur 3 jours différents. Chaque jour, toutes les questions vues reviennent. |
+| **Vraie maîtrise** | une question n'est maîtrisée qu'après 3 bonnes réponses sur 3 jours différents ; chaque bonne réponse fait déjà monter la jauge d'un tiers. Chaque jour, toutes les questions vues reviennent. |
 | **Wiki du cours** | tout le cours, avec les formules et les corrections. Les mots en gras mènent à leur définition, et le bouton « Voir le cours » de chaque question ouvre la bonne section. |
 | **Jeu** | XP, combos, rangs (de Gueux à Barbare légendaire), 42 succès en 6 catégories avec barres de progression, carnet d'erreurs, examen blanc final. |
 | **Classement de la promo** | optionnel : chacun choisit un pseudo, et tous ceux qui jouent avec le même lien apparaissent dans un classement (XP, maîtrise, chapitres), avec un onglet Total et un onglet par difficulté, filtrable par rythme. Base gratuite Supabase, sans compte pour les joueurs. |
 | **Exercices générés** | les calculs (matrices, distances, arbres, régressions…) ont de nouvelles valeurs à chaque partie, avec un schéma à côté de la question. La bonne réponse change de place à chaque fois, et les propositions se resserrent quand tu maîtrises la question. |
+| **Calculatrice scientifique** | sur chaque question de calcul : ln, exp, log, √, puissances, π, e, factorielle, Ans et historique. Un bouton copie le résultat dans ta réponse (Ctrl+K pour l'ouvrir). |
 | **Image d'accueil** | une illustration originale propre à chaque cours (dés et courbe en cloche pour les probabilités, frontière de décision pour l'apprentissage automatique…), aux couleurs du thème. |
 | **Barbarimon** | la mascotte du jeu, en icône d'onglet, aux couleurs du thème choisi. |
 | **Confort** | 8 thèmes de couleurs, animations activées par défaut (réglables : Auto, Réduites), entièrement jouable au clavier (flèches, Entrée, A à D, Échap). |
