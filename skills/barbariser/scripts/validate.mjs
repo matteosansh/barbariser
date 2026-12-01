@@ -39,6 +39,7 @@ LEVELS.forEach(l => {
       if (!q.g && ctx.test(txt)) err(`${w} : la question dépend du contexte du cours/TP/TD (« ${txt.match(ctx)[0]} ») — donne les valeurs et le contexte dans l'énoncé : « ${(q.q||"").slice(0,60)} »`); }
     if (q.fk) figOk(q.fk, w); if (q.ek) figOk(q.ek, w);
     if (!q.q || !q.e) err(`${w} : q ou e manquant`);
+    [q.q, q.qo, q.e, ...(q.o || [])].forEach(t => { if (typeof t === "string" && (t.split("`").length - 1) % 2) err(`${w} : backtick de code non fermé : « ${t.slice(0, 60)} »`); });
     if (!q.g && q.e && q.e.split("\n")[0].length > 220) console.log(`attention : ${w} : explication longue (${q.e.split("\n")[0].length} car.) — garde le pourquoi en une phrase, mets les calculs ligne par ligne avec \\n`);
     if (q.o) { if (q.o.length < 2 || q.o.length > 4) err(`${w} : il faut 2 à 4 options`); if (!q.qo && /\b(de ces|parmi ces|ces deux|ci-dessous|suivant(e|es|s)?|ces (propositions|options|réponses|affirmations))\b/i.test(q.q)) err(`${w} : la question renvoie aux propositions, ajoute une version ouverte qo (modes Normale/Hardcore) : « ${q.q.slice(0,60)} »`); if (new Set(q.o).size !== q.o.length) err(`${w} : options en double`); }
     else if (q.n !== undefined) { if (typeof q.n !== "number" || typeof q.t !== "number") err(`${w} : n et t doivent être des nombres`); }
@@ -46,7 +47,7 @@ LEVELS.forEach(l => {
   });
 });
 Object.keys(EXTRA).forEach(k => { if (!lids.has(k)) err(`EXTRA.${k} ne correspond à aucun niveau`); });
-WIKI.forEach(p => p.sections.forEach(s => { (s.b.match(/^!fig .*$/gm) || []).forEach(l => figOk(l.slice(5).trim(), "section " + s.id)); if (sids.has(s.id)) err(`section en double : ${s.id}`); sids.add(s.id); if (!s.h || !s.b) err(`section ${s.id} incomplète`); }));
+WIKI.forEach(p => p.sections.forEach(s => { s.b.split("\n").forEach(l => { if (!l.startsWith("> ") && (l.split("`").length - 1) % 2) err(`section ${s.id} : backtick de code non fermé : « ${l.slice(0, 60)} »`); }); (s.b.match(/^!fig .*$/gm) || []).forEach(l => figOk(l.slice(5).trim(), "section " + s.id)); if (sids.has(s.id)) err(`section en double : ${s.id}`); sids.add(s.id); if (!s.h || !s.b) err(`section ${s.id} incomplète`); }));
 GLOSS.forEach(([t, id]) => { if (!sids.has(id)) err(`GLOSS « ${t} » → section inconnue ${id}`); });
 const nq = LEVELS.reduce((n, l) => n + l.qs.length + (EXTRA[l.id] || []).length, 0);
 console.log(`${LEVELS.length} chapitres, ${nq} questions, ${sids.size} sections, ${GLOSS.length} mots cliquables.`);

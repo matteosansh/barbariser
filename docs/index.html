@@ -369,6 +369,12 @@ body.calcon main{margin-left:max(0px,calc((100vw - 1100px - 340px)/2));margin-ri
 body.light .steps{background:color-mix(in srgb,var(--ink) 7%,var(--paper))}
 .exp .steps,.fb .steps{color:var(--paper)}
 body.light .exp .steps,body.light .fb .steps{color:var(--ink)}
+code.kc{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.9em;font-weight:600;text-transform:none;letter-spacing:0;background:#14161b;color:#e8e6e3;padding:.12em .42em;border-radius:3px;white-space:pre-wrap;word-break:break-word;border:1px solid #2c2f36}
+pre.code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.6;background:#14161b;color:#e8e6e3;padding:14px 18px;border-left:4px solid var(--acid);overflow-x:auto;white-space:pre;tab-size:4;border-radius:0 4px 4px 0}
+code.kc i,pre.code i{font-style:normal}
+.hk{color:#ff7ab2}.hs{color:#a5d6a7}.hn{color:#f9c97c}.hc{color:#7d8590;font-style:italic!important}.hf{color:#7cc4ff}.hy{color:#ffd166}.ha{color:#b39dff}.hp{color:#ffab70}.ho{color:#ff9e9e}
+.opt code.kc{font-size:1em;padding:.2em .5em}
+.steps code.kc{background:transparent;border:0;padding:0}
 .join{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,220px) auto auto;gap:12px;align-items:center;background:var(--ink2);border-left:6px solid var(--acid);padding:14px 18px;margin:8px 0 14px}
 .join b{display:block;font-family:Anton;font-weight:400;font-size:22px;text-transform:uppercase;line-height:1.1}
 .join>div span{font-size:14px;color:var(--mute)}
@@ -793,7 +799,7 @@ function numOpts(q){
   let k=2;while(out.length<3){const s=fmtN(n+step*k++,dec);if(!seen.has(s)){seen.add(s);out.push(s);}}
   const list=shuffle(out).map(t=>({t,ok:false}));list.splice(nextPos(q.id,list.length+1),0,{t:right,ok:true});return list;
 }
-function optsHTML(cls){return '<div class="opts'+cls+'">'+R.opts.map((o,k)=>'<button class="opt" data-k="'+k+'" style="animation-delay:'+(k*60)+'ms"><span class="kk">'+(R.opts.length===2&&R.cur&&R.cur.tf!==undefined?k+1:"ABCD"[k])+'</span><span>'+esc(o.t)+'</span></button>').join("")+'</div>';}
+function optsHTML(cls){return '<div class="opts'+cls+'">'+R.opts.map((o,k)=>'<button class="opt" data-k="'+k+'" style="animation-delay:'+(k*60)+'ms"><span class="kk">'+(R.opts.length===2&&R.cur&&R.cur.tf!==undefined?k+1:"ABCD"[k])+'</span><span>'+codeTxt(o.t)+'</span></button>').join("")+'</div>';}
 function ask(){
   if(!R.queue.length)return end(true);
   const q=instQ(R.queue[0]),REFOPT=/\b(de ces|parmi ces|ces deux|ci-dessous|ces (propositions|options|réponses|affirmations))\b/i,free=DIFF[R.diff].free&&!(q.o&&!q.qo&&REFOPT.test(q.q));R.cur=q;R.qtext=free&&q.o&&q.qo?q.qo:q.q;R.done=false;R.sel=-1;R.opts=null;R.phase="";let body,kind;
@@ -813,7 +819,7 @@ function ask(){
 function pick(k){if(R.done||R.phase)return;R.sel=k;document.querySelectorAll(".opt").forEach(b=>b.classList.toggle("sel",+b.dataset.k===k));$("#act").disabled=false;}
 function reveal(){
   const q=R.cur,f=$("#free");f.disabled=true;R.phase="judge";
-  $("#reveal").innerHTML='<div class="cmp"><div><small>Ta réponse</small><p>'+esc(f.value.trim())+'</p></div><div class="ans"><small>Réponse attendue</small><p>'+esc(q.o[0])+'</p></div></div><div class="exp">'+fmtE(q.e)+'</div><div class="judge"><button class="btn y" id="jY"><span>1 · J’avais juste</span></button><button class="btn p" id="jN"><span>2 · J’avais faux</span></button></div>';
+  $("#reveal").innerHTML='<div class="cmp"><div><small>Ta réponse</small><p>'+esc(f.value.trim())+'</p></div><div class="ans"><small>Réponse attendue</small><p>'+codeTxt(q.o[0])+'</p></div></div><div class="exp">'+fmtE(q.e)+'</div><div class="judge"><button class="btn y" id="jY"><span>1 · J’avais juste</span></button><button class="btn p" id="jN"><span>2 · J’avais faux</span></button></div>';
   $("#act").style.display="none";
   bindLinks($("#reveal"));$("#jY").onclick=()=>judge(true);$("#jN").onclick=()=>judge(false);$("#jY").focus();
 }
@@ -847,7 +853,7 @@ function apply(ok,right){
   S.box[q.id]=box;save();hud();badges();
   const back=R.mode!=="final"&&(R.lives>0||!R.max);
   const fb=$("#fb");fb.className="fb on"+(ok?"":" ko");
-  fb.innerHTML='<h3>'+(ok?"Exact":"Réponse : "+esc(right))+'</h3>'+fmtE(q.e)+(q.ek&&typeof FIG!=="undefined"&&FIG[q.ek]?'<figure class="qfig efig">'+FIG[q.ek]()+'</figure>':'')+'<p class="lv">'+(ok?"Maîtrise : "+box.b+"/3"+(up?(box.b>=3?" · maîtrisée ! Elle reste dans tes révisions pour ne pas l’oublier.":" · elle revient "+nextTxt()+" pour le cran suivant."):" · déjà comptée "+(T().per==="h"?"cette heure-ci":"aujourd’hui")+" : refais-la "+nextTxt()+" pour progresser."):"Maîtrise remise à 0/3."+(back?" Elle revient avant la fin.":""))+'</p>';
+  fb.innerHTML='<h3>'+(ok?"Exact":"Réponse : "+codeTxt(right))+'</h3>'+fmtE(q.e)+(q.ek&&typeof FIG!=="undefined"&&FIG[q.ek]?'<figure class="qfig efig">'+FIG[q.ek]()+'</figure>':'')+'<p class="lv">'+(ok?"Maîtrise : "+box.b+"/3"+(up?(box.b>=3?" · maîtrisée ! Elle reste dans tes révisions pour ne pas l’oublier.":" · elle revient "+nextTxt()+" pour le cran suivant."):" · déjà comptée "+(T().per==="h"?"cette heure-ci":"aujourd’hui")+" : refais-la "+nextTxt()+" pour progresser."):"Maîtrise remise à 0/3."+(back?" Elle revient avant la fin.":""))+'</p>';
   bindLinks(fb);calcUse();$("#qtop").outerHTML=top();$("#quit").onclick=()=>{R=null;menu();};
   if(ok&&R.combo>=2)$("#cmb").classList.add("bump");
   const b=$("#act");b.disabled=false;const dead=R.max&&R.lives<=0;b.innerHTML="<span>"+(dead?"Résultat":"Suivant")+"</span>";b.onclick=dead?()=>end(false):ask;b.focus();
@@ -877,7 +883,7 @@ function end(win){
 function carnet(){
   const ls=S.miss.map(id=>QMAP[id]).filter(Boolean);
   $("#v-list").innerHTML='<div class="pnl"><span class="tag p">Carnet</span><h2>Tes pièges</h2><p class="lead">Chaque erreur arrive ici. Elle en sort quand tu la réussis en séance carnet, ou quand elle atteint 3/3 de maîtrise.</p>'+
-  (ls.length?'<div class="btns"><button class="btn y" id="go"><span>Travailler '+Math.min(12,ls.length)+' questions</span></button><button class="btn g" id="bk"><span>Sommaire</span></button></div><div class="list">'+ls.map(q=>'<div class="li"><small>'+esc(q.lvl.code+" · "+q.lvl.name)+'</small>'+esc(q.q)+'</div>').join("")+'</div>':'<div class="empty">Carnet vide. Rien ne te résiste… pour l’instant.</div><div class="btns" style="margin-top:18px"><button class="btn y" id="bk"><span>Sommaire</span></button></div>')+'</div>';
+  (ls.length?'<div class="btns"><button class="btn y" id="go"><span>Travailler '+Math.min(12,ls.length)+' questions</span></button><button class="btn g" id="bk"><span>Sommaire</span></button></div><div class="list">'+ls.map(q=>'<div class="li"><small>'+esc(q.lvl.code+" · "+q.lvl.name)+'</small>'+codeTxt(q.q)+'</div>').join("")+'</div>':'<div class="empty">Carnet vide. Rien ne te résiste… pour l’instant.</div><div class="btns" style="margin-top:18px"><button class="btn y" id="bk"><span>Sommaire</span></button></div>')+'</div>';
   $("#v-list #bk").onclick=menu;if($("#v-list #go"))$("#v-list #go").onclick=()=>run(null,"carnet");show("list");
 }
 function badgeView(){
@@ -932,7 +938,8 @@ const GL=GLOSS.slice().sort((a,b)=>b[0].length-a[0].length);
 const GLMAP={};GL.forEach(([t,id])=>{GLMAP[t.toLowerCase()]=id;});
 const reEsc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 const GLRE=new RegExp("(?<![\\p{L}\\d_])("+GL.map(g=>reEsc(g[0])).join("|")+")(?![\\p{L}\\d_])","giu");
-function linkify(text,cur,used){
+function linkify(text,cur,used){if(String(text).includes("`"))return String(text).split("`").map((p,i)=>i%2?'<code class="kc">'+hl(p)+'</code>':linkify0(p,cur,used)).join("");return linkify0(text,cur,used);}
+function linkify0(text,cur,used){
   let out="",last=0;text=String(text);
   text.replace(GLRE,(m,t,off)=>{const id=GLMAP[t.toLowerCase()];if(!id||id===cur||used.has(id)||!SEC[id])return m;used.add(id);
     out+=esc(text.slice(last,off))+'<a href="#" class="wl" data-s="'+id+'" title="'+esc(SEC[id].page.code+" · "+SEC[id].h)+'">'+esc(m)+'</a>';last=off+m.length;return m;});
@@ -940,7 +947,7 @@ function linkify(text,cur,used){
 }
 function bindLinks(root){if(!root)return;root.querySelectorAll("a.wl").forEach(a=>a.onclick=e=>{e.preventDefault();wiki(a.dataset.s);});}
 const norm=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
-const SECTXT={};Object.values(SEC).forEach(x=>{SECTXT[x.id]=norm(x.h+" "+x.b.replace(/^!fig .*$/gm,""));});
+const SECTXT={};Object.values(SEC).forEach(x=>{SECTXT[x.id]=norm(x.h+" "+x.b.replace(/^!fig .*$/gm,"").replace(/`/g,""));});
 function secFor(q){
   const p=WIKI.find(w=>w.id===q.lvl.id);const txt=norm(q.q+" "+q.e+" "+(q.o?q.o[0]:""));
   const toks=[...new Set(txt.match(/[a-z0-9_]{4,}/g)||[])];const gl=[];(q.q+" "+q.e).replace(GLRE,(m,t)=>{gl.push(GLMAP[t.toLowerCase()]);return m;});
@@ -950,7 +957,7 @@ function secFor(q){
 }
 function renderBody(b,cur){
   const used=new Set();let h="",ul=false,pre=[];
-  const endPre=()=>{if(pre.length){h+='<pre class="code">'+pre.map(esc).join("\n")+"</pre>";pre=[];}};
+  const endPre=()=>{if(pre.length){h+='<pre class="code">'+pre.map(hl).join("\n")+"</pre>";pre=[];}};
   b.split("\n").forEach(line=>{
     if(line.startsWith("> ")){if(ul){h+="</ul>";ul=false;}pre.push(line.slice(2));return;}
     endPre();
@@ -988,7 +995,7 @@ function go(id){
 function search(qs){
   const q=norm(qs.trim()),A=$("#wkA");if(!q){A.dataset.mode="";WK.page=null;go(WK.hist[WK.hist.length-1]||WIKI[0].sections[0].id);return;}
   const hits=Object.values(SEC).filter(x=>SECTXT[x.id].includes(q));if(S.setup&&q.length>=3&&!st().search){st().search=1;save();badges();}A.dataset.mode="search";
-  A.innerHTML='<header class="wkh"><h3>'+hits.length+' résultat'+(hits.length>1?"s":"")+' pour « '+esc(qs.trim())+' »</h3></header>'+(hits.length?'<div class="list">'+hits.map(x=>{const t=x.b.replace(/\n/g," ");const i=norm(t).indexOf(q);const sn=i<0?t.slice(0,140):(i>50?"…":"")+t.slice(Math.max(0,i-50),i+110)+"…";return '<button class="li sw" data-s="'+x.id+'"><small>'+esc(x.page.code+" · "+x.h)+'</small>'+esc(sn)+'</button>';}).join("")+'</div>':'<div class="empty">Aucun passage ne contient ce mot.</div>');
+  A.innerHTML='<header class="wkh"><h3>'+hits.length+' résultat'+(hits.length>1?"s":"")+' pour « '+esc(qs.trim())+' »</h3></header>'+(hits.length?'<div class="list">'+hits.map(x=>{const t=x.b.replace(/\n/g," ").replace(/`/g,"").replace(/^!fig .*$/gm,"");const i=norm(t).indexOf(q);const sn=i<0?t.slice(0,140):(i>50?"…":"")+t.slice(Math.max(0,i-50),i+110)+"…";return '<button class="li sw" data-s="'+x.id+'"><small>'+esc(x.page.code+" · "+x.h)+'</small>'+esc(sn)+'</button>';}).join("")+'</div>':'<div class="empty">Aucun passage ne contient ce mot.</div>');
   A.scrollTop=0;A.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{$("#wkS").value="";A.dataset.mode="";WK.page=null;go(b.dataset.s);});
 }
 function closeWiki(){const wk=document.querySelector(".wk");if(wk)wk.remove();WK.page=null;if(WK.ret&&document.contains(WK.ret)&&WK.ret!==document.body)WK.ret.focus({preventScroll:true});else autofocus();}
@@ -1179,6 +1186,29 @@ document.addEventListener("keydown",e=>{
   if(!R||!R.cur||R.cur.n===undefined||!$("#v-quiz").classList.contains("on")||document.querySelector(".ov,.wk"))return;
   if((e.key==="k"&&(e.ctrlKey||e.metaKey))||e.key==="²"){e.preventDefault();calcShow(!document.querySelector("#calc:not(.out)"));}
 });
+
+/* ---------- CODE : coloration Python (questions, réponses, wiki) ---------- */
+const HL_KW=/^(import|from|as|def|return|for|in|if|elif|else|None|True|False|and|or|not|lambda|with|print|class|while)$/;
+function hl(src){
+  const re=/(#.*$)|('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")|(\b\d+(?:\.\d+)?(?:e-?\d+)?\b)|([A-Za-z_À-ÿ][\wÀ-ÿ]*)|(\s+)|([\s\S])/g;
+  let out="",m,prev="";
+  while((m=re.exec(src))){
+    const t=m[0],rest=src.slice(re.lastIndex);
+    if(m[1])out+='<i class="hc">'+esc(t)+'</i>';
+    else if(m[2])out+='<i class="hs">'+esc(t)+'</i>';
+    else if(m[3])out+='<i class="hn">'+esc(t)+'</i>';
+    else if(m[4]){
+      const call=/^\s*\(/.test(rest),kw=/^\s*=(?!=)/.test(rest)&&/[(,]\s*$/.test(src.slice(0,m.index));
+      const cls=HL_KW.test(t)?"hk":prev==="."?(call?"hf":"ha"):kw?"hp":call?(/^[A-Z]/.test(t)?"hy":"hf"):/^[A-Z][a-z]+[A-Z]/.test(t)||/^(SVC|Ridge|Lasso)$/.test(t)?"hy":"";
+      out+=cls?'<i class="'+cls+'">'+esc(t)+'</i>':esc(t);
+    }
+    else if(m[5])out+=t;
+    else out+=/[@=+\-*/<>%]/.test(t)?'<i class="ho">'+esc(t)+'</i>':esc(t);
+    if(!m[5])prev=t;
+  }
+  return out;
+}
+const codeTxt=t=>String(t).split("`").map((p,i)=>i%2?'<code class="kc">'+hl(p)+'</code>':esc(p)).join("");
 
 }
 
