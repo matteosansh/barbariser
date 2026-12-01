@@ -18,7 +18,7 @@ Donne à Claude le lien de ton cours sur Moodle et/ou tes fichiers (CM, TD, TP),
 | **Sessions** | chaque combinaison difficulté × rythme garde sa propre progression ; on passe de l'une à l'autre depuis la case en haut à droite. |
 | **Vraie maîtrise** | une question n'est maîtrisée qu'après 3 bonnes réponses sur 3 jours différents ; chaque bonne réponse fait déjà monter la jauge d'un tiers. Chaque jour, toutes les questions vues reviennent. |
 | **Wiki du cours** | tout le cours, avec les formules et les corrections. Les mots en gras mènent à leur définition, et le bouton « Voir le cours » de chaque question ouvre la bonne section. |
-| **Jeu** | XP, combos, rangs (de Gueux à Barbare légendaire), 42 succès en 6 catégories avec barres de progression, carnet d'erreurs, examen blanc final. |
+| **Jeu** | XP, combos, 30 rangs de Gueux à Barbare suprême (jusqu’à 56 200 XP, annoncés à l’écran) puis un prestige infini « Barbare éternel ★ », 48 succès en 6 catégories avec barres de progression, carnet d'erreurs, examen blanc final. |
 | **Classement de la promo** | optionnel : chacun choisit un pseudo, et tous ceux qui jouent avec le même lien apparaissent dans un classement (XP, maîtrise, chapitres), avec un onglet Total et un onglet par difficulté, filtrable par rythme. Base gratuite Supabase, sans compte pour les joueurs. |
 | **Exercices générés** | les calculs (matrices, distances, arbres, régressions…) ont de nouvelles valeurs à chaque partie, avec un schéma à côté de la question. La bonne réponse change de place à chaque fois, et les propositions se resserrent quand tu maîtrises la question. |
 | **Schémas** | courbes, nuages de points, marges, arbres… dans les énoncés quand il le faut, avec la correction et dans le wiki du cours. |

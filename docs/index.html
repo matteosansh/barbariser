@@ -375,6 +375,19 @@ code.kc i,pre.code i{font-style:normal}
 .hk{color:#ff7ab2}.hs{color:#a5d6a7}.hn{color:#f9c97c}.hc{color:#7d8590;font-style:italic!important}.hf{color:#7cc4ff}.hy{color:#ffd166}.ha{color:#b39dff}.hp{color:#ffab70}.ho{color:#ff9e9e}
 .opt code.kc{font-size:1em;padding:.2em .5em}
 .steps code.kc{background:transparent;border:0;padding:0}
+.rankup{position:fixed;left:50%;top:38%;z-index:90;transform:translate(-50%,-50%) skewX(-10deg);background:var(--acid);color:var(--ink);padding:18px 42px 20px;box-shadow:12px 12px 0 var(--ink),12px 12px 0 2px var(--paper);text-align:center;pointer-events:none;animation:rkIn 2.8s cubic-bezier(.2,1.4,.4,1) forwards}
+.rankup small{display:block;font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+.rankup b{display:block;font-family:Anton;font-weight:400;font-size:clamp(30px,6vw,56px);line-height:1.05;text-transform:uppercase}
+.rankup::before{content:"";position:absolute;inset:-6px -30px;background:var(--paper);z-index:-1;transform:scaleX(0);transform-origin:left;animation:rkSlash .5s .05s ease-out forwards}
+@keyframes rkIn{0%{transform:translate(-50%,-50%) skewX(-10deg) scale(.3) rotate(-8deg);opacity:0}12%{transform:translate(-50%,-50%) skewX(-10deg) scale(1.12) rotate(2deg);opacity:1}20%,85%{transform:translate(-50%,-50%) skewX(-10deg) scale(1);opacity:1}100%{transform:translate(-50%,-50%) skewX(-10deg) translateY(-30px);opacity:0}}
+@keyframes rkSlash{to{transform:scaleX(1);opacity:.0}}
+.rks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-bottom:8px}
+.rk1{display:grid;grid-template-columns:30px 1fr;column-gap:8px;align-items:center;padding:7px 10px;background:var(--ink2);border-left:3px solid #444;opacity:.55}
+.rk1 b{grid-row:span 2;font-family:Anton;font-weight:400;font-size:20px;color:var(--mute,#888)}
+.rk1 span{font-weight:800;font-size:13px;line-height:1.15}.rk1 small{font-size:11px;opacity:.75}
+.rk1.got{opacity:1;border-left-color:var(--acid)}.rk1.got b{color:var(--acid)}
+.rk1.cur{background:var(--acid);color:var(--ink);box-shadow:4px 4px 0 var(--paper)}.rk1.cur b{color:var(--ink)}
+body.light .rk1{background:#ece6da}
 .join{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,220px) auto auto;gap:12px;align-items:center;background:var(--ink2);border-left:6px solid var(--acid);padding:14px 18px;margin:8px 0 14px}
 .join b{display:block;font-family:Anton;font-weight:400;font-size:22px;text-transform:uppercase;line-height:1.1}
 .join>div span{font-size:14px;color:var(--mute)}
@@ -547,7 +560,10 @@ const TEMPO={
  express:{n:"Express",s:"1 jour",days:1,learn:1,per:"h",d:"Tout le cours aujourd'hui. Chaque question réussie fait +1 de maîtrise par heure : 3 heures de révisions pour tout maîtriser."},
  normal:{n:"Normal",s:"7 jours",days:7,learn:5,per:"d",d:"2 à 3 chapitres par jour pendant 5 jours, puis 2 jours de révisions. Chaque jour, toutes les questions vues reviennent : +1 de maîtrise par jour."},
  tunnel:{n:"Tunnel",s:"2 semaines et +",days:14,learn:11,per:"d",d:"1 chapitre par jour pendant 11 jours, puis révisions. Chaque jour, toutes les questions vues reviennent : +1 de maîtrise par jour."}};
-const RANKS=[[0,"Gueux"],[300,"Pillard"],[700,"Guerrier"],[1200,"Berserker"],[1800,"Chef de horde"],[2600,"Barbare légendaire"]];
+const RANKS=[[0,"Gueux"],[150,"Va-nu-pieds"],[500,"Pillard"],[1050,"Maraudeur"],[1700,"Écumeur"],[2550,"Guerrier"],[3500,"Brute"],[4600,"Hache-de-fer"],[5850,"Berserker"],[7150,"Briseur de boucliers"],[8650,"Pourfendeur"],[10200,"Chef de clan"],[11900,"Fléau des plaines"],[13700,"Seigneur de guerre"],[15600,"Chef de horde"],[17600,"Mangeur de tempêtes"],[19750,"Crâne d’acier"],[21950,"Conquérant"],[24300,"Fléau des royaumes"],[26700,"Roi barbare"],[29250,"Empereur des steppes"],[31850,"Titan"],[34550,"Briseur de dieux"],[37400,"Légende vivante"],[40300,"Mythe des plaines"],[43300,"Héros des sagas"],[46400,"Demi-dieu"],[49600,"Avatar de la guerre"],[52850,"Barbare légendaire"],[56200,"Barbare suprême"]];
+const PRESTIGE=5000;
+function rankOf(xp){let i=0;RANKS.forEach((k,j)=>{if(xp>=k[0])i=j;});const top=RANKS[RANKS.length-1][0];if(xp>=top+PRESTIGE){const st=Math.floor((xp-top)/PRESTIGE);return {i:RANKS.length-1+st,name:"Barbare éternel ★"+st,lo:top+st*PRESTIGE,hi:top+(st+1)*PRESTIGE};}
+  const nx=RANKS[i+1];return {i,name:RANKS[i][1],lo:RANKS[i][0],hi:nx?nx[0]:RANKS[i][0]+PRESTIGE};}
 const BADGES=[
 ["Progression","first","1","Premier sang","Boucler ton premier chapitre"],
 ["Progression","trio","3","Échauffement","Boucler 3 chapitres"],
@@ -576,6 +592,12 @@ const BADGES=[
 ["Assiduité","q500","500","Légionnaire","Répondre à 500 questions"],
 ["Assiduité","xp1k","1k","Mille XP","Atteindre 1 000 XP"],
 ["Assiduité","xp3k","3k","Trois mille XP","Atteindre 3 000 XP"],
+["Assiduité","xp10k","10k","Dix mille XP","Atteindre 10 000 XP"],
+["Assiduité","xp25k","25k","Vingt-cinq mille XP","Atteindre 25 000 XP"],
+["Assiduité","xp50k","50k","Cinquante mille XP","Atteindre 50 000 XP"],
+["Assiduité","rk10","R12","Chef de clan","Atteindre le rang 12 : Chef de clan"],
+["Assiduité","rk20","R20","Roi barbare","Atteindre le rang 20 : Roi barbare"],
+["Assiduité","rk30","R30","Barbare suprême","Atteindre le dernier rang : Barbare suprême"],
 ["Assiduité","d3","3j","Trois jours de suite","Jouer 3 jours d'affilée"],
 ["Assiduité","d7","7j","Semaine de fer","Jouer 7 jours d'affilée"],
 ["Assiduité","rev","↻","Révision du jour","Terminer une séance de révisions"],
@@ -615,11 +637,13 @@ const nextTxt=()=>T().per==="h"?"dans une heure":"demain";
 function show(id){if(id!=="quiz"&&$("#calc")){$("#calc").remove();document.body.classList.remove("calcon");}const w=$("#wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(()=>{document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+id));window.scrollTo(0,0);autofocus();},230);}
 function autofocus(){if(document.querySelector(".ov,.wk"))return;const v=document.querySelector(".view.on");if(!v)return;const el=v.querySelector("[data-af]")||v.querySelector(".btn.y:not(:disabled)")||v.querySelector("button:not(:disabled)");if(el)el.focus({preventScroll:true});}
 function hud(){
-  let r=RANKS[0],nx=null;RANKS.forEach((k,i)=>{if(S.xp>=k[0]){r=k;nx=RANKS[i+1]||null;}});
-  $("#rank").textContent=r[1];$("#xpt").textContent=nx?S.xp+" / "+nx[0]+" XP":S.xp+" XP";
-  $("#xpg").style.width=(nx?(S.xp-r[0])/(nx[0]-r[0])*100:100)+"%";
+  const r=rankOf(S.xp);
+  $("#rank").textContent=r.name;$("#rank").title="Rang "+(r.i+1)+(r.i<RANKS.length-1?" sur "+RANKS.length:" · prestige");$("#xpt").textContent=S.xp+" / "+r.hi+" XP";
+  $("#xpg").style.width=Math.min(100,(S.xp-r.lo)/(r.hi-r.lo)*100)+"%";
+  if(S.setup){if(S.rk===undefined)S.rk=r.i;else if(r.i>S.rk){S.rk=r.i;rankUp(r);}}
   $("#mst").textContent=pct(ALLQ)+" %";$("#mode").textContent=S.setup?D().n+" · "+T().n:"Choisir";
 }
+function rankUp(r){const d=document.createElement("div");d.className="rankup";d.innerHTML="<small>Nouveau rang · "+(r.i+1)+(r.i<RANKS.length-1?" / "+RANKS.length:"")+"</small><b>"+esc(r.name)+"</b>";document.body.appendChild(d);setTimeout(()=>d.remove(),2800);}
 function toast(b){const t=document.createElement("div");t.className="toast";t.innerHTML="<b>Badge : "+esc(b[2])+"</b>"+esc(b[3]);document.body.appendChild(t);setTimeout(()=>t.remove(),3200);}
 function award(id){if(S.badges.includes(id))return;S.badges.push(id);save();setTimeout(()=>toast(BADGES.find(b=>b[0]===id)),500);}
 const st=()=>{S.st=S.st||{};return S.st;};
@@ -634,7 +658,7 @@ function badges(){if(!S.setup)return;const d=doneN(),o=st(),p=pct(ALLQ);
   A(LEVELS.some(l=>S.done[l.id]&&S.done[l.id].hc),"hc");A(o.sprint,"sprint");A((o.calc||0)>=20,"calc");A((o.free||0)>=20,"writer");
   A(p>=25,"m25");A(p>=50,"m50");A(p>=75,"m75");A(mastered(ALLQ)===ALLQ.length,"master");
   A(S.hadMiss&&!S.miss.length,"carnet");A((o.fix||0)>=20,"fix20");
-  A((o.ans||0)>=100,"q100");A((o.ans||0)>=500,"q500");A(S.xp>=1000,"xp1k");A(S.xp>=3000,"xp3k");
+  A((o.ans||0)>=100,"q100");A((o.ans||0)>=500,"q500");A(S.xp>=1000,"xp1k");A(S.xp>=3000,"xp3k");A(S.xp>=10000,"xp10k");A(S.xp>=25000,"xp25k");A(S.xp>=50000,"xp50k");A(S.xp>=10200,"rk10");A(S.xp>=26700,"rk20");A(S.xp>=56200,"rk30");
   A(S.days>=3,"d3");A(S.days>=7,"d7");A((o.rev||0)>=1,"rev");A((o.revDays||[]).length>=5,"rev5");
   A(o.wiki,"wiki");A((o.secs||[]).length>=20,"wiki20");A(o.search,"search");A(o.theme,"theme");A((o.kb||0)>=20,"kb");A(o.early,"early");A(o.night,"night");
   A(new Set(Object.values(STORE.sessions||{}).filter(x=>(x.xp||0)>0).map(x=>x.diff)).size>=3,"poly");
@@ -887,9 +911,9 @@ function carnet(){
   $("#v-list #bk").onclick=menu;if($("#v-list #go"))$("#v-list #go").onclick=()=>run(null,"carnet");show("list");
 }
 function badgeView(){
-  const o=S.st||{},prog={calc:[o.calc,20],writer:[o.free,20],fix20:[o.fix,20],q100:[o.ans,100],q500:[o.ans,500],xp1k:[S.xp,1000],xp3k:[S.xp,3000],d3:[S.days,3],d7:[S.days,7],rev5:[(o.revDays||[]).length,5],wiki20:[(o.secs||[]).length,20],kb:[o.kb,20],c30:[S.best,30],S5:[LEVELS.filter(l=>S.done[l.id]&&S.done[l.id].g==="S").length,5],m25:[pct(ALLQ),25],m50:[pct(ALLQ),50],m75:[pct(ALLQ),75],master:[pct(ALLQ),100]};
+  const o=S.st||{},prog={calc:[o.calc,20],writer:[o.free,20],fix20:[o.fix,20],q100:[o.ans,100],q500:[o.ans,500],xp1k:[S.xp,1000],xp3k:[S.xp,3000],xp10k:[S.xp,10000],xp25k:[S.xp,25000],xp50k:[S.xp,50000],rk10:[S.xp,10200],rk20:[S.xp,26700],rk30:[S.xp,56200],d3:[S.days,3],d7:[S.days,7],rev5:[(o.revDays||[]).length,5],wiki20:[(o.secs||[]).length,20],kb:[o.kb,20],c30:[S.best,30],S5:[LEVELS.filter(l=>S.done[l.id]&&S.done[l.id].g==="S").length,5],m25:[pct(ALLQ),25],m50:[pct(ALLQ),50],m75:[pct(ALLQ),75],master:[pct(ALLQ),100]};
   const LIST=BADGES.filter(b=>BOARD||b[4]!=="Horde"),cats=[...new Set(LIST.map(b=>b[4]))];
-  $("#v-list").innerHTML='<div class="pnl" style="max-width:1040px"><span class="tag">Succès</span><h2>'+S.badges.filter(id=>LIST.some(b=>b[0]===id)).length+' sur '+LIST.length+'</h2><p class="lead">Les succès sont propres à chaque session.</p>'+cats.map(c=>'<h3 class="gh">'+esc(c)+'</h3><div class="bgs">'+BADGES.filter(b=>b[4]===c).map(b=>{const got=S.badges.includes(b[0]),pr=prog[b[0]];
+  $("#v-list").innerHTML='<div class="pnl" style="max-width:1040px"><span class="tag">Succès</span><h2>'+S.badges.filter(id=>LIST.some(b=>b[0]===id)).length+' sur '+LIST.length+'</h2><p class="lead">Les succès sont propres à chaque session.</p>'+(()=>{const r=rankOf(S.xp);return '<h3 class="gh">Rangs · '+(r.i+1)+' / '+RANKS.length+'</h3><div class="rks">'+RANKS.map((k,i)=>'<div class="rk1'+(i<r.i||(i===r.i)?" got":"")+(i===Math.min(r.i,RANKS.length-1)?" cur":"")+'"><b>'+(i+1)+'</b><span>'+esc(k[1])+'</span><small>'+k[0].toLocaleString("fr-FR")+' XP</small></div>').join("")+'<div class="rk1'+(r.i>=RANKS.length?" got cur":"")+'"><b>★</b><span>Barbare éternel</span><small>+1 étoile / '+PRESTIGE.toLocaleString("fr-FR")+' XP</small></div></div>';})()+cats.map(c=>'<h3 class="gh">'+esc(c)+'</h3><div class="bgs">'+BADGES.filter(b=>b[4]===c).map(b=>{const got=S.badges.includes(b[0]),pr=prog[b[0]];
     const bar=!got&&pr?'<i class="bgp"><i style="width:'+Math.min(100,Math.round((pr[0]||0)/pr[1]*100))+'%"></i></i><small class="bgn">'+Math.min(pr[0]||0,pr[1])+' / '+pr[1]+'</small>':"";
     return '<div class="bg'+(got?" got":"")+'"><div class="md">'+esc(b[1])+'</div><div><b>'+esc(b[2])+'</b><br><span>'+esc(b[3])+'</span>'+bar+'</div></div>';}).join("")+'</div>').join("")+
   '<div class="btns" style="margin-top:24px"><button class="btn y" id="bk"><span>Sommaire</span></button></div></div>';
