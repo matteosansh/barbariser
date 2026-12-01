@@ -345,6 +345,25 @@ body.calcon main{margin-left:max(0px,calc((100vw - 1100px - 340px)/2));margin-ri
 @media (max-width:1000px){body.calcon main{margin:auto;padding-bottom:470px}}
 @media (max-width:1000px) and (min-width:701px){.calc{right:12px;bottom:12px}}
 @media (max-width:700px){.calc{padding:8px;box-shadow:4px 4px 0 var(--acid)}.calc .ch2{margin-bottom:4px}.calc .ck{min-height:30px;padding:4px 0;font-size:14px}.calc .ckeys{gap:4px}.calc input{padding:6px 8px;font-size:16px}.calc .cres{font-size:16px;min-height:20px}.calc .chist{display:none}.calc .cuse{margin-top:6px;padding:6px}body.calcon main{padding-bottom:380px}}
+.qsvg .fl{stroke:var(--ink);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.qsvg .fd{stroke:var(--ink);stroke-width:2.5;fill:none;stroke-dasharray:7 5;stroke-linecap:round}
+.qsvg .fm{stroke:color-mix(in srgb,var(--ink) 30%,var(--paper));stroke-width:1.5;fill:none;stroke-dasharray:3 4}
+.qsvg .fz{fill:color-mix(in srgb,var(--acid) 28%,var(--paper));stroke:none}
+.qsvg .fz2{fill:color-mix(in srgb,var(--ink) 7%,var(--paper))}
+.qsvg .fk2{fill:color-mix(in srgb,var(--ink) 35%,var(--paper))}
+.qsvg .fbox{fill:none;stroke:color-mix(in srgb,var(--ink) 25%,var(--paper));stroke-width:1.5}
+.qsvg .fsv{fill:none;stroke:var(--acid);stroke-width:2.5}
+.qsvg .ft.fw{fill:var(--paper)}
+.qsvg text.ax[text-anchor="end"]{text-anchor:end}.qsvg text.ax[text-anchor="start"]{text-anchor:start}
+.leg i.lna,.leg i.lnd,.leg i.lnk{display:inline-block;width:22px;height:0;border-top:3px solid var(--acid);vertical-align:middle;margin:0 4px 0 8px}
+.leg i.lnd{border-top:3px dashed var(--ink)}.leg i.lnk{border-top-color:var(--ink)}
+.leg i.sq{display:inline-block;width:12px;height:12px;vertical-align:middle;margin:0 4px 0 8px;background:var(--acid)}.leg i.sq.k{background:color-mix(in srgb,var(--ink) 35%,var(--paper))}
+.efig{margin:14px 0 4px;max-width:460px;transform:none!important;box-shadow:6px 6px 0 var(--acid)}
+.wfig{margin:16px 0;max-width:520px;background:var(--paper);color:var(--ink);padding:14px 16px;box-shadow:6px 6px 0 var(--acid)}
+.wfig .leg,.efig .leg{color:var(--ink)}
+.wfig{display:inline-block;vertical-align:top;width:min(100%,430px);margin:14px 14px 6px 0;box-sizing:border-box}
+.wfig .leg{font-size:12.5px;line-height:1.35}
+.wfig .leg,.efig .leg{margin-top:6px}
 .join{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,220px) auto auto;gap:12px;align-items:center;background:var(--ink2);border-left:6px solid var(--acid);padding:14px 18px;margin:8px 0 14px}
 .join b{display:block;font-family:Anton;font-weight:400;font-size:22px;text-transform:uppercase;line-height:1.1}
 .join>div span{font-size:14px;color:var(--mute)}
@@ -439,7 +458,7 @@ lesson:[
 qs:[
 {q:"On lance un dé équilibré. Quelle est la probabilité d'obtenir un nombre pair ? (décimal)",n:0.5,t:0.001,e:"3 issues favorables (2, 4, 6) sur 6 : 3/6 = 0,5."},
 {q:"Si P(A) = 0,3, combien vaut P(Ā) ?",n:0.7,t:0.001,e:"P(Ā) = 1 − P(A) = 0,7."},
-{q:"Quelle formule donne P(A ∪ B) dans le cas général ?",o:["P(A) + P(B) − P(A ∩ B)","P(A) + P(B)","P(A) × P(B)","P(A) − P(B)"],e:"On retire P(A ∩ B), compté deux fois."},
+{ek:"venn",q:"Quelle formule donne P(A ∪ B) dans le cas général ?",o:["P(A) + P(B) − P(A ∩ B)","P(A) + P(B)","P(A) × P(B)","P(A) − P(B)"],e:"On retire P(A ∩ B), compté deux fois."},
 {q:"Deux événements sont indépendants si…",o:["P(A ∩ B) = P(A) × P(B)","P(A ∩ B) = 0","P(A) = P(B)","P(A ∪ B) = 1"],e:"P(A ∩ B) = 0 correspond aux événements incompatibles, pas indépendants."},
 {tf:false,q:"Vrai ou faux : deux événements incompatibles de probabilités non nulles sont indépendants.",e:"Faux : P(A ∩ B) = 0 alors que P(A) × P(B) > 0."},
 {q:"Que vaut P(Ω) ?",n:1,t:0,e:"L'univers est certain : sa probabilité vaut 1."}]},
@@ -452,7 +471,7 @@ qs:[
 {g:"cond",p:{},q:"P(A ∩ B) = 0,12 et P(B) = 0,4. Combien vaut P(A | B) ?",n:0.3,t:0.001,e:"0,12 / 0,4 = 0,3."},
 {q:"Maladie : P(M) = 0,01 ; test positif si malade : 0,99 ; positif si sain : 0,05. P(positif) ? (4 décimales)",n:0.0594,t:0.0001,e:"0,99 × 0,01 + 0,05 × 0,99 = 0,0099 + 0,0495 = 0,0594."},
 {q:"Maladie : P(M) = 0,01, P(positif | M) = 0,99, P(positif | sain) = 0,05. Quelle est P(malade | positif) ? (3 décimales)",n:0.167,t:0.002,e:"Bayes : 0,0099 / 0,0594 ≈ 0,167. Un test positif ne signifie pas qu'on est malade quand la maladie est rare."},
-{q:"À quoi sert la formule de Bayes ?",o:["Inverser le conditionnement : passer de P(A | B) à P(B | A)","Calculer P(A ∪ B)","Vérifier l'indépendance","Calculer une espérance"],e:"Elle relie les deux conditionnements via P(A) et P(B)."}]}
+{ek:"arbre",q:"À quoi sert la formule de Bayes ?",o:["Inverser le conditionnement : passer de P(A | B) à P(B | A)","Calculer P(A ∪ B)","Vérifier l'indépendance","Calculer une espérance"],e:"Elle relie les deux conditionnements via P(A) et P(B)."}]}
 ];
 const EXTRA={};
 const WIKI=[
@@ -468,6 +487,7 @@ $ P(A) = nombre d'issues favorables / nombre d'issues possibles
 ## Complémentaire
 $ P(Ā) = 1 − P(A)`},
 {id:"cm1-reunion",h:"3. Réunion de deux événements",b:`$ P(A ∪ B) = P(A) + P(B) − P(A ∩ B)
+!fig venn
 On retire l'intersection, comptée deux fois. Si les événements sont incompatibles, P(A ∪ B) = P(A) + P(B).`},
 {id:"cm1-indep",h:"4. Indépendance",b:`A et B sont indépendants si :
 $ P(A ∩ B) = P(A) × P(B)
@@ -476,6 +496,7 @@ Ne pas confondre avec des événements incompatibles : deux événements incompa
 {id:"td1-cond",h:"1. Probabilité conditionnelle",b:`$ P(A | B) = P(A ∩ B) / P(B), avec P(B) > 0
 Exemple : P(A ∩ B) = 0,12 et P(B) = 0,4 donnent P(A | B) = 0,3.`},
 {id:"td1-totales",h:"2. Formule des probabilités totales",b:`Si B et B̄ forment une partition de l'univers :
+!fig arbre
 $ P(A) = P(A | B) P(B) + P(A | B̄) P(B̄)`},
 {id:"td1-bayes",h:"3. Formule de Bayes et test de dépistage",b:`$ P(B | A) = P(A | B) P(B) / P(A)
 Exercice : P(M) = 0,01, P(+ | M) = 0,99, P(+ | M̄) = 0,05.
@@ -491,6 +512,12 @@ return {
   return {q:"Avec ces probabilités, combien vaut P(A | B) (3 décimales) ?",n:v,t:0.002,e:"P(A | B) = P(A ∩ B) / P(B) = "+f(pab)+" / "+f(pb)+" ≈ "+f(v,3)+".",
    fig:'<table class="qtab"><tbody><tr><th>P(A ∩ B)</th><td>'+f(pab)+'</td></tr><tr><th>P(B)</th><td>'+f(pb)+'</td></tr></tbody></table>',side:"right"};}
 };})();
+/* Schémas du cours : FIG.nom() renvoie un SVG (classes qsvg, fl, fd, fz, fa, fk, ft, ax ; légende <p class="leg">).
+   Utilisation : ek:"nom" (schéma de la correction), fk:"nom" (schéma de l'énoncé), ligne « !fig nom » dans le wiki. */
+const FIG={
+ venn(){return '<svg viewBox="0 0 320 170" class="qsvg" role="img" aria-label="Deux événements A et B qui se chevauchent"><rect x="6" y="6" width="308" height="158" class="fbox"/><circle cx="125" cy="85" r="62" class="fz"/><circle cx="195" cy="85" r="62" class="fz"/><circle cx="125" cy="85" r="62" class="fl"/><circle cx="195" cy="85" r="62" class="fl"/><text x="90" y="90" class="ft" text-anchor="middle">A</text><text x="230" y="90" class="ft" text-anchor="middle">B</text><text x="160" y="90" class="ft" text-anchor="middle">A∩B</text><text x="18" y="24" class="ax" text-anchor="start">Ω</text></svg><p class="leg">A∩B est compté deux fois dans P(A) + P(B) : on le retire une fois.</p>';},
+ arbre(){const t=(x,y,s,a)=>'<text x="'+x+'" y="'+y+'" class="'+(s||"ft")+'" text-anchor="'+(a||"middle")+'">';return '<svg viewBox="0 0 320 180" class="qsvg" role="img" aria-label="Arbre de probabilités malade / test"><path d="M30 90L130 40M30 90L130 140M150 40L270 18M150 40L270 62M150 140L270 118M150 140L270 162" class="fl"/>'+t(140,44)+'M</text>'+t(140,144)+'M̄</text>'+t(280,22,"ft","start")+'+</text>'+t(280,66,"ft","start")+'−</text>'+t(280,122,"ft","start")+'+</text>'+t(280,166,"ft","start")+'−</text>'+t(72,56,"ax")+'P(M)</text>'+t(72,132,"ax")+'P(M̄)</text>'+t(205,20,"ax")+'P(+|M)</text>'+t(205,128,"ax")+'P(+|M̄)</text></svg><p class="leg">P(+) = P(+|M)P(M) + P(+|M̄)P(M̄), puis Bayes : P(M|+) = P(+|M)P(M) / P(+)</p>';}
+};
 </script>
 <script>
 {
@@ -733,7 +760,8 @@ function top(){
   return '<div class="qtop" id="qtop"><button class="x" id="quit" aria-label="Quitter">×</button><div class="gauge"><i style="width:'+(R.ok/R.total*100)+'%"></i></div>'+lv+'<span class="cmb" id="cmb">'+(R.combo>=2?"×"+R.combo:"")+'</span></div>';
 }
 function fmtN(v,dec){return (Math.round(v*10**dec)/10**dec).toFixed(dec).replace(".",",").replace(/^-0(,0+)?$/,"0$1");}
-function instQ(q){
+function instQ(q0){const q=instQ0(q0);if(q.fk&&!q.fig&&typeof FIG!=="undefined"&&FIG[q.fk])return Object.assign({},q,{fig:FIG[q.fk](),side:q.side||"right"});return q;}
+function instQ0(q){
   if(!q.g||typeof GEN==="undefined"||!GEN[q.g])return q;
   let i=R.inst[q.id];if(!i){try{i=GEN[q.g](q.p||{});}catch(e){return q;}R.inst[q.id]=i;}
   const o=Object.assign({},q,i);if(!i.qo)delete o.qo;if(i.o){delete o.n;delete o.t;}if(i.n!==undefined)delete o.o;if(i.tf===undefined)delete o.tf;return o;
@@ -813,7 +841,7 @@ function apply(ok,right){
   S.box[q.id]=box;save();hud();badges();
   const back=R.mode!=="final"&&(R.lives>0||!R.max);
   const fb=$("#fb");fb.className="fb on"+(ok?"":" ko");
-  fb.innerHTML='<h3>'+(ok?"Exact":"Réponse : "+esc(right))+'</h3><p>'+linkify(q.e,null,new Set())+'</p><p class="lv">'+(ok?"Maîtrise : "+box.b+"/3"+(up?(box.b>=3?" · maîtrisée ! Elle reste dans tes révisions pour ne pas l’oublier.":" · elle revient "+nextTxt()+" pour le cran suivant."):" · déjà comptée "+(T().per==="h"?"cette heure-ci":"aujourd’hui")+" : refais-la "+nextTxt()+" pour progresser."):"Maîtrise remise à 0/3."+(back?" Elle revient avant la fin.":""))+'</p>';
+  fb.innerHTML='<h3>'+(ok?"Exact":"Réponse : "+esc(right))+'</h3><p>'+linkify(q.e,null,new Set())+'</p>'+(q.ek&&typeof FIG!=="undefined"&&FIG[q.ek]?'<figure class="qfig efig">'+FIG[q.ek]()+'</figure>':'')+'<p class="lv">'+(ok?"Maîtrise : "+box.b+"/3"+(up?(box.b>=3?" · maîtrisée ! Elle reste dans tes révisions pour ne pas l’oublier.":" · elle revient "+nextTxt()+" pour le cran suivant."):" · déjà comptée "+(T().per==="h"?"cette heure-ci":"aujourd’hui")+" : refais-la "+nextTxt()+" pour progresser."):"Maîtrise remise à 0/3."+(back?" Elle revient avant la fin.":""))+'</p>';
   bindLinks(fb);calcUse();$("#qtop").outerHTML=top();$("#quit").onclick=()=>{R=null;menu();};
   if(ok&&R.combo>=2)$("#cmb").classList.add("bump");
   const b=$("#act");b.disabled=false;const dead=R.max&&R.lives<=0;b.innerHTML="<span>"+(dead?"Résultat":"Suivant")+"</span>";b.onclick=dead?()=>end(false):ask;b.focus();
@@ -906,7 +934,7 @@ function linkify(text,cur,used){
 }
 function bindLinks(root){if(!root)return;root.querySelectorAll("a.wl").forEach(a=>a.onclick=e=>{e.preventDefault();wiki(a.dataset.s);});}
 const norm=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
-const SECTXT={};Object.values(SEC).forEach(x=>{SECTXT[x.id]=norm(x.h+" "+x.b);});
+const SECTXT={};Object.values(SEC).forEach(x=>{SECTXT[x.id]=norm(x.h+" "+x.b.replace(/^!fig .*$/gm,""));});
 function secFor(q){
   const p=WIKI.find(w=>w.id===q.lvl.id);const txt=norm(q.q+" "+q.e+" "+(q.o?q.o[0]:""));
   const toks=[...new Set(txt.match(/[a-z0-9_]{4,}/g)||[])];const gl=[];(q.q+" "+q.e).replace(GLRE,(m,t)=>{gl.push(GLMAP[t.toLowerCase()]);return m;});
@@ -920,6 +948,7 @@ function renderBody(b,cur){
   b.split("\n").forEach(line=>{
     if(line.startsWith("> ")){if(ul){h+="</ul>";ul=false;}pre.push(line.slice(2));return;}
     endPre();
+    if(line.startsWith("!fig ")){if(ul){h+="</ul>";ul=false;}const k=line.slice(5).trim();if(typeof FIG!=="undefined"&&FIG[k])h+='<figure class="wfig">'+FIG[k]()+'</figure>';return;}
     if(line.startsWith("- ")){if(!ul){h+="<ul>";ul=true;}h+="<li>"+linkify(line.slice(2),cur,used)+"</li>";return;}
     if(ul){h+="</ul>";ul=false;}
     if(line.startsWith("## "))h+="<h4>"+esc(line.slice(3))+"</h4>";

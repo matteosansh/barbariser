@@ -15,6 +15,7 @@ Le jeu obtenu contient :
   - difficultés : Facile (QCM, 3 vies), Normale (réponses écrites puis auto-évaluation, 3 vies), Hardcore (1 vie). Dans tous les modes, perdre toutes ses vies = K.O. : le chapitre n'est pas validé, le suivant reste verrouillé, les erreurs vont au carnet (le message le dit clairement) ;
   - rythmes : Express (1 jour), Normal (7 jours), Tunnel (2 semaines) ;
 - un chapitre par document (CM = chapitre, TD et TP = boss), avec fiche de cours puis défi, XP, combos, rangs, 42 succès (progression, exploits, maîtrise, assiduité, curiosité, horde), carnet d'erreurs et examen blanc final ;
+- des schémas (FIG) dans les énoncés, dans les corrections et dans le wiki ;
 - une calculatrice scientifique animée (entrée en coup de lame, touches qui claquent, résultat qui jaillit, secousse sur erreur, envoi animé vers la réponse ; suit le réglage Animations) intégrée sur chaque question de calcul (bouton « Calculatrice », Ctrl+K ou touche ²) : ln, exp, log, √, puissances, π, e, factorielle, Ans, historique, virgule acceptée, et bouton « Mettre le résultat dans ma réponse ». Elle s'affiche automatiquement pour toute question numérique `n` (aucune donnée à ajouter) et se range à droite de la question sur grand écran, en bas sur téléphone ;
 - une maîtrise par question : +1 par jour (par heure en Express), 3/3 = maîtrisée. Le pourcentage de maîtrise compte chaque cran (1/3 d'une question = 1/3 de point), donc il monte dès le premier chapitre réussi. Chaque jour, toutes les questions déjà vues reviennent en révision ;
 - un wiki contenant **tout** le cours : mots en gras cliquables vers leur définition, recherche, bouton « Voir le cours » dans chaque question ;
@@ -135,6 +136,18 @@ return {
 - Les valeurs tirées doivent donner une réponse unique et propre : rejette et retire les tirages ambigus (égalités, divisions par zéro). Écris l'explication avec les valeurs réellement tirées.
 - N'invente pas d'autre nom de classe : le moteur en utilise déjà beaucoup (`tl`, `q`, `opt`…), et un nom en double casse la mise en page.
 - `validate.mjs` exécute chaque générateur 60 fois et refuse les sorties invalides.
+
+### FIG : les schémas du cours
+
+Beaucoup de notions se comprennent mieux avec un dessin : courbes (sigmoïde, ROC, erreur selon la complexité), géométrie (marge d'un SVM, losange du Lasso), découpages (train/test, K-Fold), arbres, nuages de points. Définis-les dans `const FIG={ nom(){ return '<svg …>' } }` à la fin de `data.js`, puis branche-les :
+
+- `ek:"nom"` sur une question : le schéma s'affiche **avec la correction**. C'est le cas par défaut, pour ne pas donner la réponse (ex. « Quelle forme a le domaine Lasso ? » → `ek:"ridgelasso"`).
+- `fk:"nom"` : le schéma s'affiche **dans l'énoncé**, quand il est nécessaire pour comprendre la question (ex. les données en croissants pour « que donne un SVM linéaire ? »). Ce schéma ne doit pas contenir la réponse ; fais-en une variante sans la solution si besoin (`moonsq` / `moons`).
+- une ligne `!fig nom` dans une section du WIKI : le schéma s'insère à cet endroit du cours (deux lignes `!fig` côte à côte s'affichent l'une à côté de l'autre).
+
+Règles de dessin : `viewBox` d'environ 320 × 210, classe `qsvg` sur le `<svg>`, et uniquement les classes du thème pour les couleurs — `fl` (trait), `fd` (pointillés), `fm` (repère discret), `fz` (zone colorée), `fz2` (zone grise), `fa` / `fa-s` (couleur du thème, plein / trait), `fk` / `fk2` (encre, plein / gris), `fbox` (cadre), `fsv` (cercle de mise en valeur), `ft` (texte), `ax` (texte d'axe). Toujours `text-anchor` explicite sur les textes. Une légende courte en dessous : `<p class="leg">…</p>` (pastilles `<i class="dot">`, `<i class="crs">×</i>`, `<i class="dia">`, `<i class="lna">`, `<i class="lnd">`, `<i class="lnk">`, `<i class="sq a">`, `<i class="sq k">`). Pas de couleur en dur, pas de script. Un nuage « aléatoire » doit être figé (graine fixe) pour que le schéma soit identique à chaque affichage.
+
+Vise un schéma pour chaque notion visuelle du cours et, dans les questions, un `ek` dès que la correction se comprend mieux avec un dessin. `assets/figs-exemple-ml.js` contient 32 schémas d'apprentissage automatique réutilisables (biais-variance, découpage, K-Fold, descente de gradient, Ridge/Lasso, sigmoïde, entropie croisée, matrice de confusion, ROC, seuil, KNN, standardisation, SVM, hinge, C, noyau, γ, croissants, arbre en rectangles, Gini, profondeur, forêt, boosting…) ; `assets/demo-data.js` montre deux schémas simples (Venn, arbre de probabilités). Le validateur vérifie que chaque `fk`, `ek` et `!fig` désigne un schéma qui existe et s'affiche.
 
 ### WIKI : le cours entier
 Une page par chapitre, **avec le même `id` que le niveau** : le bouton « Voir le cours » cherche la page de l'`id` du niveau.

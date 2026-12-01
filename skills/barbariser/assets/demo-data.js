@@ -13,7 +13,7 @@ lesson:[
 qs:[
 {q:"On lance un dé équilibré. Quelle est la probabilité d'obtenir un nombre pair ? (décimal)",n:0.5,t:0.001,e:"3 issues favorables (2, 4, 6) sur 6 : 3/6 = 0,5."},
 {q:"Si P(A) = 0,3, combien vaut P(Ā) ?",n:0.7,t:0.001,e:"P(Ā) = 1 − P(A) = 0,7."},
-{q:"Quelle formule donne P(A ∪ B) dans le cas général ?",o:["P(A) + P(B) − P(A ∩ B)","P(A) + P(B)","P(A) × P(B)","P(A) − P(B)"],e:"On retire P(A ∩ B), compté deux fois."},
+{ek:"venn",q:"Quelle formule donne P(A ∪ B) dans le cas général ?",o:["P(A) + P(B) − P(A ∩ B)","P(A) + P(B)","P(A) × P(B)","P(A) − P(B)"],e:"On retire P(A ∩ B), compté deux fois."},
 {q:"Deux événements sont indépendants si…",o:["P(A ∩ B) = P(A) × P(B)","P(A ∩ B) = 0","P(A) = P(B)","P(A ∪ B) = 1"],e:"P(A ∩ B) = 0 correspond aux événements incompatibles, pas indépendants."},
 {tf:false,q:"Vrai ou faux : deux événements incompatibles de probabilités non nulles sont indépendants.",e:"Faux : P(A ∩ B) = 0 alors que P(A) × P(B) > 0."},
 {q:"Que vaut P(Ω) ?",n:1,t:0,e:"L'univers est certain : sa probabilité vaut 1."}]},
@@ -26,7 +26,7 @@ qs:[
 {g:"cond",p:{},q:"P(A ∩ B) = 0,12 et P(B) = 0,4. Combien vaut P(A | B) ?",n:0.3,t:0.001,e:"0,12 / 0,4 = 0,3."},
 {q:"Maladie : P(M) = 0,01 ; test positif si malade : 0,99 ; positif si sain : 0,05. P(positif) ? (4 décimales)",n:0.0594,t:0.0001,e:"0,99 × 0,01 + 0,05 × 0,99 = 0,0099 + 0,0495 = 0,0594."},
 {q:"Maladie : P(M) = 0,01, P(positif | M) = 0,99, P(positif | sain) = 0,05. Quelle est P(malade | positif) ? (3 décimales)",n:0.167,t:0.002,e:"Bayes : 0,0099 / 0,0594 ≈ 0,167. Un test positif ne signifie pas qu'on est malade quand la maladie est rare."},
-{q:"À quoi sert la formule de Bayes ?",o:["Inverser le conditionnement : passer de P(A | B) à P(B | A)","Calculer P(A ∪ B)","Vérifier l'indépendance","Calculer une espérance"],e:"Elle relie les deux conditionnements via P(A) et P(B)."}]}
+{ek:"arbre",q:"À quoi sert la formule de Bayes ?",o:["Inverser le conditionnement : passer de P(A | B) à P(B | A)","Calculer P(A ∪ B)","Vérifier l'indépendance","Calculer une espérance"],e:"Elle relie les deux conditionnements via P(A) et P(B)."}]}
 ];
 const EXTRA={};
 const WIKI=[
@@ -42,6 +42,7 @@ $ P(A) = nombre d'issues favorables / nombre d'issues possibles
 ## Complémentaire
 $ P(Ā) = 1 − P(A)`},
 {id:"cm1-reunion",h:"3. Réunion de deux événements",b:`$ P(A ∪ B) = P(A) + P(B) − P(A ∩ B)
+!fig venn
 On retire l'intersection, comptée deux fois. Si les événements sont incompatibles, P(A ∪ B) = P(A) + P(B).`},
 {id:"cm1-indep",h:"4. Indépendance",b:`A et B sont indépendants si :
 $ P(A ∩ B) = P(A) × P(B)
@@ -50,6 +51,7 @@ Ne pas confondre avec des événements incompatibles : deux événements incompa
 {id:"td1-cond",h:"1. Probabilité conditionnelle",b:`$ P(A | B) = P(A ∩ B) / P(B), avec P(B) > 0
 Exemple : P(A ∩ B) = 0,12 et P(B) = 0,4 donnent P(A | B) = 0,3.`},
 {id:"td1-totales",h:"2. Formule des probabilités totales",b:`Si B et B̄ forment une partition de l'univers :
+!fig arbre
 $ P(A) = P(A | B) P(B) + P(A | B̄) P(B̄)`},
 {id:"td1-bayes",h:"3. Formule de Bayes et test de dépistage",b:`$ P(B | A) = P(A | B) P(B) / P(A)
 Exercice : P(M) = 0,01, P(+ | M) = 0,99, P(+ | M̄) = 0,05.
@@ -65,3 +67,9 @@ return {
   return {q:"Avec ces probabilités, combien vaut P(A | B) (3 décimales) ?",n:v,t:0.002,e:"P(A | B) = P(A ∩ B) / P(B) = "+f(pab)+" / "+f(pb)+" ≈ "+f(v,3)+".",
    fig:'<table class="qtab"><tbody><tr><th>P(A ∩ B)</th><td>'+f(pab)+'</td></tr><tr><th>P(B)</th><td>'+f(pb)+'</td></tr></tbody></table>',side:"right"};}
 };})();
+/* Schémas du cours : FIG.nom() renvoie un SVG (classes qsvg, fl, fd, fz, fa, fk, ft, ax ; légende <p class="leg">).
+   Utilisation : ek:"nom" (schéma de la correction), fk:"nom" (schéma de l'énoncé), ligne « !fig nom » dans le wiki. */
+const FIG={
+ venn(){return '<svg viewBox="0 0 320 170" class="qsvg" role="img" aria-label="Deux événements A et B qui se chevauchent"><rect x="6" y="6" width="308" height="158" class="fbox"/><circle cx="125" cy="85" r="62" class="fz"/><circle cx="195" cy="85" r="62" class="fz"/><circle cx="125" cy="85" r="62" class="fl"/><circle cx="195" cy="85" r="62" class="fl"/><text x="90" y="90" class="ft" text-anchor="middle">A</text><text x="230" y="90" class="ft" text-anchor="middle">B</text><text x="160" y="90" class="ft" text-anchor="middle">A∩B</text><text x="18" y="24" class="ax" text-anchor="start">Ω</text></svg><p class="leg">A∩B est compté deux fois dans P(A) + P(B) : on le retire une fois.</p>';},
+ arbre(){const t=(x,y,s,a)=>'<text x="'+x+'" y="'+y+'" class="'+(s||"ft")+'" text-anchor="'+(a||"middle")+'">';return '<svg viewBox="0 0 320 180" class="qsvg" role="img" aria-label="Arbre de probabilités malade / test"><path d="M30 90L130 40M30 90L130 140M150 40L270 18M150 40L270 62M150 140L270 118M150 140L270 162" class="fl"/>'+t(140,44)+'M</text>'+t(140,144)+'M̄</text>'+t(280,22,"ft","start")+'+</text>'+t(280,66,"ft","start")+'−</text>'+t(280,122,"ft","start")+'+</text>'+t(280,166,"ft","start")+'−</text>'+t(72,56,"ax")+'P(M)</text>'+t(72,132,"ax")+'P(M̄)</text>'+t(205,20,"ax")+'P(+|M)</text>'+t(205,128,"ax")+'P(+|M̄)</text></svg><p class="leg">P(+) = P(+|M)P(M) + P(+|M̄)P(M̄), puis Bayes : P(M|+) = P(+|M)P(M) / P(+)</p>';}
+};

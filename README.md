@@ -21,6 +21,7 @@ Donne à Claude le lien de ton cours sur Moodle et/ou tes fichiers (CM, TD, TP),
 | **Jeu** | XP, combos, rangs (de Gueux à Barbare légendaire), 42 succès en 6 catégories avec barres de progression, carnet d'erreurs, examen blanc final. |
 | **Classement de la promo** | optionnel : chacun choisit un pseudo, et tous ceux qui jouent avec le même lien apparaissent dans un classement (XP, maîtrise, chapitres), avec un onglet Total et un onglet par difficulté, filtrable par rythme. Base gratuite Supabase, sans compte pour les joueurs. |
 | **Exercices générés** | les calculs (matrices, distances, arbres, régressions…) ont de nouvelles valeurs à chaque partie, avec un schéma à côté de la question. La bonne réponse change de place à chaque fois, et les propositions se resserrent quand tu maîtrises la question. |
+| **Schémas** | courbes, nuages de points, marges, arbres… dans les énoncés quand il le faut, avec la correction et dans le wiki du cours. |
 | **Calculatrice scientifique** | animée, sur chaque question de calcul : ln, exp, log, √, puissances, π, e, factorielle, Ans et historique. Un bouton copie le résultat dans ta réponse (Ctrl+K pour l'ouvrir). |
 | **Image d'accueil** | une illustration originale propre à chaque cours (dés et courbe en cloche pour les probabilités, frontière de décision pour l'apprentissage automatique…), aux couleurs du thème. |
 | **Barbarimon** | la mascotte du jeu, en icône d'onglet, aux couleurs du thème choisi. |
