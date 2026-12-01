@@ -296,8 +296,36 @@ a.wl:focus-visible{outline:2px solid currentColor;outline-offset:2px;text-decora
 @media(max-width:800px){.wkgrid{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.wknav{max-height:30vh;border-right:0;border-bottom:2px solid var(--ink2)}.wkbar h2{font-size:24px}.wkbar input{flex:1 1 100%;order:3}.wksec.hit{margin-left:-10px;padding-left:8px}}
 
 .mx{display:flex;align-items:center;gap:10px}.mx .mxl{font-weight:800;font-size:1.1em;white-space:nowrap}.mx .qtab{border-left:3px solid currentColor;border-right:3px solid currentColor}
-.calc{position:fixed;right:18px;bottom:18px;z-index:60;width:300px;background:var(--ink2);color:var(--paper);border:2px solid var(--acid);box-shadow:8px 8px 0 var(--acid);padding:12px;font-family:inherit;animation:calcIn .18s ease-out}
-@keyframes calcIn{from{transform:translateY(16px);opacity:0}}
+.calc{position:fixed;right:18px;bottom:18px;z-index:60;width:300px;background:var(--ink2);color:var(--paper);border:2px solid var(--acid);box-shadow:8px 8px 0 var(--acid);padding:12px;font-family:inherit;animation:calcIn .42s cubic-bezier(.2,1.4,.4,1);overflow:hidden;transform-origin:100% 100%}
+@keyframes calcIn{0%{transform:translateX(120%) skewX(-14deg);opacity:0}60%{transform:translateX(-4%) skewX(3deg);opacity:1}100%{transform:none}}
+.calc::before{content:"";position:absolute;inset:-40% auto -40% -60%;width:45%;background:var(--acid);transform:skewX(-24deg);opacity:.9;pointer-events:none;animation:calcSlash .55s .08s ease-in both;z-index:3}
+@keyframes calcSlash{from{left:-60%}to{left:160%}}
+.calc.out{animation:calcOut .22s ease-in forwards}
+@keyframes calcOut{to{transform:translateX(115%) skewX(-14deg);opacity:0}}
+.calc .ck{transition:background .12s,color .12s}
+.calc .ck.hit{animation:ckHit .26s ease-out}
+@keyframes ckHit{0%{transform:scale(.84) rotate(-4deg);background:var(--acid);color:var(--ink)}60%{transform:scale(1.06) rotate(1deg)}100%{transform:none}}
+.calc .ck.eq.hit{animation:ckEq .34s ease-out}
+@keyframes ckEq{0%{transform:scale(.8) skewX(-12deg);box-shadow:0 0 0 0 var(--acid)}50%{transform:scale(1.12) skewX(-6deg);box-shadow:0 0 0 8px transparent}100%{transform:none}}
+.calc .cres{transform-origin:100% 50%}
+.calc .cres.tick{animation:cTick .18s ease-out}
+@keyframes cTick{from{opacity:.35;transform:translateY(-4px)}}
+.calc .cres.pop{animation:cPop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes cPop{0%{transform:scale(1.6) skewX(-12deg);color:var(--paper)}100%{transform:none}}
+.calc.flash{animation:cFlash .35s ease-out}
+@keyframes cFlash{0%{box-shadow:14px 14px 0 var(--acid)}100%{box-shadow:8px 8px 0 var(--acid)}}
+.calc.shake{animation:cShake .4s}
+@keyframes cShake{20%,60%{transform:translateX(-8px) rotate(-1deg)}40%,80%{transform:translateX(8px) rotate(1deg)}}
+.calc .chist .new{animation:cHist .35s ease-out}
+@keyframes cHist{from{opacity:0;transform:translateX(30px)}}
+.calc .cuse.ready{animation:cReady .5s ease-out}
+@keyframes cReady{0%{transform:scale(1)}40%{transform:scale(1.04);background:var(--acid);color:var(--ink)}100%{transform:none}}
+.calc .cuse.sent{animation:cSent .4s ease-out}
+@keyframes cSent{0%{transform:translateX(0)}30%{transform:translateX(-14px) skewX(-10deg);background:var(--acid);color:var(--ink)}100%{transform:none}}
+#num.calcfill{animation:numFill .5s ease-out}
+@keyframes numFill{0%{transform:translateX(40px) skewX(-12deg);opacity:.3;box-shadow:0 0 0 0 var(--acid)}60%{transform:translateX(-4px);box-shadow:0 0 0 6px transparent}100%{transform:none}}
+#calcB.calcon2{animation:cBtn .4s ease-out}
+@keyframes cBtn{40%{transform:skewX(-14deg) scale(1.08);background:var(--acid);color:var(--ink)}}
 .calc .ch2{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.calc .ch2 b{font-family:Anton;text-transform:uppercase;letter-spacing:.04em;font-size:18px}
 .calc .cx{background:none;border:0;color:var(--paper);font-size:24px;line-height:1;cursor:pointer;width:32px;height:32px}
 .calc input{width:100%;box-sizing:border-box;background:var(--ink);color:var(--paper);border:2px solid #444;padding:9px 10px;font-size:18px;font-family:ui-monospace,Menlo,Consolas,monospace}
@@ -740,7 +768,7 @@ function ask(){
   else if(free){R.phase="write";body='<div class="num"><textarea id="free" rows="3" placeholder="Écris ta réponse avec tes mots" aria-label="Ta réponse"></textarea></div><div class="hint">Écris au moins quelques mots, puis Entrée (ou le bouton) pour révéler la correction. Maj + Entrée pour aller à la ligne.</div>';kind="Question ouverte";}
   else{R.opts=placeOpts(q);body=optsHTML("");kind="QCM";}
   $("#v-quiz").innerHTML='<div class="pnl" style="margin-top:0">'+top()+(q.fig?'<div class="qwrap '+(q.side==="left"?"fl":"fr")+'"><div class="qmain">':'')+'<div class="q"><div class="k">'+esc(q.lvl.code+" · "+kind+(q.g?" · nouvelles valeurs":"")+(q.n!==undefined&&R.opts&&bx(q.id)>=1?" · propositions resserrées":"")+" · maîtrise "+bx(q.id)+"/3")+'</div><p class="t">'+linkify(R.qtext,null,new Set())+'</p></div>'+body+(q.fig?'</div><figure class="qfig">'+q.fig+'</figure></div>':'')+'<div id="reveal"></div><div class="fb" id="fb"></div><div class="qf"><button class="btn g" id="wkQ"><span>Voir le cours</span></button>'+(q.n!==undefined?'<button class="btn g" id="calcB" aria-pressed="false" title="Calculatrice (Ctrl+K)"><span>Calculatrice</span></button>':'')+'<button class="btn y" id="act" disabled><span>'+(R.phase==="write"?"Révéler la correction":"Valider")+'</span></button></div></div>';
-  $("#quit").onclick=()=>{R=null;menu();};$("#wkQ").onclick=()=>wiki(secFor(q));if($("#calcB"))$("#calcB").onclick=()=>calcShow(!$("#calc"));calcSync();bindLinks($("#v-quiz .q"));
+  $("#quit").onclick=()=>{R=null;menu();};$("#wkQ").onclick=()=>wiki(secFor(q));if($("#calcB"))$("#calcB").onclick=()=>calcShow(!document.querySelector("#calc:not(.out)"));calcSync();bindLinks($("#v-quiz .q"));
   document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k));
   const fo=document.querySelector(".opt");if(fo)setTimeout(()=>{if(!document.querySelector(".ov,.wk"))fo.focus({preventScroll:true});},420);
   const n=$("#num");if(n){n.oninput=()=>$("#act").disabled=!n.value.trim();setTimeout(()=>n.focus(),300);}
@@ -1028,6 +1056,9 @@ applyPrefs();
 hud();titleScreen();
 /* ---------- CALCULATRICE SCIENTIFIQUE (questions de calcul) ---------- */
 const CALC={open:false,expr:"",ans:0,hist:[]};
+const canim=(el,c)=>{if(!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c);};
+const CKEYMAP={"Enter":"EQ","=":"EQ","Backspace":"DEL","*":"×","/":"÷","-":"−",".":",","x":"×"};
+function calcFlashKey(k){const v=CKEYMAP[k]||k;const b=[...document.querySelectorAll("#calc .ck")].find(x=>x.dataset.v===v||x.textContent===v);if(b)canim(b,"hit");}
 function calcEval(src){
   const s=src.replace(/\s+/g,"").replace(/,/g,".").replace(/[×·]/g,"*").replace(/÷/g,"/").replace(/[−–]/g,"-").replace(/²/g,"^2").replace(/π/g,"pi");
   let i=0;
@@ -1066,10 +1097,10 @@ function calcHTML(){
   '<div class="ckeys">'+CK.map(k=>'<button class="ck'+(/^\d$/.test(k[0])||k[0]===","?" d":k[1]==="EQ"?" eq":"")+'" data-v="'+esc(k[1]||k[0])+'">'+esc(k[0])+'</button>').join("")+'</div>'+
   '<div class="chist" id="calcH"></div><button class="cuse" id="calcU" disabled>Mettre le résultat dans ma réponse</button></div>';
 }
-function calcPreview(){const r=$("#calcR");if(!r)return;try{const v=calcEval($("#calcI").value);r.textContent="= "+calcFmt(v);r.classList.remove("err");}catch(e){r.textContent=$("#calcI").value.trim()?"…":" ";}}
+function calcPreview(){const r=$("#calcR");if(!r)return;try{const v=calcEval($("#calcI").value),t="= "+calcFmt(v);if(r.textContent!==t){r.textContent=t;canim(r,"tick");}r.classList.remove("err");}catch(e){r.textContent=$("#calcI").value.trim()?"…":" ";}}
 function calcEq(){const inp=$("#calcI");try{const v=calcEval(inp.value);CALC.ans=v;CALC.hist.unshift(inp.value.trim()+" = "+calcFmt(v));CALC.hist=CALC.hist.slice(0,4);
-    $("#calcH").innerHTML=CALC.hist.map(h=>'<div>'+esc(h)+'</div>').join("");inp.value=calcFmt(v).replace("−","-");$("#calcR").textContent="= "+calcFmt(v);$("#calcR").classList.remove("err");calcUse();}
-  catch(e){$("#calcR").textContent="Expression invalide";$("#calcR").classList.add("err");}}
+    $("#calcH").innerHTML=CALC.hist.map((h,k)=>'<div'+(k?'':' class="new"')+'>'+esc(h)+'</div>').join("");inp.value=calcFmt(v).replace("−","-");$("#calcR").textContent="= "+calcFmt(v);$("#calcR").classList.remove("err");canim($("#calcR"),"pop");canim($("#calc"),"flash");calcUse();if(!$("#calcU").disabled)canim($("#calcU"),"ready");}
+  catch(e){$("#calcR").textContent="Expression invalide";$("#calcR").classList.add("err");canim($("#calc"),"shake");}}
 function calcUse(){const u=$("#calcU");if(!u)return;u.style.display=$("#num")?"":"none";u.disabled=!($("#num")&&!$("#num").disabled&&CALC.hist.length);}
 function calcInsert(v){const inp=$("#calcI");
   if(v==="EQ")return calcEq();
@@ -1077,23 +1108,25 @@ function calcInsert(v){const inp=$("#calcI");
   if(v==="DEL"){const a=inp.selectionStart,b=inp.selectionEnd;if(a!==b)inp.setRangeText("",a,b,"end");else if(a>0)inp.setRangeText("",a-1,a,"end");calcPreview();return;}
   const a=inp.selectionStart??inp.value.length,b=inp.selectionEnd??inp.value.length;inp.setRangeText(v,a,b,"end");calcPreview();}
 function calcShow(on){
-  CALC.open=on;let c=$("#calc");document.body.classList.toggle("calcon",on);
-  if(!on){if(c)c.remove();const b=$("#calcB");if(b)b.setAttribute("aria-pressed","false");return;}
+  CALC.open=on;let c=$("#calc");if(on)document.body.classList.add("calcon");
+  if(c&&c.classList.contains("out")){c.remove();c=null;}
+  if(!on){if(c){c.classList.add("out");document.body.classList.remove("calcon");setTimeout(()=>c.remove(),document.body.classList.contains("noanim")?0:220);}const b=$("#calcB");if(b)b.setAttribute("aria-pressed","false");return;}
   if(!c){document.body.insertAdjacentHTML("beforeend",calcHTML());c=$("#calc");
     $("#calcH").innerHTML=CALC.hist.map(h=>'<div>'+esc(h)+'</div>').join("");
     const inp=$("#calcI");inp.value=CALC.expr;
     inp.addEventListener("input",()=>{CALC.expr=inp.value;calcPreview();});
     c.addEventListener("keydown",e=>{
       if(e.key==="Escape"){e.preventDefault();e.stopPropagation();calcShow(false);const b=$("#calcB");if(b)b.focus();return;}
+      if(e.target===inp&&!e.ctrlKey&&!e.metaKey&&e.key.length<=9)calcFlashKey(e.key);
       if(e.target===inp){if(e.key==="Enter"){e.preventDefault();e.stopPropagation();calcEq();CALC.expr=inp.value;}else if(e.key!=="ArrowUp"&&e.key!=="ArrowDown")e.stopPropagation();}
       else if(e.key==="Enter"||e.key===" "){e.stopPropagation();}
     });
-    c.querySelectorAll(".ck").forEach(b=>b.onclick=()=>{calcInsert(b.dataset.v);CALC.expr=$("#calcI").value;if(matchMedia("(pointer:fine)").matches)$("#calcI").focus();});
+    c.querySelectorAll(".ck").forEach(b=>b.onclick=()=>{canim(b,"hit");calcInsert(b.dataset.v);CALC.expr=$("#calcI").value;if(matchMedia("(pointer:fine)").matches)$("#calcI").focus();});
     $("#calcX").onclick=()=>calcShow(false);
-    $("#calcU").onclick=()=>{const n=$("#num");if(!n||n.disabled)return;n.value=calcFmt(CALC.ans).replace("−","-");n.dispatchEvent(new Event("input"));n.focus();};
+    $("#calcU").onclick=()=>{const n=$("#num");if(!n||n.disabled)return;n.value=calcFmt(CALC.ans).replace("−","-");n.dispatchEvent(new Event("input"));canim(n,"calcfill");canim($("#calcU"),"sent");n.focus();};
     calcPreview();calcUse();bump("calcUse");
   }
-  const b=$("#calcB");if(b)b.setAttribute("aria-pressed","true");
+  const b=$("#calcB");if(b){b.setAttribute("aria-pressed","true");canim(b,"calcon2");}
   setTimeout(()=>{const i=$("#calcI");if(i)i.focus();},50);
 }
 function calcSync(){
@@ -1106,7 +1139,7 @@ function calcSync(){
 document.addEventListener("keydown",e=>{
   /* raccourci : touche « ² » ou Ctrl+K sur une question de calcul */
   if(!R||!R.cur||R.cur.n===undefined||!$("#v-quiz").classList.contains("on")||document.querySelector(".ov,.wk"))return;
-  if((e.key==="k"&&(e.ctrlKey||e.metaKey))||e.key==="²"){e.preventDefault();calcShow(!$("#calc"));}
+  if((e.key==="k"&&(e.ctrlKey||e.metaKey))||e.key==="²"){e.preventDefault();calcShow(!document.querySelector("#calc:not(.out)"));}
 });
 
 }
